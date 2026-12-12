@@ -15,6 +15,18 @@
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/mh.css">
 <link rel="stylesheet" href="assets/app.css">
+<style>
+html,body{margin:0;padding:0;height:100%;background:#faf8f3;overscroll-behavior:none}
+body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#app{height:100%}
+.scr{width:100%;height:100vh;height:100dvh;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;scrollbar-width:none}.scr::-webkit-scrollbar{display:none}
+@media (min-width:600px){
+  html,body{background:#e8e2d6}
+  #app{display:flex;align-items:center;justify-content:center}
+  .scr{width:390px;height:min(844px,100dvh);border-radius:28px;box-shadow:0 10px 40px rgba(0,0,0,.18)}
+}
+
+</style>
 <style>body{margin:0}</style>
 
 </head>
@@ -376,6 +388,51 @@ class Component extends DCLogic {
 }
 
 ;DC.mount(Component);
+</script>
+<script>
+(function () {
+  try {
+    var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    var ua = navigator.userAgent || '';
+    var mobiel = /iPhone|iPad|iPod|Android/i.test(ua) && Math.min(screen.width, screen.height) < 700;
+    var weg = false; try { weg = localStorage.getItem('mh_install_nee') === '1'; } catch (e) {}
+    if (standalone || !mobiel || weg) return;
+    var ios = /iPhone|iPad|iPod/i.test(ua);
+    var safari = ios && !/CriOS|FxiOS|EdgiOS|OPiOS|Instagram|FBAN|FBAV|Claude/i.test(ua);
+    var prompt = null;
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); prompt = e; if (el) knop(); });
+    var el = null, btn = null, txt = null;
+    function sluit() { try { localStorage.setItem('mh_install_nee', '1'); } catch (e) {} if (el && el.parentNode) el.parentNode.removeChild(el); el = null; }
+    function knop() { if (!btn) return; btn.style.display = 'inline-flex'; }
+    function toon() {
+      if (el) return;
+      el = document.createElement('div');
+      el.setAttribute('role', 'dialog');
+      el.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;display:flex;justify-content:center;padding:0 12px calc(12px + env(safe-area-inset-bottom));pointer-events:none;font-family:Figtree,system-ui,sans-serif';
+      var kaart = document.createElement('div');
+      kaart.style.cssText = 'pointer-events:auto;width:100%;max-width:366px;background:#bbf06a;color:#0d0c0c;border:2px solid #0d0c0c;border-radius:22px;padding:16px 16px 14px;box-shadow:0 10px 30px rgba(13,12,12,.28)';
+      var kop = document.createElement('div'); kop.style.cssText = 'font-size:17px;font-weight:900'; kop.textContent = 'Use Munch Hunch as an app';
+      txt = document.createElement('p'); txt.style.cssText = 'margin:6px 0 0;font-size:14px;line-height:1.4;font-weight:600';
+      if (ios && safari) txt.textContent = 'Tap the Share button at the bottom of Safari, then choose "Add to Home Screen". It then opens full screen.';
+      else if (ios) txt.textContent = 'Open this page in Safari, tap the Share button and choose "Add to Home Screen". It then opens full screen.';
+      else txt.textContent = 'Install it on your phone so it opens full screen, without the browser bars.';
+      var rij = document.createElement('div'); rij.style.cssText = 'margin-top:12px;display:flex;gap:8px;flex-wrap:wrap';
+      btn = document.createElement('button'); btn.textContent = 'Install app';
+      btn.style.cssText = 'display:none;min-height:44px;padding:0 20px;border-radius:22px;border:2px solid #0d0c0c;background:#0d0c0c;color:#faf8f3;font:inherit;font-size:14px;font-weight:800;align-items:center;cursor:pointer';
+      btn.onclick = function () { if (prompt) { prompt.prompt(); prompt.userChoice.then(sluit, sluit); } };
+      var nee = document.createElement('button'); nee.textContent = 'Not now';
+      nee.style.cssText = 'min-height:44px;padding:0 18px;border-radius:22px;border:2px solid #0d0c0c;background:transparent;color:#0d0c0c;font:inherit;font-size:14px;font-weight:800;cursor:pointer';
+      nee.onclick = sluit;
+      rij.appendChild(btn); rij.appendChild(nee);
+      kaart.appendChild(kop); kaart.appendChild(txt); kaart.appendChild(rij); el.appendChild(kaart);
+      document.body.appendChild(el);
+      if (prompt) knop();
+      else if (!ios) txt.textContent = 'Tap the menu (three dots) in your browser and choose "Install app" or "Add to Home screen". It then opens full screen.';
+    }
+    setTimeout(toon, 4000);
+  } catch (e) {}
+})();
+
 </script>
 </body>
 </html>
