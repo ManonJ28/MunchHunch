@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Welcome to Munch Hunch</title>
+<meta name="theme-color" content="#faf8f3">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Munch Hunch">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/mh.css">
+<link rel="stylesheet" href="assets/app.css">
+<style>body{margin:0}</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div class="scr" style="background: #faf8f3; color: #0d0c0c; position: relative; overflow: hidden">
+  <video class="wv" src="assets/6650706d0ccfd24b9960fc37106346b1.mp4" autoplay="" muted="" playsinline="" preload="auto" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; max-width: none; opacity: {{ vidOp }}; transition: opacity .35s"></video>
+  <a href="05b-wie.html" style="position: absolute; right: 18px; top: 12px; z-index: 3; min-height: 44px; padding: 0 6px; display: flex; align-items: center; font-size: 15px; font-weight: 700; color: rgba(13,12,12,.55)">Skip</a>
+  <div style="position: absolute; left: 26px; right: 26px; top: 118px; z-index: 2; text-align: center">
+    <sc-for list="{{ slides }}" as="s" hint-placeholder-count="1">
+      <sc-if value="{{ s.toon }}" hint-placeholder-val="{{ true }}">
+        <div class="in">
+          <p style="margin: 0; font-size: 18px; font-weight: 800; line-height: 1.25">{{ s.a }}</p>
+        </div>
+      </sc-if>
+    </sc-for>
+  </div>
+  <sc-if value="{{ laatste }}" hint-placeholder-val="{{ false }}">
+    <div class="in" style="position: absolute; left: 22px; right: 22px; bottom: 26px; z-index: 2; text-align: center">
+      <p style="margin: 0 0 12px; font-size: 22px; font-weight: 900; line-height: 1.15; color: #007838">Discover together what still tastes good.</p>
+      <a href="05b-wie.html" class="btn" style="background: #007838; color: #faf8f3">Get started</a>
+      <p class="small" style="margin: 8px 0 0; color: rgba(13,12,12,.6)">You need a personal code.</p>
+    </div>
+  </sc-if>
+</div>
+
+</template>
+<script src="assets/dc.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    try { localStorage.removeItem('mh_komt'); localStorage.removeItem('mh_popgezien'); localStorage.removeItem('mh_popgezien_z'); localStorage.removeItem('mh_gevoel'); localStorage.removeItem('mh_zorg_gevoel'); localStorage.removeItem('mh_plan'); } catch (e) {}
+    this.state = { i: -1 };
+    this.t0 = Date.now();
+    this.tick = setInterval(() => {
+      const v = document.querySelector('video.wv');
+      const speelt = !!(v && !v.paused && v.currentTime > 0.05);
+      let n = -1;
+      if (speelt) {
+        const t = v.currentTime;
+        n = t < 3 ? 0 : (t < 8 ? 1 : 2);
+      } else if (Date.now() - this.t0 > 3000) {
+        // video start niet (bv. autoplay geblokkeerd): val terug op de klok
+        const t = (Date.now() - this.t0) / 1000 - 3;
+        n = t < 3 ? 0 : (t < 8 ? 1 : 2);
+      }
+      if (n !== this.state.i) this.setState({ i: n });
+    }, 120);
+  }
+  renderVals() {
+    const data = [
+      { a: 'Food can taste different during your treatment.', b: '', c: '' },
+      { a: 'We find recipes that suit you right now.', b: '', c: '' },
+      { a: 'Together with the people who care for you.', b: 'Discover together what still tastes good.', c: 'You need a personal code.' }
+    ];
+    const i = this.state.i;
+    return {
+      vidOp: i >= 0 ? 1 : 0,
+      slides: data.map((s, n) => ({ ...s, toon: n === i })),
+      laatste: i === data.length - 1
+    };
+  }
+}
+
+;DC.mount(Component);
+</script>
+</body>
+</html>

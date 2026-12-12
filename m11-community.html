@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Community (caregiver)</title>
+<meta name="theme-color" content="#faf8f3">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Munch Hunch">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/mh.css">
+<link rel="stylesheet" href="assets/app.css">
+<style>body{margin:0} @keyframes hulpOp{from{transform:translateY(100%)}to{transform:none}} .hulpOp{animation:hulpOp .35s cubic-bezier(.2,.7,.2,1) both} @keyframes hulpVaag{from{opacity:0}to{opacity:1}} .hulpVaag{animation:hulpVaag .25s both} @keyframes omhoog{from{transform:translateY(100%)}to{transform:none}} .omhoog{animation:omhoog .35s cubic-bezier(.2,.7,.2,1) both} @keyframes vaag{from{opacity:0}to{opacity:1}} .vaag{animation:vaag .25s both} </style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div class="scr" style="position: relative; overflow: hidden">
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 22px 8px">
+    <img src="assets/40c14fdebec427109f229973747fdb62.png" alt="Munch Hunch" style="height: 34px; width: auto">
+    <span class="tag s">Anonymous until you connect</span>
+  </div>
+  <div class="scroll" style="padding: 8px 22px 0">
+    <div class="pop" style="display: flex; justify-content: center; padding-top: 2px"><img src="assets/103ebdd7c15162d17084866561850ca5.png" alt="" style="width: 230px; height: auto; display: block"></div>
+    <h1 class="t1 in" style="margin-top: 10px">Community</h1>
+    <p class="body in d1" style="margin-top: 6px">Other caregivers who cook for someone in treatment. Swap what works.</p>
+
+    <h2 class="t2" style="margin-top: 18px">Caregivers like you</h2>
+    <p class="small" style="margin-top: 4px">They look after someone with a similar taste profile to {{ ritaN }}. Connect to chat.</p>
+    <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 10px">
+      <sc-for list="{{ community }}" as="c" hint-placeholder-count="3">
+        <div class="card" style="display: flex; gap: 12px; align-items: center; padding: 14px">
+          <img src="{{ c.avatar }}" alt="" style="flex: none; width: 56px; height: 56px; border-radius: 28px; background: {{ c.kleur }}; object-fit: cover; border: 2px solid #0d0c0c">
+          <div style="flex: 1; min-width: 0">
+            <p class="t3">{{ c.naam }} <span style="font-size: 13px; font-weight: 800; color: #007838">· {{ c.match }} match</span></p>
+            <p class="small">{{ c.info }}</p>
+          </div>
+          <sc-if value="{{ c.open }}" hint-placeholder-val="{{ true }}">
+            <button class="btn" onClick="{{ c.connect }}" style="flex: none; width: auto; min-height: 44px; padding: 0 14px; font-size: 14px">Connect</button>
+          </sc-if>
+          <sc-if value="{{ c.wacht }}" hint-placeholder-val="{{ false }}">
+            <span class="tag s pop" style="flex: none">Request sent</span>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+
+    <div class="" style="margin-top: 22px; padding: 18px; border-radius: 20px; background: #0d0c0c; color: #faf8f3">
+      <h2 class="t2">Feeling overwhelmed?</h2>
+      <p style="margin-top: 4px; font-size: 14px; line-height: 1.45; color: #d8d2c6">Ask family, friends or volunteers to help with cooking, groceries or simply company.</p>
+      <div style="margin-top: 14px"><button class="btn lime" onClick="{{ openHulp }}" style="display: flex; gap: 8px; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6.4 5.3 5.3 0 0 1 21.3 12C19 16.6 12 21 12 21z"></path></svg>I need help</button></div>
+    </div>
+
+    <div class="" style="margin-top: 24px; display: flex; justify-content: space-between; align-items: center; gap: 10px">
+      <h2 class="t2">Recipes that worked</h2>
+      <button class="btn lime" onClick="{{ openRecept }}" style="flex: none; width: auto; min-height: 44px; padding: 0 14px; font-size: 14px; display: inline-flex; gap: 6px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add a recipe</button>
+    </div>
+    <p class="small" style="margin-top: 4px">Dishes that went down well for others. What worked for {{ ritaN }}?</p>
+    <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 10px">
+      <sc-for list="{{ recepten }}" as="r" hint-placeholder-count="2">
+        <article class="card {{ r.anim }}" style="padding: 14px; display: flex; gap: 12px; align-items: flex-start; border: 2px solid {{ r.rand }}">
+          <sc-if value="{{ r.heeftFoto }}" hint-placeholder-val="{{ true }}"><img src="{{ r.foto }}" alt="" style="flex: none; width: 76px; height: 76px; border-radius: {{ r.rad }}; object-fit: {{ r.fit }}; filter: drop-shadow(0 6px 8px rgba(13,12,12,.18))"></sc-if>
+          <sc-if value="{{ r.geenFoto }}" hint-placeholder-val="{{ false }}">          <span aria-hidden="true" style="flex: none; width: 64px; height: 64px; border-radius: 16px; background: {{ r.kleur }}; display: flex; align-items: center; justify-content: center"><svg width="42" height="42" viewBox="0 0 120 120"><circle cx="60" cy="64" r="46" fill="#ffffff" stroke="#0d0c0c" stroke-width="6"></circle><circle cx="60" cy="64" r="30" fill="{{ r.saus }}"></circle></svg></span></sc-if>
+          <div style="flex: 1; min-width: 0">
+            <div style="display: flex; align-items: center; gap: 6px">
+              <img src="{{ r.avatar }}" alt="" style="width: 22px; height: 22px; border-radius: 11px; background: #bbf06a; object-fit: cover; border: 1.5px solid #0d0c0c">
+              <span class="small" style="font-weight: 800; color: #0d0c0c">{{ r.wie }}</span>
+            </div>
+            <h3 class="t3" style="margin-top: 4px">{{ r.naam }}</h3>
+            <p class="small" style="margin-top: 2px">{{ r.tekst }}</p>
+            <div style="margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap">
+              <sc-for list="{{ r.tags }}" as="t" hint-placeholder-count="2"><span class="tag s">{{ t }}</span></sc-for>
+            </div>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+    <div style="height: 22px"></div>
+  </div>
+
+  <sc-if value="{{ receptOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; justify-content: flex-end">
+      <button aria-label="Close" onClick="{{ sluitRecept }}" class="vaag" style="position: absolute; inset: 0; border: 0; background: rgba(13,12,12,.45); cursor: pointer"></button>
+      <div class="omhoog" role="dialog" aria-modal="true" aria-label="Add a recipe" style="position: relative; max-height: 88%; overflow-y: auto; background: #faf8f3; border-radius: 28px 28px 0 0; padding: 10px 22px 26px">
+        <span aria-hidden="true" style="display: block; margin: 0 auto; width: 44px; height: 5px; border-radius: 3px; background: #d8d2c6"></span>
+        <h2 class="t2" style="margin-top: 14px">Share a recipe that worked</h2>
+        <p class="small" style="margin-top: 4px">Help others who cook for someone in treatment.</p>
+        <label class="lbl" for="rnaam" style="display: block; margin-top: 16px">Name of the dish</label>
+        <input id="rnaam" class="p-input" placeholder="For example: lukewarm rice pudding with pear" value="{{ rNaam }}" onInput="{{ typNaam }}" style="margin-top: 6px; width: 100%; box-sizing: border-box; font-family: inherit">
+        <p class="lbl" style="margin-top: 14px">Why did it work?</p>
+        <div style="margin-top: 6px; display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{ rTags }}" as="t" hint-placeholder-count="6"><button class="{{ t.cls }}" onClick="{{ t.kies }}" aria-pressed="{{ t.on }}">{{ t.naam }}</button></sc-for>
+        </div>
+        <label class="lbl" for="rtekst" style="display: block; margin-top: 14px">Short tip</label>
+        <textarea id="rtekst" class="p-input" rows="2" placeholder="For example: serve lukewarm, so you smell it less." onInput="{{ typTekst }}" style="margin-top: 6px; width: 100%; box-sizing: border-box; font-family: inherit; resize: none; min-height: 70px; padding-top: 12px">{{ rTekst }}</textarea>
+        <p class="lbl" style="margin-top: 14px">Photo (optional)</p>
+        <label style="margin-top: 6px; display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 16px; border: 2px dashed {{ fotoRand }}; background: {{ fotoBg }}; cursor: pointer; min-height: 64px; color: #0d0c0c">
+          <input type="file" accept="image/*" onInput="{{ kiesFoto }}" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none">
+          <sc-if value="{{ heeftRFoto }}" hint-placeholder-val="{{ false }}"><img src="{{ rFotoSrc }}" alt="Your photo" style="flex: none; width: 72px; height: 72px; border-radius: 14px; object-fit: cover"></sc-if>
+          <sc-if value="{{ geenRFoto }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex: none; width: 48px; height: 48px; border-radius: 24px; background: #bbf06a; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0d0c0c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg></span></sc-if>
+          <span style="font-size: 15px; font-weight: 800">{{ fotoLabel }}</span>
+        </label>
+        <button class="{{ deelCls }}" onClick="{{ deelRecept }}" style="margin-top: 16px">Share with the community</button>
+        <p class="small" style="margin-top: 10px; text-align: center">Your recipe appears with your first name. No medical info.</p>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div class="pop" role="status" style="position: absolute; left: 22px; right: 22px; bottom: 98px; z-index: 21; padding: 14px 16px; border-radius: 18px; background: #0d0c0c; color: #faf8f3; display: flex; gap: 10px; align-items: center; font-weight: 800; font-size: 15px">
+      <span style="flex: none; width: 28px; height: 28px; border-radius: 14px; background: #bbf06a; color: #0d0c0c; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+      Your recipe is in the community
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ hulpOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; justify-content: flex-end">
+      <button aria-label="Close" onClick="{{ sluitHulp }}" class="hulpVaag" style="position: absolute; inset: 0; border: 0; background: rgba(13,12,12,.45); cursor: pointer"></button>
+      <div class="hulpOp" role="dialog" aria-modal="true" aria-label="Ask for help" style="position: relative; max-height: 90%; overflow-y: auto; background: #faf8f3; border-radius: 28px 28px 0 0; padding: 10px 22px 24px">
+        <span aria-hidden="true" style="display: block; margin: 0 auto; width: 44px; height: 5px; border-radius: 3px; background: #d8d2c6"></span>
+        <h2 class="t2" style="margin-top: 14px">Ask for help</h2>
+        <p class="small" style="margin-top: 4px">You don't have to do it alone. Choose who gets your request.</p>
+        <p class="lbl" style="margin-top: 16px">Who?</p>
+        <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{ hulpWie }}" as="h" hint-placeholder-count="3">
+            <button onClick="{{ h.kies }}" aria-pressed="{{ h.on }}" style="min-height: 56px; padding: 8px 12px; border-radius: 16px; border: 2px solid {{ h.rand }}; background: {{ h.bg }}; font-family: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 12px; color: #0d0c0c">
+              <span style="flex: none; width: 38px; height: 38px; border-radius: 19px; background: {{ h.kleur }}; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 900; color: #0d0c0c">{{ h.letter }}</span>
+              <span style="flex: 1"><span style="display: block; font-size: 15px; font-weight: 800">{{ h.naam }}</span><span style="display: block; font-size: 12px; color: #3d3b38">{{ h.info }}</span></span>
+              <span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 12px; border: 2px solid #0d0c0c; background: {{ h.vink }}; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#faf8f3" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span>
+            </button>
+          </sc-for>
+        </div>
+        <p class="lbl" style="margin-top: 16px">With what?</p>
+        <div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{ hulpWat }}" as="h" hint-placeholder-count="5"><button class="{{ h.cls }}" onClick="{{ h.kies }}" aria-pressed="{{ h.on }}">{{ h.naam }}</button></sc-for>
+        </div>
+        <p class="lbl" style="margin-top: 16px">When?</p>
+        <div style="margin-top: 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{ hulpWanneer }}" as="h" hint-placeholder-count="3"><button class="{{ h.cls }}" onClick="{{ h.kies }}" aria-pressed="{{ h.on }}" style="justify-content: center; text-align: center">{{ h.naam }}</button></sc-for>
+        </div>
+        <div style="margin-top: 16px; padding: 14px; border-radius: 16px; background: #ffffff; border: 1.5px solid #efe9de">
+          <p class="small" style="font-weight: 800; color: #007838">Your message</p>
+          <p class="small" style="margin-top: 4px; color: #0d0c0c">{{ hulpBericht }}</p>
+        </div>
+        <button class="{{ hulpKnopCls }}" onClick="{{ stuurHulp }}" style="margin-top: 14px">Send my request</button>
+        <p class="small" style="margin-top: 12px; text-align: center">Really can't go on? Call your GP or the hospital nurse. You can also vent anonymously at Tele-Onthaal: 106.</p>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ hulpToast }}" hint-placeholder-val="{{ false }}">
+    <div class="pop" role="status" style="position: absolute; left: 22px; right: 22px; bottom: 98px; z-index: 31; padding: 14px 16px; border-radius: 18px; background: #0d0c0c; color: #faf8f3; display: flex; gap: 10px; align-items: center; font-weight: 800; font-size: 15px">
+      <span style="flex: none; width: 28px; height: 28px; border-radius: 14px; background: #bbf06a; color: #0d0c0c; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+      {{ hulpToastTekst }}
+    </div>
+  </sc-if>
+  <nav class="nav" aria-label="Main menu">
+    <a href="m07-home.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></span>Home</a>
+    <a href="m09-menu.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"></path><path d="M6 10h12"></path><path d="M9 6v1.5M9 13v3"></path></svg></span>Our fridge</a>
+    <a href="m08-scan.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M7 12h10"></path></svg></span>Scan</a>
+    <a href="m10-paspoort.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><circle cx="12" cy="10" r="3"></circle><path d="M9 16h6"></path></svg></span>Passport</a>
+    <a href="m11-community.html" class="on" aria-current="page"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7"></path><path d="M18 14a6 6 0 0 1 3.5 6"></path></svg></span>Community</a>
+  </nav>
+</div>
+
+</template>
+<script src="assets/dc.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { hulpOpen: false, hulpW: {}, hulpH: {}, hulpT: 0, hulpToast: false, hulpNaar: '', con: {}, receptOpen: false, rNaam: '', rTekst: '', rSel: {}, rFoto: '', eigen: [], toast: false }; }
+  componentWillUnmount() { clearTimeout(this.ht); clearTimeout(this.tt); }
+  renderVals() {
+    const st = this.state;
+    let _c = {}; try { _c = JSON.parse(localStorage.getItem('mh_cg') || '{}') || {}; } catch (e) { _c = {}; }
+    const TOM = ((_c.voor || '').trim()) || 'Tom';
+    const RITA = ((_c.pat || '').trim()) || 'Sofie';
+    const TOMI = TOM.charAt(0).toUpperCase();
+
+    const tagNamen = ['Soft', 'Fresh', 'Mild', 'Cold', 'Creamy', 'Little smell'];
+    const basis = [
+      { wie: 'Ann', avatar: 'assets/40a62a24980473284f96a75eed2f1659.png', foto: 'assets/f9ca00a891c06c816f2be3eba343eb2a.jpg', naam: 'Beetroot soup with yoghurt', tekst: 'Lukewarm was perfect. Barely any smell, still tasty.', tags: ['Earthy', 'Sweet'], kleur: '#bbf06a', saus: '#007838' },
+      { wie: 'Lieve', avatar: 'assets/d222108eece27d385f412cbb5ab89788.png', foto: 'assets/a66101f31a5fe1b4969e32412866799d.webp', naam: 'Lukewarm rice pudding with pear', tekst: 'Small bowl, more often during the day. It always went down.', tags: ['Soft', 'Creamy'], kleur: '#efe9de', saus: '#ffffff' }
+    ];
+    const rKlaar = st.rNaam.trim().length > 1;
+    const sluit = () => this.setState({ receptOpen: false });
+
+    const leden = [
+      { id: 'zita', naam: 'Ann', match: '87%', kleur: '#bbf06a', avatar: 'assets/40a62a24980473284f96a75eed2f1659.png', info: 'Cooks for her husband · he is sensitive to smells' },
+      { id: 'marc', naam: 'Marc', match: '81%', kleur: '#007838', avatar: 'assets/c7ad76c969bda1e619d781f6c316fba4.png', info: 'Cooks for his wife · she likes fresh and cold' },
+      { id: 'lieve', naam: 'Lieve', match: '76%', kleur: '#efe9de', avatar: 'assets/d222108eece27d385f412cbb5ab89788.png', info: 'Cooks for her mother · soft and creamy' }
+    ];
+
+    const hMensen = [{ id: 'lies', naam: 'Lies', info: 'Your sister · lives 10 minutes away', kleur: '#bbf06a', letter: 'L' }, { id: 'jan', naam: 'Jan', info: 'Neighbour · often free during the day', kleur: '#efe9de', letter: 'J' }, { id: 'vrijw', naam: 'Volunteers nearby', info: 'People who like to lend a hand', kleur: '#007838', letter: 'V' }];
+    const hWat = ['Cooking', 'Groceries', 'Company', 'Transport', 'A chat'];
+    const hWanneer = ['Today', 'Tomorrow', 'This week'];
+    const hNamen = hMensen.filter((m) => st.hulpW[m.id]).map((m) => m.naam);
+    const hTaken = hWat.filter((x) => st.hulpH[x]).map((x) => x.toLowerCase());
+    const hKlaar = hNamen.length > 0 && hTaken.length > 0;
+    const hLijst = (a) => a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+    const hulpVals = {
+      hulpOpen: st.hulpOpen, hulpToast: st.hulpToast, hulpToastTekst: 'Your request was sent to ' + st.hulpNaar,
+      openHulp: () => this.setState({ hulpOpen: true, hulpToast: false }),
+      sluitHulp: () => this.setState({ hulpOpen: false }),
+      hulpWie: hMensen.map((m) => { const on = !!st.hulpW[m.id]; return { ...m, on: on, bg: on ? '#ffffff' : '#faf8f3', rand: on ? '#007838' : '#efe9de', vink: on ? '#007838' : '#ffffff',
+        kies: () => this.setState({ hulpW: { ...st.hulpW, [m.id]: !on } }) }; }),
+      hulpWat: hWat.map((x) => ({ naam: x, on: !!st.hulpH[x], cls: 'chip' + (st.hulpH[x] ? ' on' : ''), kies: () => this.setState({ hulpH: { ...st.hulpH, [x]: !st.hulpH[x] } }) })),
+      hulpWanneer: hWanneer.map((x, i) => ({ naam: x, on: i === st.hulpT, cls: 'chip' + (i === st.hulpT ? ' on' : ''), kies: () => this.setState({ hulpT: i }) })),
+      hulpBericht: hKlaar ? 'Hi, could you help me ' + hWanneer[st.hulpT].toLowerCase() + ' with ' + hLijst(hTaken) + '? It would mean a lot. Thank you! – ' + TOM : 'Choose who and with what. Then we write your message.',
+      hulpKnopCls: hKlaar ? 'btn' : 'btn off',
+      stuurHulp: () => { if (!hKlaar) return; this.setState({ hulpOpen: false, hulpToast: true, hulpNaar: hLijst(hNamen), hulpW: {}, hulpH: {}, hulpT: 0 }); clearTimeout(this.ht); this.ht = setTimeout(() => this.setState({ hulpToast: false }), 3000); }
+    };
+    return {
+      ritaN: RITA,
+      ...hulpVals,
+      recepten: [...st.eigen.map((e) => ({ ...e, heeftFoto: !!e.foto, geenFoto: !e.foto, fit: 'cover', rad: '14px' })), ...basis.map((b) => ({ fit: 'contain', rad: '0', ...b, heeftFoto: true, geenFoto: false, anim: 'rv', rand: '#ffffff' }))],
+      openRecept: () => this.setState({ receptOpen: true, toast: false }),
+      sluitRecept: sluit, receptOpen: st.receptOpen, toast: st.toast,
+      rNaam: st.rNaam, rTekst: st.rTekst,
+      typNaam: (e) => this.setState({ rNaam: e.target.value }),
+      typTekst: (e) => this.setState({ rTekst: e.target.value }),
+      rTags: tagNamen.map((t) => ({ naam: t, on: !!st.rSel[t], cls: 'chip' + (st.rSel[t] ? ' on' : ''), kies: () => this.setState({ rSel: { ...st.rSel, [t]: !st.rSel[t] } }) })),
+      heeftRFoto: !!st.rFoto, geenRFoto: !st.rFoto, rFotoSrc: st.rFoto,
+      kiesFoto: (e) => {
+        const f = e && e.target && e.target.files && e.target.files[0]; if (!f) return;
+        const rd = new FileReader();
+        rd.onload = () => { const im = new Image(); im.onload = () => { try { const m = 520, k = Math.min(1, m / Math.max(im.width, im.height)); const c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); this.setState({ rFoto: c.toDataURL('image/jpeg', 0.72) }); } catch (x) { this.setState({ rFoto: rd.result }); } }; im.onerror = () => this.setState({ rFoto: rd.result }); im.src = rd.result; };
+        rd.readAsDataURL(f);
+      },
+      fotoLabel: st.rFoto ? 'Change photo' : 'Add a photo of your dish',
+      fotoBg: st.rFoto ? '#bbf06a' : '#ffffff', fotoRand: st.rFoto ? '#0d0c0c' : '#d8d2c6',
+      deelCls: rKlaar ? 'btn' : 'btn off',
+      deelRecept: () => {
+        if (!rKlaar) return;
+        const tags = tagNamen.filter((t) => st.rSel[t]);
+        const nieuw = { wie: TOM + ' · just shared', avatar: 'assets/bc8d29b0118322ff537ff86420bcff9c.png', naam: st.rNaam.trim(), tekst: st.rTekst.trim() || 'Worked well for us.', tags: tags.length ? tags : ['New'], kleur: '#bbf06a', saus: '#007838', anim: 'pop', rand: '#007838', foto: st.rFoto || '' };
+        this.setState({ eigen: [nieuw, ...st.eigen], receptOpen: false, rNaam: '', rTekst: '', rSel: {}, rFoto: '', toast: true });
+        clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: false }), 2600);
+      },
+      community: leden.map((l) => { const c = !!st.con[l.id]; return { ...l, open: !c, wacht: c, connect: () => this.setState({ con: { ...st.con, [l.id]: true } }) }; })
+    };
+  }
+}
+
+;DC.mount(Component);
+</script>
+</body>
+</html>

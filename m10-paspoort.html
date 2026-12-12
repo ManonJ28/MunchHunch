@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Taste passport</title>
+<meta name="theme-color" content="#faf8f3">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Munch Hunch">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/mh.css">
+<link rel="stylesheet" href="assets/app.css">
+<style>body{margin:0} @keyframes zweef{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}} .zweef{animation:zweef 4.2s ease-in-out infinite} @media (prefers-reduced-motion: reduce){.zweef{animation:none}} @keyframes zweef{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}} .zweef{animation:zweef 4.2s ease-in-out infinite} @media (prefers-reduced-motion: reduce){.zweef{animation:none}} @keyframes zweef{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}} .zweef{animation:zweef 4.2s ease-in-out infinite} @media (prefers-reduced-motion: reduce){.zweef{animation:none}} @keyframes zweef{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}} .zweef{animation:zweef 4.2s ease-in-out infinite} @media (prefers-reduced-motion: reduce){.zweef{animation:none}} @keyframes zweef{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}} .zweef{animation:zweef 4.2s ease-in-out infinite} @media (prefers-reduced-motion: reduce){.zweef{animation:none}} @keyframes sheet{from{transform:translateY(100%)}to{transform:none}} @keyframes fade{from{opacity:0}to{opacity:1}} .sheet{animation:sheet .35s cubic-bezier(.2,.7,.2,1) both} .fade{animation:fade .3s ease both} .tempSchuif{position:absolute;inset:0;width:100%;height:44px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:grab;touch-action:pan-y} .tempSchuif:active{cursor:grabbing} .tempSchuif::-webkit-slider-runnable-track{height:44px;background:transparent} .tempSchuif::-moz-range-track{height:44px;background:transparent} .tempSchuif::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:32px;height:32px;margin-top:6px;border-radius:16px;background:#fff;border:3px solid #0d0c0c;box-shadow:0 3px 8px rgba(13,12,12,.25)} .tempSchuif::-moz-range-thumb{width:26px;height:26px;border-radius:16px;background:#fff;border:3px solid #0d0c0c;box-shadow:0 3px 8px rgba(13,12,12,.25)} .tempSchuif:focus-visible::-webkit-slider-thumb{outline:3px solid #007838;outline-offset:2px}</style>
+<script src="assets/vormen.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div class="scr" style="position: relative; overflow: hidden">
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 22px 8px">
+    <img src="assets/40c14fdebec427109f229973747fdb62.png" alt="Munch Hunch" style="height: 34px; width: auto">
+    <span class="tag s">Shared with {{ ritaN }}'s dietitian</span>
+  </div>
+  <div class="scroll" style="padding: 8px 22px 0">
+    <h1 class="t1 in">{{ ritaN }}'s taste passport</h1>
+    <p class="body in d1" style="margin-top: 6px">{{ ritaN }}'s taste changes during treatment. Here you see in plain words what works right now, and what helps when cooking.</p>
+
+    <div class="in d2" style="margin-top: 16px; padding: 16px 18px; border-radius: 22px; background: #007838; color: #faf8f3; display: flex; gap: 12px; align-items: center">
+      <span aria-hidden="true" style="flex: none; position: relative; width: 84px; height: 62px"><img src="{{ bn0 }}" alt="" style="position: absolute; left: 0; top: 4px; width: 38px; height: 38px"><img src="{{ bn1 }}" alt="" style="position: absolute; left: 30px; top: 26px; width: 32px; height: 32px"><img src="{{ bn2 }}" alt="" style="position: absolute; left: 50px; top: 0; width: 30px; height: 30px"></span>
+      <div>
+        <p style="font-size: 12px; font-weight: 800; color: #bbf06a">{{ periodeNaam }} in one sentence</p>
+        <p style="margin-top: 2px; font-size: 17px; font-weight: 800; line-height: 1.3">{{ zin }}</p>
+      </div>
+    </div>
+
+    <div class="in d3" style="margin-top: 14px; padding: 16px 0 14px">
+      <div style="padding: 0 6px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+        <h2 class="t2">The taste compass</h2>
+        <button onClick="{{ wisselUitleg }}" aria-expanded="{{ uitleg }}" style="min-height: 40px; padding: 0 12px; border-radius: 20px; border: 0; background: #efe9de; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap">{{ uitlegKnop }}</button>
+      </div>
+      <sc-if value="{{ uitleg }}" hint-placeholder-val="{{ false }}">
+        <div class="pop" style="margin: 10px 6px 0; padding: 12px 14px; border-radius: 16px; background: #faf8f3">
+          <p class="small" style="color: #0d0c0c">The tongue tastes five tastes. Every shape is one taste, from soft and round to sharp. <b>The hazier a shape, the less that taste works right now.</b> Tap a shape for an explanation and tips.</p>
+        </div>
+      </sc-if>
+      <div id="mh-wrap-b" style="position: relative; height: 570px; margin-top: 4px">
+        <canvas id="mh-gl-b" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; touch-action: pan-y"></canvas>
+        <canvas id="mh-over-b" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; pointer-events: none"></canvas>
+        <button onClick="{{ p0.kies }}" aria-pressed="{{ p0.on }}" aria-label="{{ p0.naam }}: {{ p0.woord }}" style="position: absolute; left: calc(50% - 92px); top: 145px; width: 150px; transform: translateX(-50%); z-index: 2; padding: 0; border: 0; background: none; font-family: inherit; color: #0d0c0c; text-align: center; cursor: pointer"><span style="display: inline-block; padding: 3px 14px; border-radius: 12px; background: {{ p0.bg }}; font-size: 18px; font-weight: 900; line-height: 1.2; transition: background .25s">{{ p0.naam }}</span><span style="display: block; margin-top: 2px; font-size: 12.5px; font-weight: 700; line-height: 1.25; color: {{ p0.wkl }}">{{ p0.woord }}</span></button>
+        <button onClick="{{ p1.kies }}" aria-pressed="{{ p1.on }}" aria-label="{{ p1.naam }}: {{ p1.woord }}" style="position: absolute; left: calc(50% + 92px); top: 145px; width: 150px; transform: translateX(-50%); z-index: 2; padding: 0; border: 0; background: none; font-family: inherit; color: #0d0c0c; text-align: center; cursor: pointer"><span style="display: inline-block; padding: 3px 14px; border-radius: 12px; background: {{ p1.bg }}; font-size: 18px; font-weight: 900; line-height: 1.2; transition: background .25s">{{ p1.naam }}</span><span style="display: block; margin-top: 2px; font-size: 12.5px; font-weight: 700; line-height: 1.25; color: {{ p1.wkl }}">{{ p1.woord }}</span></button>
+        <button onClick="{{ p2.kies }}" aria-pressed="{{ p2.on }}" aria-label="{{ p2.naam }}: {{ p2.woord }}" style="position: absolute; left: calc(50% - 92px); top: 328px; width: 150px; transform: translateX(-50%); z-index: 2; padding: 0; border: 0; background: none; font-family: inherit; color: #0d0c0c; text-align: center; cursor: pointer"><span style="display: inline-block; padding: 3px 14px; border-radius: 12px; background: {{ p2.bg }}; font-size: 18px; font-weight: 900; line-height: 1.2; transition: background .25s">{{ p2.naam }}</span><span style="display: block; margin-top: 2px; font-size: 12.5px; font-weight: 700; line-height: 1.25; color: {{ p2.wkl }}">{{ p2.woord }}</span></button>
+        <button onClick="{{ p3.kies }}" aria-pressed="{{ p3.on }}" aria-label="{{ p3.naam }}: {{ p3.woord }}" style="position: absolute; left: calc(50% + 92px); top: 328px; width: 150px; transform: translateX(-50%); z-index: 2; padding: 0; border: 0; background: none; font-family: inherit; color: #0d0c0c; text-align: center; cursor: pointer"><span style="display: inline-block; padding: 3px 14px; border-radius: 12px; background: {{ p3.bg }}; font-size: 18px; font-weight: 900; line-height: 1.2; transition: background .25s">{{ p3.naam }}</span><span style="display: block; margin-top: 2px; font-size: 12.5px; font-weight: 700; line-height: 1.25; color: {{ p3.wkl }}">{{ p3.woord }}</span></button>
+        <button onClick="{{ p4.kies }}" aria-pressed="{{ p4.on }}" aria-label="{{ p4.naam }}: {{ p4.woord }}" style="position: absolute; left: 50%; top: 511px; width: 150px; transform: translateX(-50%); z-index: 2; padding: 0; border: 0; background: none; font-family: inherit; color: #0d0c0c; text-align: center; cursor: pointer"><span style="display: inline-block; padding: 3px 14px; border-radius: 12px; background: {{ p4.bg }}; font-size: 18px; font-weight: 900; line-height: 1.2; transition: background .25s">{{ p4.naam }}</span><span style="display: block; margin-top: 2px; font-size: 12.5px; font-weight: 700; line-height: 1.25; color: {{ p4.wkl }}">{{ p4.woord }}</span></button>
+      </div>
+      <div style="padding: 0 6px; display: flex; align-items: center; gap: 8px">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9" fill="#e9f8c9" stroke="#b7b2a8" stroke-width="2" stroke-dasharray="3 3"></circle></svg>
+        <p class="small" style="color: #0d0c0c; font-weight: 700">The hazier the shape, the less that taste works right now.</p>
+      </div>
+      <sc-if value="{{ toonHint }}" hint-placeholder-val="{{ true }}"><p class="small" style="margin: 6px 6px 0">Tap a shape for tips. Drag it to turn it around.</p></sc-if>
+
+      <p class="lbl" style="margin: 16px 6px 0">Scroll through the treatment</p>
+      <div role="radiogroup" aria-label="Period" style="margin: 8px 6px 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 16px; background: #efe9de">
+        <sc-for list="{{ periodes }}" as="c" hint-placeholder-count="4">
+          <button role="radio" aria-checked="{{ c.on }}" onClick="{{ c.kies }}" style="min-height: 44px; border: 0; border-radius: 12px; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; background: {{ c.bg }}; color: {{ c.kl }}; transition: background .25s">{{ c.naam }}</button>
+        </sc-for>
+      </div>
+      <p class="small" style="margin: 8px 6px 0">{{ verschil }}</p>
+    </div>
+    <div id="smaakuitleg" class="card" style="margin-top: 14px; border: 2px solid #0d0c0c; scroll-margin: 16px">
+      <div class="{{ kaartAnim }}">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
+          <div style="display: flex; align-items: center; gap: 10px"><img src="{{ sel.icoon }}" alt="" style="flex: none; width: 36px; height: 36px; object-fit: contain"><h2 class="t2">{{ sel.naam }}</h2></div>
+          <span class="tag" style="background: {{ sel.fill }}; color: {{ sel.tagKl }}; border: {{ sel.rand }}">{{ sel.woord }}</span>
+        </div>
+        <p class="small" style="margin-top: 4px">{{ ritaN }} tastes it in: {{ sel.zoals }}</p>
+        <p class="body" style="margin-top: 10px; color: #0d0c0c">{{ sel.nu }}</p>
+        <p class="lbl" style="margin-top: 14px">{{ sel.tipKop }}</p>
+        <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{ sel.tips }}" as="t" hint-placeholder-count="3">
+            <div style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: none; margin-top: 2px; width: 22px; height: 22px; border-radius: 11px; background: #bbf06a; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0d0c0c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span><span class="small" style="color: #0d0c0c">{{ t }}</span></div>
+          </sc-for>
+        </div>
+        <p class="lbl" style="margin-top: 18px">How {{ sel.naamKlein }} changed</p>
+        <svg viewBox="0 0 320 116" width="100%" aria-label="{{ sel.grafiekLabel }}" role="img" style="margin-top: 6px; display: block">
+          <rect x="72" y="8" width="246" height="30" rx="6" fill="#dcefe0"></rect>
+          <rect x="72" y="40" width="246" height="23" rx="6" fill="#eef9d9"></rect>
+          <rect x="72" y="65" width="246" height="18" rx="6" fill="#f4efe6"></rect>
+          <rect x="72" y="85" width="246" height="25" rx="6" fill="#ffffff" stroke="#d8d2c6" stroke-dasharray="4 4"></rect>
+          <text x="0" y="28" font-size="12" font-weight="700" fill="#0d0c0c">Good</text>
+          <text x="0" y="56" font-size="12" font-weight="700" fill="#0d0c0c">Okay</text>
+          <text x="0" y="78" font-size="12" font-weight="700" fill="#0d0c0c">Different</text>
+          <text x="0" y="102" font-size="12" font-weight="700" fill="#0d0c0c">Not now</text>
+          <polyline points="{{ sel.lijn }}" fill="none" stroke="#0d0c0c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          <circle cx="{{ sel.g0.x }}" cy="{{ sel.g0.y }}" r="{{ sel.g0.r }}" fill="{{ sel.g0.fill }}" stroke="#0d0c0c" stroke-width="2"></circle>
+          <circle cx="{{ sel.g1.x }}" cy="{{ sel.g1.y }}" r="{{ sel.g1.r }}" fill="{{ sel.g1.fill }}" stroke="#0d0c0c" stroke-width="2"></circle>
+          <circle cx="{{ sel.g2.x }}" cy="{{ sel.g2.y }}" r="{{ sel.g2.r }}" fill="{{ sel.g2.fill }}" stroke="#0d0c0c" stroke-width="2"></circle>
+          <circle cx="{{ sel.g3.x }}" cy="{{ sel.g3.y }}" r="{{ sel.g3.r }}" fill="{{ sel.g3.fill }}" stroke="#0d0c0c" stroke-width="2"></circle>
+        </svg>
+        <div aria-hidden="true" style="position: relative; height: 34px; margin-top: 2px">
+          <sc-for list="{{ sel.labels }}" as="l" hint-placeholder-count="4"><span style="position: absolute; left: {{ l.x }}%; top: 0; transform: translateX(-50%); text-align: center; font-size: 12px; line-height: 1.15; font-weight: {{ l.fw }}; color: #0d0c0c; white-space: nowrap">{{ l.label }}</span></sc-for>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="t2" style="margin-top: 26px">What does {{ ritaN }} notice now?</h2>
+    <p class="small" style="margin-top: 2px">Tap what {{ ritaN }} recognises. You get cooking tricks, and the menu adapts.</p>
+    <div class="" style="margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <sc-for list="{{ klachten }}" as="k" hint-placeholder-count="6">
+        <button onClick="{{ k.kies }}" aria-pressed="{{ k.open }}" style="position: relative; min-height: 96px; padding: 12px; border-radius: 18px; border: 2px solid {{ k.rand }}; background: {{ k.bg }}; font-family: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; color: #0d0c0c; transition: background .2s, border-color .2s">
+          <span style="width: 36px; height: 36px; border-radius: 12px; background: {{ k.icoBg }}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ k.ico }}"></path></svg></span>
+          <span style="font-size: 14px; font-weight: 800; line-height: 1.25">{{ k.naam }}</span>
+          <sc-if value="{{ k.actief }}" hint-placeholder-val="{{ false }}"><span class="tag" style="position: absolute; top: 10px; right: 10px; background: #007838; color: #faf8f3; font-size: 11px">With {{ ritaN }}</span></sc-if>
+        </button>
+      </sc-for>
+    </div>
+    <sc-if value="{{ heeftKlacht }}" hint-placeholder-val="{{ true }}">
+      <div class="pop" style="margin-top: 12px; padding: 16px; border-radius: 22px; background: #0d0c0c; color: #faf8f3">
+        <p style="font-size: 12px; font-weight: 800; color: #bbf06a">Tricks that help</p>
+        <h3 style="margin-top: 2px; font-size: 19px; font-weight: 900">{{ kl.naam }}</h3>
+        <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{ kl.tips }}" as="t" hint-placeholder-count="3">
+            <div style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: none; margin-top: 7px; width: 8px; height: 8px; border-radius: 4px; background: #bbf06a"></span><span style="font-size: 14px; line-height: 1.45; color: #e9e5dd">{{ t }}</span></div>
+          </sc-for>
+        </div>
+        <p style="margin-top: 12px; padding: 10px 12px; border-radius: 14px; background: #2b2a28; font-size: 13px; line-height: 1.4"><b style="color: #bbf06a">In the menu:</b> {{ kl.box }}</p>
+        <button onClick="{{ kl.wissel }}" style="margin-top: 12px; width: 100%; min-height: 48px; border-radius: 24px; border: 2px solid #faf8f3; background: {{ kl.knopBg }}; color: {{ kl.knopKl }}; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer">{{ kl.knop }}</button>
+      </div>
+    </sc-if>
+    <p class="small" style="margin-top: 10px">The menu now takes into account: <b style="color: #0d0c0c">{{ actiefLijst }}</b></p>
+
+    <div class="card" style="margin-top: 22px">
+      <h2 class="t2">How does {{ ritaN }} like to eat?</h2>
+      <p class="small" style="margin-top: 2px">Warm food tastes and smells stronger than cold.</p>
+      <div style="margin-top: 14px; position: relative; height: 44px">
+        <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 15px; height: 14px; border-radius: 7px; background: linear-gradient(90deg, #9edcfa, #bbf06a 50%, #f2a64b)"></div>
+        <input class="tempSchuif" type="range" min="0" max="2" step="1" value="{{ temp }}" onInput="{{ schuif }}" aria-label="Temperature" aria-valuetext="{{ tempNaam }}">
+      </div>
+      <div aria-hidden="true" style="margin-top: 2px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
+        <sc-for list="{{ temps }}" as="t" hint-placeholder-count="3"><span style="text-align: {{ t.align }}; font-size: 14px; font-weight: {{ t.fw }}; color: {{ t.kl }}">{{ t.naam }}</span></sc-for>
+      </div>
+      <p class="small" style="margin-top: 10px; color: #0d0c0c">{{ tempTekst }}</p>
+      <p class="lbl" style="margin-top: 16px">Mouthfeel with {{ tempNaam }} food</p>
+      <div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{ mond }}" as="m" hint-placeholder-count="4"><span class="{{ m.cls }}">{{ m.tekst }}</span></sc-for>
+      </div>
+    </div>
+
+    <div class="" style="margin-top: 14px; padding: 18px; border-radius: 20px; background: #efe9de">
+      <h2 class="t2">Avoid for now</h2>
+      <p class="small" style="margin-top: 4px; color: #3d3b38">We leave these ingredients out of the menu until the passport says otherwise.</p>
+      <div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px">
+        <span class="tag" style="background: #0d0c0c; color: #faf8f3">Rocket</span><span class="tag" style="background: #0d0c0c; color: #faf8f3">Coffee</span><span class="tag" style="background: #0d0c0c; color: #faf8f3">Garlic</span><span class="tag" style="background: #0d0c0c; color: #faf8f3">Fried fish</span><span class="tag" style="background: #0d0c0c; color: #faf8f3">Watercress</span>
+      </div>
+    </div>
+    <a href="m08-scan.html" class="" style="margin-top: 14px; display: flex; align-items: center; gap: 14px; border-radius: 24px; background: #bbf06a; padding: 18px">
+      <div style="flex: 1">
+        <div class="t3">2 review sheets waiting</div>
+        <p class="small" style="margin-top: 4px; color: #2b2a28">Scan them and the passport adapts.</p>
+      </div>
+      <span style="flex: none; width: 48px; height: 48px; border-radius: 24px; background: #0d0c0c; color: #bbf06a; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+    </a>
+    <button class="btn" onClick="{{ openDeel }}" style="margin-top: 14px; display: flex; gap: 8px; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path></svg>Share with family and loved ones</button>
+    <p class="small" style="margin-top: 12px; text-align: center">Tips based on the taste compass of the World Cancer Research Fund.</p>
+    <div style="height: 22px"></div>
+  </div>
+  <sc-if value="{{ deel }}" hint-placeholder-val="{{ false }}">
+    <div class="fade" onClick="{{ sluitDeel }}" style="position: absolute; inset: 0; background: rgba(13,12,12,.45); z-index: 6"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Share taste passport" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; background: #faf8f3; border-radius: 28px 28px 0 0; padding: 12px 22px 28px">
+      <span aria-hidden="true" style="display: block; width: 44px; height: 5px; border-radius: 3px; background: #d8d2c6; margin: 0 auto 14px"></span>
+      <h2 class="t2">Share {{ ritaN }}'s taste passport</h2>
+      <p class="small" style="margin-top: 4px">So family knows what {{ ritaN }} enjoys now, even without the app.</p>
+      <div style="margin-top: 18px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{ kanalen }}" as="k" hint-placeholder-count="4">
+          <button onClick="{{ k.kies }}" style="display: flex; flex-direction: column; align-items: center; gap: 8px; background: none; border: 0; padding: 4px 0; font-family: inherit; cursor: pointer; color: #0d0c0c">
+            <span style="width: 58px; height: 58px; border-radius: 18px; background: {{ k.bg }}; color: {{ k.kl }}; display: flex; align-items: center; justify-content: center">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ k.ico }}"></path></svg>
+            </span>
+            <span style="font-size: 12px; font-weight: 700">{{ k.naam }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <button class="btn sec" onClick="{{ sluitDeel }}" style="margin-top: 18px">Cancel</button>
+    </div>
+  </sc-if>
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div class="pop" role="status" style="position: absolute; left: 22px; right: 22px; bottom: 96px; z-index: 8; padding: 14px 16px; border-radius: 18px; background: #0d0c0c; color: #faf8f3; font-size: 14px; font-weight: 700">Taste passport shared via {{ kanaal }}</div>
+  </sc-if>
+  <nav class="nav" aria-label="Main menu">
+    <a href="m07-home.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></span>Home</a>
+    <a href="m09-menu.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"></path><path d="M6 10h12"></path><path d="M9 6v1.5M9 13v3"></path></svg></span>Our fridge</a>
+    <a href="m08-scan.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M7 12h10"></path></svg></span>Scan</a>
+    <a href="m10-paspoort.html" class="on" aria-current="page"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><circle cx="12" cy="10" r="3"></circle><path d="M9 16h6"></path></svg></span>Passport</a>
+    <a href="m11-community.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7"></path><path d="M18 14a6 6 0 0 1 3.5 6"></path></svg></span>Community</a>
+  </nav>
+</div>
+
+</template>
+<script src="assets/dc.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { smaak: 0, periode: 3, getikt: false, uitleg: false, klacht: 'geur', actief: { geur: true, metaal: true }, temp: 1, flip: 0, deel: false, toast: false, kanaal: '' };
+  }
+  componentDidMount() { this.startVormen(0); }
+  componentDidUpdate() { this.pushVormen(); }
+  componentWillUnmount() { clearTimeout(this.t); clearTimeout(this.tv); if (this.eng) { try { this.eng.stop(); } catch (e) {} this.eng = null; } }
+  startVormen(n) {
+    if (this.eng) return;
+    const gl = document.getElementById('mh-gl-b'), over = document.getElementById('mh-over-b'), wrap = document.getElementById('mh-wrap-b');
+    if (!gl || !over || !wrap || !window.MHVormen) { if (n < 40) this.tv = setTimeout(() => this.startVormen(n + 1), 150); return; }
+    this.glEl = gl;
+    this.eng = window.MHVormen.start({ gl: gl, over: over, wrap: wrap, onKies: (i) => { if (this.kies) this.kies(i); }, onFout: () => {} });
+    this.pushVormen();
+  }
+  pushVormen() {
+    if (this.eng && this.glEl && document.getElementById('mh-gl-b') !== this.glEl) { try { this.eng.stop(); } catch (e) {} this.eng = null; this.startVormen(0); return; }
+    if (this.eng && this.vorm) this.eng.zet(this.vorm);
+  }
+  renderVals() {
+    const st = this.state;
+    let _c = {}; try { _c = JSON.parse(localStorage.getItem('mh_cg') || '{}') || {}; } catch (e) { _c = {}; }
+    const TOM = ((_c.voor || '').trim()) || 'Tom';
+    const RITA = ((_c.pat || '').trim()) || 'Sofie';
+    const TOMI = TOM.charAt(0).toUpperCase();
+
+    const niveau = (v) => v >= 70 ? 0 : v >= 45 ? 1 : v >= 25 ? 2 : 3;
+    const N = [
+      { woord: 'Tastes good', kort: 'Good', fill: '#007838', tagKl: '#faf8f3', rand: '0', nu: 'Tastes good right now. This will appear more often on the menu.' },
+      { woord: 'Okay', kort: 'Okay', fill: '#bbf06a', tagKl: '#0d0c0c', rand: '0', nu: 'Okay. We use it in moderation and mild.' },
+      { woord: 'Tastes different', kort: 'Different', fill: '#e6dfd1', tagKl: '#0d0c0c', rand: '0', nu: 'Tastes different from before. Small amounts still work.' },
+      { woord: 'Not now', kort: 'Not now', fill: '#ffffff', tagKl: '#0d0c0c', rand: '2px dashed #b7b2a8', nu: 'Disappointing right now. The menu leaves it out until it gets better.' }
+    ];
+    const smaken = [
+      { naam: 'Sweet', zoals: 'honey, fruit, carrot, sweet potato', tips: ['Sweet vegetables: red pepper, onion, carrot, sweet potato, stewed pear', 'A spoon of fruit compote, chutney or a little milk', 'Herbs: dill, basil, cardamom, cumin'] },
+      { naam: 'Sour', zoals: 'lemon, yoghurt, tomato, pickle', tips: ['A splash of vinegar or lime, or some pickle', 'Buttermilk, berries, chicory or ham', 'Herbs: lemon balm, dill, parsley'] },
+      { naam: 'Salty', zoals: 'cheese, broth, anchovy', tips: ['Mature cheese, samphire, mustard or anchovy', 'Try a salad with chicken or fish, or a hearty soup', 'Herbs: parsley, cardamom, chives'] },
+      { naam: 'Bitter', zoals: 'coffee, rocket, chicory, green pepper', tips: ['A vinaigrette, olives or some crème fraîche softens bitter', 'Want to try? Start with a little spinach or chicory', 'Herbs: basil, celery leaf, turmeric, bay leaf'] },
+      { naam: 'Savoury', zoals: 'broth, parmesan, tomato sauce (umami)', tips: ['A splash of broth, some butter or balsamic', 'A pinch of parmesan or a little fish sauce', 'Herbs: ginger, coriander, parsley, cardamom'] }
+    ];
+    const periodes = [
+      { naam: 'Taste kit', kort: 'Taste kit', lang: 'After the taste kit', w: [74, 70, 62, 40, 66] },
+      { naam: 'Cycle 1', kort: 'Cycle 1', lang: 'Cycle 1', w: [76, 70, 58, 30, 56] },
+      { naam: 'Cycle 2', kort: 'Cycle 2', lang: 'Cycle 2', w: [82, 68, 48, 22, 46] },
+      { naam: 'Now', kort: 'Now', lang: 'Now', w: [80, 76, 52, 15, 40] }
+    ];
+    const scrollNaarUitleg = () => {
+      setTimeout(() => {
+        try {
+          const el = document.getElementById('smaakuitleg');
+          if (!el) return;
+          let c = el.parentElement;
+          while (c && c !== document.body) { const o = getComputedStyle(c).overflowY; if ((o === 'auto' || o === 'scroll') && c.scrollHeight > c.clientHeight) break; c = c.parentElement; }
+          if (!c || c === document.body) return;
+          const r = el.getBoundingClientRect(), cr = c.getBoundingClientRect();
+          const nodig = Math.min(r.bottom - cr.bottom + 20, r.top - cr.top - 16);
+          if (nodig > 0) c.scrollBy({ top: nodig, behavior: 'smooth' });
+        } catch (e) {}
+      }, 90);
+    };
+    const bol = (w, i, on, kies) => {
+      const n = N[niveau(w)];
+      const weg = niveau(w) === 3;
+      return { naam: smaken[i].naam, woord: n.kort, on: on, bg: 'transparent', wkl: weg ? '#828282' : '#0d0c0c', kies: kies };
+    };
+    const IC = ['assets/cd278937a87ffd64150493d34e7845a3.png','assets/cabf4a6d9dcf78266ff8342bf8211e08.png','assets/3b3c632fe8b4a105ecd5daf4e78efa56.png','assets/4aaba92614f6cd370d832d03f831957d.png','assets/e7124514200b21aea141a1788f753791.png'], IW = ['assets/10a98169d6cfcf9198224b6efb23c29d.png','assets/a46aaf082ae478132d479016331c944b.png','assets/5b544a2d2f9f57f98b7ec4ab96c5dc7e.png','assets/d747f91bae79cb5bc2dd73da0fc82221.png','assets/f28e99811bab49b951ab2b7f265a18c2.png'];
+    const selInfo = (w, i) => {
+      const n = N[niveau(w[i])];
+      return { icoon: IC[i], naam: smaken[i].naam, naamKlein: smaken[i].naam.toLowerCase(), zoals: smaken[i].zoals, tips: smaken[i].tips, woord: n.woord, fill: n.fill, tagKl: n.tagKl, rand: n.rand === '0' ? '0' : n.rand, nu: n.nu,
+        tipKop: niveau(w[i]) >= 2 ? 'Want to try anyway? Here is how to soften it' : 'Get more out of it' };
+    };
+
+    const per = periodes[st.periode];
+    const w = per.w;
+    const kiesSmaak = (i) => () => { this.setState({ smaak: i, flip: st.flip + 1, getikt: true }); scrollNaarUitleg(); };
+    const p = {};
+    this.kies = (i) => kiesSmaak(i)();
+    this.vorm = { niv: w.map((v) => niveau(v)), sel: st.smaak };
+    smaken.forEach((s, i) => { p['p' + i] = bol(w[i], i, st.smaak === i, kiesSmaak(i)); });
+    const sorted = w.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]);
+    const top2 = sorted.slice(0, 2).map((x) => smaken[x[1]].naam.toLowerCase());
+    const laag = sorted[4];
+    const zin = top2[0].charAt(0).toUpperCase() + top2[0].slice(1) + ' and ' + top2[1] + ' taste best. ' + (laag[0] < 45 ? smaken[laag[1]].naam + ' is disappointing.' : 'Everything still tastes familiar.');
+    let verschil = 'This is how it tasted after the taste kit. Pick a cycle to see what changed.';
+    if (st.periode > 0) {
+      const d = w.map((v, i) => [v - periodes[0].w[i], i]).sort((a, b) => a[0] - b[0]);
+      const dn = d[0], up = d[4];
+      verschil = 'Since the taste kit: ' + smaken[dn[1]].naam.toLowerCase() + ' got worse the most' + (up[0] > 3 ? ', ' + smaken[up[1]].naam.toLowerCase() + ' tastes better than then.' : '.');
+    }
+    const sel = selInfo(w, st.smaak);
+    const xs = [100, 172, 244, 304];
+    const yv = (v) => Math.round(v >= 70 ? 34 - (v - 70) / 30 * 22 : v >= 45 ? 59 - (v - 45) / 25 * 15 : v >= 25 ? 79 - (v - 25) / 20 * 10 : 104 - v / 25 * 14);
+    const reeks = periodes.map((x) => x.w[st.smaak]);
+    sel.lijn = reeks.map((v, k) => xs[k] + ',' + yv(v)).join(' ');
+    reeks.forEach((v, k) => { sel['g' + k] = { x: xs[k], y: yv(v), r: k === st.periode ? 9 : 6.5, fill: N[niveau(v)].fill, label: periodes[k].kort, fw: k === st.periode ? 900 : 600 }; });
+    sel.labels = reeks.map((v, k) => ({ label: periodes[k].kort, x: ((xs[k] / 320) * 100).toFixed(1), fw: k === st.periode ? 900 : 600 }));
+    sel.grafiekLabel = smaken[st.smaak].naam + ' per period: ' + reeks.map((v, k) => periodes[k].kort + ' ' + N[niveau(v)].kort).join(', ');
+    const kl = [
+      { id: 'veel', naam: 'Taste too strong', ico: 'M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5', tips: ['Choose neutral dishes: mash, egg, vegetables in a milk sauce, bread or rusks', 'Eat lukewarm: warm food tastes stronger than cold', 'Try out which temperature tastes best'], box: 'milder dishes and fewer spices.' },
+      { id: 'weinig', naam: 'Almost no taste', ico: 'M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4', tips: ['Grill or roast vegetables instead of boiling them', 'Fresh, strong tastes: lemon, ginger, a bit of hot sauce or vinegar', 'Something crunchy makes a meal livelier'], box: 'more fresh and spicy accents.' },
+      { id: 'geur', naam: 'Smells too strong', ico: 'M8 6c2 2-2 4 0 6s-2 4 0 6M12 4c2 2-2 4 0 6s-2 4 0 6M16 6c2 2-2 4 0 6s-2 4 0 6', tips: ['Eat lukewarm or at room temperature: cold food smells less', 'Cold dishes: smoothie, cold soup, meal or pasta salad, ice cream', 'Let someone else cook, or eat in another room'], box: 'more cold and lukewarm dishes with a mild smell.' },
+      { id: 'karton', naam: 'Tastes like cardboard', ico: 'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10', tips: ['Leave out for now: garlic, coriander, cream, bacon, watercress', 'Choose fresh and fruity, or savoury instead', 'A splash of lemon can wake up a dish'], box: 'no garlic, cream or bacon, more fresh and fruity.' },
+      { id: 'metaal', naam: 'Metallic taste', ico: 'M7 3v8a3 3 0 0 0 6 0V3M10 3v18M17 3c-2 2-2 6 0 8v10', tips: ['Eat with plastic or wooden cutlery', 'Rinse your mouth or drink something before eating', 'A little honey or grated carrot', 'Herbs: cinnamon, basil, oregano, pepper, thyme'], box: 'soft sweet accents and nothing from a tin.' },
+      { id: 'droog', naam: 'Dry mouth', ico: 'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z', tips: ['Extra sauce, gravy or a knob of butter', 'Soup, stew or mash with extra milk', 'Drink with your meal: water, tea, lemonade, buttermilk'], box: 'more sauce and soups, nothing dry.' }
+    ];
+    const a = st.actief;
+    const open = kl.find((k) => k.id === st.klacht);
+    const actiefNamen = kl.filter((k) => a[k.id]).map((k) => k.naam.toLowerCase());
+    const temps = [['Cold', 'Cold: smell and taste are the mildest. Good for nausea.'], ['Lukewarm', 'Lukewarm tastes best now: less smell, still flavour.'], ['Warm', 'Warm: everything tastes and smells stronger.']];
+    return {
+      bn0: IW[sorted[0][1]], bn1: IW[sorted[1][1]], bn2: IW[sorted[2][1]],
+      p0: p.p0, p1: p.p1, p2: p.p2, p3: p.p3, p4: p.p4,
+      toonHint: !st.getikt,
+      periodeNaam: per.lang, zin: zin, verschil: verschil,
+      periodes: periodes.map((x, i) => ({ naam: x.naam, kort: x.kort, on: i === st.periode, bg: i === st.periode ? '#0d0c0c' : 'transparent', kl: i === st.periode ? '#faf8f3' : '#0d0c0c', kies: () => this.setState({ periode: i }) })),
+      legenda: N.map((n) => ({ naam: n.woord, c: n.fill, b: n.rand === '0' ? '0' : '1.5px dashed #b7b2a8' })),
+      uitleg: st.uitleg, uitlegKnop: st.uitleg ? 'Close explanation' : 'How do I read this?',
+      wisselUitleg: () => this.setState({ uitleg: !st.uitleg }),
+      sel: sel,
+      kaartAnim: st.flip % 2 ? 'pop' : 'in',
+      klachten: kl.map((k) => ({ naam: k.naam, ico: k.ico, actief: !!a[k.id], open: k.id === st.klacht,
+        bg: k.id === st.klacht ? '#bbf06a' : '#ffffff', rand: k.id === st.klacht ? '#0d0c0c' : (a[k.id] ? '#007838' : '#efe9de'),
+        icoBg: k.id === st.klacht ? '#ffffff' : '#efe9de',
+        kies: () => this.setState({ klacht: k.id }) })),
+      heeftKlacht: !!open,
+      kl: { naam: open.naam, tips: open.tips, box: open.box,
+        knop: a[open.id] ? RITA + ' no longer recognises this' : RITA + ' recognises this',
+        knopBg: a[open.id] ? 'transparent' : '#bbf06a', knopKl: a[open.id] ? '#faf8f3' : '#0d0c0c',
+        wissel: () => this.setState({ actief: { ...a, [open.id]: !a[open.id] } }) },
+      ritaN: RITA,
+      actiefLijst: actiefNamen.length ? actiefNamen.join(', ') : 'nothing selected yet',
+      temps: temps.map((t, i) => ({ naam: t[0], align: ['left', 'center', 'right'][i], fw: i === st.temp ? '900' : '600', kl: i === st.temp ? '#0d0c0c' : '#828282' })),
+      temp: st.temp, schuif: (e) => this.setState({ temp: Number(e.target.value) }),
+      tempPos: ['8%', '50%', '92%'][st.temp], tempTekst: temps[st.temp][1],
+      tempNaam: ['koud', 'lauw', 'warm'][st.temp],
+      mond: [
+        [['Soft', 'smoothie, yoghurt', 1], ['Creamy', 'cold soup, ice cream', 1], ['Fresh and cool', 'cucumber, fruit', 1], ['Crunchy', 'rather not', 0]],
+        [['Soft', 'mash, rice pudding', 1], ['Creamy', 'risotto, stew', 1], ['Crunchy', 'rather not', 0], ['Dry', 'rather not', 0]],
+        [['Soft', 'stew, mash', 1], ['With sauce', 'gravy, extra milk', 1], ['Dry', 'rather not', 0], ['Fried', 'smells strong', 0]]
+      ][st.temp].map((m) => ({ tekst: m[0] + ' · ' + m[1], cls: m[2] ? 'tag g' : 'tag s' })),
+      deel: st.deel, toast: st.toast, kanaal: st.kanaal,
+      openDeel: () => this.setState({ deel: true }),
+      sluitDeel: () => this.setState({ deel: false }),
+      kanalen: [
+        ['WhatsApp', '#25a244', '#ffffff', 'M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z'],
+        ['Message', '#bbf06a', '#0d0c0c', 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'],
+        ['Email', '#efe9de', '#0d0c0c', 'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6'],
+        ['Link', '#0d0c0c', '#faf8f3', 'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7']
+      ].map((k) => ({ naam: k[0], bg: k[1], kl: k[2], ico: k[3], kies: () => { this.setState({ deel: false, toast: true, kanaal: k[0] }); clearTimeout(this.t); this.t = setTimeout(() => this.setState({ toast: false }), 2600); } }))
+    };
+  }
+}
+
+;DC.mount(Component);
+</script>
+</body>
+</html>

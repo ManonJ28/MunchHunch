@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Sign your consent</title>
+<meta name="theme-color" content="#faf8f3">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Munch Hunch">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/mh.css">
+<link rel="stylesheet" href="assets/app.css">
+<style>body{margin:0} @keyframes draai{to{transform:rotate(360deg)}} .spin{width:104px;height:104px;border-radius:52px;border:7px solid #efe9de;border-top-color:#007838;animation:draai 1s linear infinite} @keyframes stip{0%,80%,100%{opacity:.25}40%{opacity:1}} .stip{animation:stip 1.2s infinite} @media (prefers-reduced-motion: reduce){.spin,.stip{animation:none}}</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div class="scr">
+  <sc-if value="{{ isKies }}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 22px 0">
+      <a href="06c-toestemming.html" class="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Back</a>
+      <div style="display: flex; align-items: center; gap: 14px"><a href="06e-onderweg.html" style="min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 700; color: #828282">Skip</a><img src="assets/40c14fdebec427109f229973747fdb62.png" alt="Munch Hunch" style="height: 30px; width: auto"></div>
+    </div>
+    <div style="padding: 10px 22px 0"><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px" aria-hidden="true"><span style="height: 6px; border-radius: 3px; background: #007838"></span><span style="height: 6px; border-radius: 3px; background: #007838"></span><span style="height: 6px; border-radius: 3px; background: #007838"></span></div></div>
+    <div class="scroll" style="padding: 16px 22px 0">
+      <span class="tag g in">Step 3 of 3</span>
+      <h1 class="t1 in d1" style="margin-top: 10px">Sign your consent</h1>
+      <p class="body in d2" style="margin-top: 6px">Tap how you want to sign. Digitally, or on paper if you prefer.</p>
+      <div role="radiogroup" aria-label="How do you want to sign?" class="in d3" style="margin-top: 18px; display: flex; flex-direction: column; gap: 10px">
+        <sc-for list="{{ opties }}" as="o" hint-placeholder-count="3">
+          <button role="radio" aria-checked="{{ o.on }}" onClick="{{ o.kies }}" style="text-align: left; min-height: 78px; padding: 14px 16px; border-radius: 20px; border: 3px solid {{ o.rand }}; background: {{ o.bg }}; font-family: inherit; cursor: pointer; display: flex; gap: 14px; align-items: center; color: #0d0c0c; transition: border-color .2s, background .2s">
+            <span aria-hidden="true" style="flex: none; width: 46px; height: 46px; border-radius: 14px; background: {{ o.icBg }}; display: flex; align-items: center; justify-content: center">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0d0c0c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ o.ico }}"></path></svg>
+            </span>
+            <span style="flex: 1">
+              <span style="display: block; font-size: 17px; font-weight: 900">{{ o.titel }}</span>
+              <span style="display: block; margin-top: 3px; font-size: 13px; line-height: 1.4; color: #3d3b38">{{ o.tekst }}</span>
+            </span>
+            <span aria-hidden="true" style="flex: none; width: 26px; height: 26px; border-radius: 13px; border: 3px solid #0d0c0c; background: {{ o.bol }}"></span>
+          </button>
+        </sc-for>
+      </div>
+      <p class="small" style="margin-top: 14px">Your consent only counts once you have signed. You can also do this later, at your next consultation.</p>
+      <div style="height: 16px"></div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isBezig }}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 30px; text-align: center">
+      <div class="spin" role="img" aria-label="One moment"></div>
+      <h1 class="t1" style="margin-top: 28px">{{ bezigTitel }}</h1>
+      <p class="body" style="margin-top: 8px">{{ bezigTekst }}</p>
+      <div aria-hidden="true" style="margin-top: 18px; display: flex; gap: 8px">
+        <span class="stip" style="width: 10px; height: 10px; border-radius: 5px; background: #007838"></span>
+        <span class="stip" style="width: 10px; height: 10px; border-radius: 5px; background: #007838; animation-delay: .2s"></span>
+        <span class="stip" style="width: 10px; height: 10px; border-radius: 5px; background: #007838; animation-delay: .4s"></span>
+      </div>
+    </div>
+    <div style="padding: 14px 22px 26px"><button class="btn sec" onClick="{{ terug }}">Cancel</button></div>
+  </sc-if>
+
+  <sc-if value="{{ isKlaar }}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 1; display: flex; flex-direction: column; background: #007838; color: #faf8f3">
+      <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 28px; text-align: center">
+        <img src="assets/c933386b164562922b701011c2f560b2.png" alt="" class="pop" style="height: 240px; width: auto">
+        <span class="tag in d1" style="margin-top: 16px">Signed</span>
+        <h1 class="in d1" style="margin-top: 12px; font-size: 28px; font-weight: 900; line-height: 1.15">Yay, you're in</h1>
+        <p class="in d2" style="margin-top: 8px; font-size: 16px; line-height: 1.5; color: #e4efe6">Signed on {{ datum }} with {{ methodeNaam }}. A copy is on its way to your email.</p>
+      </div>
+      <div class="in d3" style="padding: 14px 22px 26px"><a href="06e-onderweg.html" class="btn lime">Continue</a></div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isPapier }}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 22px 0">
+      <button class="back" onClick="{{ terug }}" style="border: 0; background: none; font-family: inherit; cursor: pointer; color: #0d0c0c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Back</button>
+      <img src="assets/40c14fdebec427109f229973747fdb62.png" alt="Munch Hunch" style="height: 30px; width: auto">
+    </div>
+    <div class="scroll" style="padding: 16px 22px 0">
+      <span class="tag in">On paper</span>
+      <h1 class="t1 in d1" style="margin-top: 10px">Sign on paper</h1>
+      <p class="body in d2" style="margin-top: 6px">Three steps. There is no need to rush.</p>
+      <div class="in d3" style="margin-top: 16px; display: flex; flex-direction: column; gap: 10px">
+        <div class="card" style="display: flex; gap: 12px; align-items: flex-start">
+          <span style="flex: none; width: 28px; height: 28px; border-radius: 14px; background: #007838; color: #faf8f3; font-weight: 900; display: flex; align-items: center; justify-content: center">1</span>
+          <div style="flex: 1"><div class="t3">Get the form</div><p class="small" style="margin-top: 4px">Ask your nurse, or have it sent to your email to print.</p>
+            <button class="{{ mailCls }}" onClick="{{ stuurMail }}" style="margin-top: 10px; min-height: 48px; font-size: 15px">{{ mailTekst }}</button></div>
+        </div>
+        <div class="card" style="display: flex; gap: 12px; align-items: flex-start">
+          <span style="flex: none; width: 28px; height: 28px; border-radius: 14px; background: #007838; color: #faf8f3; font-weight: 900; display: flex; align-items: center; justify-content: center">2</span>
+          <div style="flex: 1"><div class="t3">Read, sign and add the date</div><p class="small" style="margin-top: 4px">Only sign the consents you agree with.</p></div>
+        </div>
+        <div class="card" style="display: flex; gap: 12px; align-items: flex-start; border: 2px solid #007838">
+          <span style="flex: none; width: 28px; height: 28px; border-radius: 14px; background: #007838; color: #faf8f3; font-weight: 900; display: flex; align-items: center; justify-content: center">3</span>
+          <div style="flex: 1"><div class="t3">Bring it to your next consultation</div><p class="small" style="margin-top: 4px">Hand it to your nurse or dietitian. Don't forget!</p></div>
+        </div>
+      </div>
+      <div class="" style="margin-top: 14px; padding: 16px; border-radius: 18px; background: #bbf06a">
+        <p style="font-size: 14px; line-height: 1.5; font-weight: 700; color: #0d0c0c">Until then you can already use the app. Your data is only used for the research once the hospital has your signed form.</p>
+      </div>
+      <button class="btn sec" onClick="{{ terug }}" style="margin-top: 12px">Sign digitally after all</button>
+      <div style="height: 16px"></div>
+    </div>
+    <div style="padding: 14px 22px 26px"><a href="07-welkom-mh.html" class="btn">Got it, continue</a></div>
+  </sc-if>
+</div>
+
+</template>
+<script src="assets/dc.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { stap: 'kies', methode: null, mail: false }; }
+  componentWillUnmount() { clearTimeout(this.t); }
+  begin(m) {
+    if (m === 'papier') { this.setState({ methode: m, stap: 'papier' }); return; }
+    this.setState({ methode: m, stap: 'bezig' });
+    clearTimeout(this.t);
+    this.t = setTimeout(() => this.setState({ stap: 'klaar' }), 2800);
+  }
+  renderVals() {
+    const st = this.state;
+    const defs = [
+      { id: 'itsme', titel: 'With itsme', tekst: 'Confirm with your phone. Takes a minute.', ico: 'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 18h.01', start: 'Sign with itsme', naam: 'itsme' },
+      { id: 'eid', titel: 'With your ID card', tekst: 'You need your eID and your PIN.', ico: 'M3 6h18v12H3zM7 11a2 2 0 1 0 4 0 2 2 0 0 0-4 0zM6 16c.5-1.5 4.5-1.5 5 0M14 10h4M14 14h4', start: 'Sign with eID', naam: 'your eID' },
+      { id: 'papier', titel: 'On paper', tekst: 'Bring the signed form to your next consultation.', ico: 'M6 2h9l5 5v15H6zM14 2v6h6M9 13h7M9 17h7', start: 'Prepare the form', naam: 'paper' }
+    ];
+    const cur = defs.find((d) => d.id === st.methode) || defs[0];
+    const opties = defs.map((d) => { const on = d.id === st.methode; return { ...d, on: on, rand: on ? '#007838' : '#efe9de', bg: on ? '#ffffff' : '#faf8f3', icBg: on ? '#bbf06a' : '#efe9de', bol: on ? '#007838' : '#ffffff', kies: () => this.begin(d.id) }; });
+    const nu = new Date();
+    return {
+      isKies: st.stap === 'kies', isBezig: st.stap === 'bezig', isKlaar: st.stap === 'klaar', isPapier: st.stap === 'papier',
+      opties: opties, startTekst: cur.start, methodeNaam: cur.naam,
+      start: () => {
+        if (st.methode === 'papier') { this.setState({ stap: 'papier' }); return; }
+        this.setState({ stap: 'bezig' });
+        clearTimeout(this.t);
+        this.t = setTimeout(() => this.setState({ stap: 'klaar' }), 2800);
+      },
+      terug: () => { clearTimeout(this.t); this.setState({ stap: 'kies' }); },
+      bezigTitel: st.methode !== 'eid' ? 'Confirm with itsme' : 'Confirm with your eID',
+      bezigTekst: st.methode !== 'eid' ? 'We sent a notification to your phone. Open the app and confirm.' : 'Put your ID card in the card reader and enter your PIN.',
+      datum: nu.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }),
+      mailCls: st.mail ? 'btn lime' : 'btn sec', mailTekst: st.mail ? '✓ Sent to your email' : 'Send the form to my email',
+      stuurMail: () => this.setState({ mail: !st.mail })
+    };
+  }
+}
+
+;DC.mount(Component);
+</script>
+</body>
+</html>

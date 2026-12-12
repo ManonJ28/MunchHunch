@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Your taste kit is on its way</title>
+<meta name="theme-color" content="#faf8f3">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Munch Hunch">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/mh.css">
+<link rel="stylesheet" href="assets/app.css">
+<style>body{margin:0}
+@keyframes kam{0%{left:-96px}100%{left:150px}}
+@keyframes wip{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes draai{to{transform:rotate(360deg)}}
+@keyframes hop{0%{transform:translate(-30px,-6px) scale(.4);opacity:0}55%{transform:translate(-6px,-20px) scale(1.05);opacity:1}100%{transform:translate(0,0) scale(1);opacity:1}}
+.kam{animation:kam 3.4s cubic-bezier(.25,.6,.35,1) forwards}
+.truck.rolt .wip{animation:wip .45s ease-in-out infinite}
+.truck .wiel{transform-box:fill-box;transform-origin:center}
+.truck.rolt .wiel{animation:draai .7s linear infinite}
+.hop{animation:hop .7s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes tik{0%,100%{box-shadow:0 0 0 0 rgba(0,120,56,.45)}50%{box-shadow:0 0 0 9px rgba(0,120,56,0)}} .tik{animation:tik 1.8s infinite}
+@media (prefers-reduced-motion: reduce){.kam,.truck .wip,.truck .wiel,.hop,.tik{animation:none} .kam{left:150px}}</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div class="scr">
+  <div style="display: flex; align-items: center; justify-content: flex-end; padding: 14px 22px 0"><div style="display: flex; align-items: center; gap: 14px"><a href="07-welkom-mh.html" style="min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 700; color: #828282">Skip</a><img src="assets/40c14fdebec427109f229973747fdb62.png" alt="Munch Hunch" style="height: 30px; width: auto"></div></div>
+  <div class="scroll" style="padding: 16px 22px 0">
+    <div class="pop" style="position: relative; height: 150px; border-radius: 24px; background: #bbf06a; overflow: hidden">
+      <div aria-hidden="true" style="position: absolute; left: 14px; right: 14px; top: 121px; height: 4px; border-radius: 2px; background: #0d0c0c"></div>
+      <svg aria-hidden="true" width="54" height="54" viewBox="0 0 24 24" style="position: absolute; right: 16px; top: 69px" fill="#faf8f3" stroke="#0d0c0c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5L12 4l9 7.5V21H3z"></path><path d="M10 21v-6h4v6" fill="#bbf06a"></path></svg>
+      <div aria-hidden="true" class="truck {{ truckCls }}" style="position: absolute; top: 70px; left: 0; width: 84px; height: 52px">
+        <div class="kam" style="position: absolute; top: 0; left: 0; width: 84px; height: 52px; margin-left: 0">
+          <div class="wip" style="width: 84px; height: 52px">
+            <svg width="84" height="52" viewBox="0 0 84 52" fill="none" stroke="#0d0c0c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 8h42a3 3 0 0 1 3 3v29H4a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z" fill="#faf8f3"></path>
+              <path d="M49 18h15l10 11v11H49z" fill="#faf8f3"></path>
+              <path d="M54 22h8l6 7H54z" fill="#bbf06a"></path>
+              <g class="wiel"><circle cx="18" cy="41" r="7" fill="#0d0c0c"></circle></g>
+              <g class="wiel"><circle cx="61" cy="41" r="7" fill="#0d0c0c"></circle></g>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <sc-if value="{{ faseAankomst }}" hint-placeholder-val="{{ false }}">
+        <div aria-hidden="true" class="hop" style="position: absolute; right: 70px; top: 88px; width: 34px; height: 34px">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="#faf8f3" stroke="#0d0c0c" stroke-width="2.86" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"></path><path d="M3 8l9 5 9-5M12 13v8" fill="none"></path></svg>
+        </div>
+      </sc-if>
+      <span class="tag g in d1" style="position: absolute; left: 20px; top: 14px">{{ heroTag }}</span>
+    </div>
+    <h1 class="t1 in d1" style="margin-top: 20px">{{ titel }}</h1>
+    <p class="body in d2" style="margin-top: 6px">{{ tekst }}</p>
+
+    <div class="card in d3" style="margin-top: 16px">
+      <div class="t3">Where are we?</div>
+      <div style="margin-top: 14px; display: flex; flex-direction: column">
+        <sc-for list="{{ stappen }}" as="s" hint-placeholder-count="4">
+          <div style="display: flex; gap: 14px; align-items: stretch">
+            <div style="flex: none; display: flex; flex-direction: column; align-items: center; width: 28px">
+              <span class="{{ s.cls }}" style="flex: none; width: 28px; height: 28px; border-radius: 14px; border: 3px solid {{ s.rand }}; background: {{ s.bg }}; display: flex; align-items: center; justify-content: center"><sc-if value="{{ s.klaar }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#faf8f3" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if></span>
+              <span aria-hidden="true" style="flex: 1; width: 3px; min-height: 14px; background: {{ s.lijn }}"></span>
+            </div>
+            <div style="flex: 1; padding-bottom: 16px">
+              <div style="font-size: 16px; font-weight: 800; color: {{ s.kl }}">{{ s.titel }}</div>
+              <div class="small" style="margin-top: 2px">{{ s.tekst }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 12px; display: flex; gap: 12px; align-items: flex-start">
+      <span style="flex: none; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="#faf8f3" stroke="#0d0c0c" stroke-width="2.86" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"></path><path d="M3 8l9 5 9-5M12 13v8" fill="none"></path></svg></span>
+      <div>
+        <div class="t3">{{ leverTitel }}</div>
+        <p class="body" style="margin-top: 4px; color: #0d0c0c; font-weight: 700">{{ adres1 }}</p>
+        <sc-if value="{{ heeftAdres }}" hint-placeholder-val="{{ true }}"><p class="small" style="color: #0d0c0c">{{ adres2 }}</p></sc-if>
+      </div>
+    </div>
+
+    <div style="height: 16px"></div>
+  </div>
+  <div style="padding: 14px 22px 26px">
+    <sc-if value="{{ klaar }}" hint-placeholder-val="{{ false }}"><a href="09a-uitleg.html" class="btn pop">Start with the taste kit</a></sc-if>
+    <sc-if value="{{ nietKlaar }}" hint-placeholder-val="{{ true }}"><p class="body" style="text-align: center; color: #0d0c0c; font-weight: 700">Come back when the taste kit has arrived.</p></sc-if>
+  </div>
+</div>
+
+</template>
+<script src="assets/dc.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    let g = {};
+    try { g = JSON.parse(localStorage.getItem('mh_gegevens') || '{}') || {}; } catch (e) { g = {}; }
+    this.state = { g: g, f: 0 };
+  }
+  componentDidMount() {
+    this.t1 = setTimeout(() => this.setState({ f: 1 }), 3800);
+    this.t2 = setTimeout(() => this.setState({ f: 2 }), 6400);
+  }
+  componentWillUnmount() { clearTimeout(this.t1); clearTimeout(this.t2); }
+  renderVals() {
+    const g = this.state.g || {};
+    const f = this.state.f;
+    const heeftAdres = !!(g.straat && g.pc && g.gem);
+    const status = [
+      'klaar',
+      f === 0 ? 'nu' : 'klaar',
+      f === 0 ? 'straks' : f === 1 ? 'nu' : 'klaar',
+      f < 2 ? 'straks' : 'nu'
+    ];
+    const stappen = [
+      { titel: 'Thanks for joining', tekst: 'Today' },
+      { titel: 'Taste kit on its way', tekst: f === 0 ? 'Expected within 2 to 3 working days' : 'Picked up and delivered' },
+      { titel: 'Taste kit arrived', tekst: f < 1 ? "We'll let you know as soon as it's with you" : f === 1 ? 'The courier is dropping it off' : 'Delivered to your door' },
+      { titel: 'Start the taste test', tekst: f < 2 ? "You'll be able to start once the kit is here" : 'Ready when you are' }
+    ].map((s, i, arr) => {
+      const st = status[i];
+      const klaar = st === 'klaar', nu = st === 'nu';
+      return { ...s, cls: nu ? 'tik' : '', rand: klaar || nu ? '#007838' : '#d8d2c6', bg: klaar ? '#007838' : nu ? '#bbf06a' : '#faf8f3',
+        klaar: klaar, lijn: i === arr.length - 1 ? 'transparent' : klaar ? '#007838' : '#d8d2c6', kl: st === 'straks' ? '#6b665d' : '#0d0c0c' };
+    });
+    return {
+      stappen: stappen,
+      heeftAdres: heeftAdres,
+      adres1: heeftAdres ? g.straat : 'The address you entered',
+      adres2: heeftAdres ? g.pc + ' ' + g.gem : '',
+      truckCls: f === 0 ? 'rolt' : '',
+      faseAankomst: f >= 1,
+      heroTag: f === 0 ? 'On its way' : f === 1 ? 'Arriving now' : 'Delivered',
+      titel: f === 0 ? 'Your taste kit is on its way' : f === 1 ? 'Your kit is arriving' : 'Your taste kit has arrived',
+      tekst: f === 0 ? "Thanks for joining. We're bringing your kit to your home. You don't have to do anything until it arrives." : f === 1 ? 'The courier is at your door.' : 'It is here! Start whenever you feel like it.',
+      leverTitel: f >= 2 ? 'Delivered at' : 'Delivery at',
+      klaar: f >= 2, nietKlaar: f < 2
+    };
+  }
+}
+
+;DC.mount(Component);
+</script>
+</body>
+</html>

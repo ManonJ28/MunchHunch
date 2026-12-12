@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Allergies and preferences</title>
+<meta name="theme-color" content="#faf8f3">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Munch Hunch">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/mh.css">
+<link rel="stylesheet" href="assets/app.css">
+<style>body{margin:0}</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div class="scr">
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 22px 0">
+    <a href="m04-tastekit.html" class="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Back</a>
+    <a href="m05-verwerken.html" style="font-size: 15px; font-weight: 700; color: #828282; min-height: 44px; display: flex; align-items: center">Skip</a>
+  </div>
+  <div class="scroll" style="padding: 8px 22px 0">
+    <span class="tag g in">Almost done</span>
+    <h1 class="t1 in d1" style="margin-top: 10px">Anything we should know about {{ rita }}?</h1>
+    <p class="body in d2" style="margin-top: 6px">Tell us what {{ rita }} cannot or does not want to eat, so her taste passport and box fit her.</p>
+
+    <sc-if value="{{ voorIngevuld }}" hint-placeholder-val="{{ false }}"><div class="pop" style="margin-top: 16px; padding: 12px 14px; border-radius: 16px; background: #efe9de"><p class="small" style="color: #0d0c0c; font-weight: 700">We already ticked what contains an allergen and {{ rita }} skipped in the taste kit. Check that it is right.</p></div></sc-if>
+
+    <h2 class="t2" style="margin-top: 22px">Allergies</h2>
+    <p class="small" style="margin-top: 2px; color: #3d3b38">We keep these out of every recipe and box.</p>
+    <div style="margin-top: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{ allergie }}" as="c" hint-placeholder-count="8">
+        <button class="chip {{ c.cls }}" role="checkbox" aria-checked="{{ c.on }}" onClick="{{ c.kies }}" style="border-color: {{ c.rand }}">{{ c.naam }}</button>
+      </sc-for>
+    </div>
+
+    <h2 class="t2" style="margin-top: 24px">Diet</h2>
+    <p class="small" style="margin-top: 2px; color: #3d3b38">Choose everything that applies.</p>
+    <div style="margin-top: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{ dieet }}" as="c" hint-placeholder-count="6">
+        <button class="chip {{ c.cls }}" role="checkbox" aria-checked="{{ c.on }}" onClick="{{ c.kies }}" style="border-color: {{ c.rand }}">{{ c.naam }}</button>
+      </sc-for>
+    </div>
+
+    <h2 class="t2" style="margin-top: 24px">Foods {{ rita }} would rather not eat</h2>
+    <p class="small" style="margin-top: 2px; color: #3d3b38">We will not suggest these.</p>
+    <div style="margin-top: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{ afkeer }}" as="c" hint-placeholder-count="8">
+        <button class="chip {{ c.cls }}" role="checkbox" aria-checked="{{ c.on }}" onClick="{{ c.kies }}" style="border-color: {{ c.rand }}">{{ c.naam }}</button>
+      </sc-for>
+    </div>
+    <div style="height: 20px"></div>
+  </div>
+  <div style="padding: 12px 22px 26px"><a href="m05-verwerken.html" class="btn">Make {{ rita }}'s taste passport</a></div>
+</div>
+
+</template>
+<script src="assets/dc.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    let v = {};
+    try { v = JSON.parse(localStorage.getItem('mh_voorkeur') || '{}') || {}; } catch (e) { v = {}; }
+    let kit = {}; try { kit = JSON.parse(localStorage.getItem('mh_kit') || '{}') || {}; } catch (e) { kit = {}; }
+    const nieuw = !localStorage.getItem('mh_voorkeur');
+    const voor = nieuw ? (kit.a || []) : [];
+    this.state = { a: v.a || voor, d: v.d || [], z: v.z || [], voor: voor.length > 0 };
+  }
+  renderVals() {
+    let _c = {}; try { _c = JSON.parse(localStorage.getItem('mh_cg') || '{}') || {}; } catch (e) { _c = {}; }
+    const TOM = ((_c.voor || '').trim()) || 'Tom';
+    const RITA = ((_c.pat || '').trim()) || 'Sofie';
+    const TOMI = TOM.charAt(0).toUpperCase();
+    const st = this.state;
+    const bewaar = (n) => { try { localStorage.setItem('mh_voorkeur', JSON.stringify({ a: n.a || st.a, d: n.d || st.d, z: n.z || st.z })); } catch (e) {} };
+    const maak = (lijst, key) => lijst.map((naam) => {
+      const on = st[key].indexOf(naam) >= 0;
+      return {
+      naam: naam, on: on, cls: on ? 'on' : '', rand: on ? '#0d0c0c' : 'transparent',
+        kies: () => { const nieuw = on ? st[key].filter((x) => x !== naam) : st[key].concat([naam]); const o = {}; o[key] = nieuw; bewaar(o); this.setState(o); } };
+    });
+    return {
+      voorIngevuld: st.voor && st.a.length > 0,
+      rita: RITA, tom: TOM,
+      allergie: maak(['Nuts', 'Peanuts', 'Milk', 'Eggs', 'Gluten', 'Soy', 'Fish', 'Shellfish', 'Sesame', 'Celery'], 'a'),
+      dieet: maak(['Vegetarian', 'Vegan', 'Gluten-free', 'Lactose-free', 'Halal', 'Kosher'], 'd'),
+      afkeer: maak(['Fish', 'Meat', 'Cheese', 'Eggs', 'Mushrooms', 'Spicy food', 'Onion', 'Tofu'], 'z')
+    };
+  }
+}
+
+;DC.mount(Component);
+</script>
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Menu</title>
+<meta name="theme-color" content="#faf8f3">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Munch Hunch">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/mh.css">
+<link rel="stylesheet" href="assets/app.css">
+<style>body{margin:0}</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div class="scr" style="position: relative; overflow: hidden">
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 22px 8px">
+    <img src="assets/40c14fdebec427109f229973747fdb62.png" alt="Munch Hunch" style="height: 34px; width: auto">
+    <sc-if value="{{ heeftLever }}" hint-placeholder-val="{{ false }}"><span class="tag s">{{ leverTag }}</span></sc-if>
+  </div>
+  <div class="scroll" style="padding: 8px 22px 0">
+    <div role="tablist" aria-label="Fridge or recipes" class="in" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 4px; border-radius: 16px; background: #efe9de">
+      <sc-for list="{{ topTabs }}" as="t" hint-placeholder-count="2">
+        <button role="tab" aria-selected="{{ t.on }}" onClick="{{ t.kies }}" style="min-height: 46px; border: 0; border-radius: 12px; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; background: {{ t.bg }}; color: #0d0c0c; transition: background .2s">{{ t.naam }}</button>
+      </sc-for>
+    </div>
+    <sc-if value="{{ isFridge }}" hint-placeholder-val="{{ true }}"><div>
+    <h1 class="t1 in" style="margin-top: 18px">What are we eating today?</h1>
+    <div class="in d1" style="margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 10px">
+      <sc-for list="{{ vandaag }}" as="m" hint-placeholder-count="2">
+          <article onClick="{{ m.info }}" role="button" tabindex="0" style="text-align: center; cursor: pointer; min-width: 0; color: #0d0c0c">
+            <div style="position: relative">
+              <img src="{{ m.bord }}" alt="" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: contain; filter: drop-shadow(0 10px 10px rgba(13,12,12,.2))">
+              <button onClick="{{ m.wissel }}" aria-label="Swap {{ m.naam }} with another day" style="position: absolute; right: 2px; bottom: 4px; width: 40px; height: 40px; border-radius: 20px; border: 2.5px solid #0d0c0c; background: #ffffff; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: 0 4px 10px rgba(13,12,12,.2)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d0c0c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h13l-3-3M19 16H6l3 3"></path></svg></button>
+            </div>
+            <div style="margin-top: 6px; font-size: 12.5px; font-weight: 800; color: #007838">{{ m.moment }} · {{ m.tijd }}</div>
+            <h3 style="margin: 2px 0 0; font-size: 15px; font-weight: 800; line-height: 1.2">{{ m.naam }}</h3>
+          </article>
+      </sc-for>
+    </div>
+    <h2 class="t1 in" style="margin-top: 34px">Our fridge</h2>
+    <p class="body in d1" style="margin-top: 6px">The meals from {{ ritaN }}'s box, planned per day. Not in the mood for one? You or {{ ritaN }} can swap it with another day.</p>
+    <sc-if value="{{ heeftHelper }}" hint-placeholder-val="{{ true }}">
+      <div class="in d2" style="margin-top: 12px; padding: 10px 14px; border-radius: 16px; background: #bbf06a; display: flex; gap: 10px; align-items: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d0c0c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7"></path><path d="M18 14a6 6 0 0 1 3.5 6"></path></svg>
+        <p class="small" style="color: #0d0c0c; font-weight: 700">{{ helperTekst }}</p>
+      </div>
+    </sc-if>
+    <div class="in d2" style="margin-top: 12px; padding: 12px 14px; border-radius: 16px; background: #efe9de; display: flex; gap: 10px; align-items: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d0c0c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16v.5"></path></svg>
+      <p class="small" style="color: #0d0c0c"><b>Left out for now:</b> strong smells, bitter and crunchy.</p>
+    </div>
+    <div class="in d2" style="margin-top: 20px; display: flex; align-items: center; gap: 10px"><span class="tag g">In your box now</span><span class="small" style="font-weight: 700; color: #3d3b38">{{ aantalNu }}</span></div>
+    <sc-for list="{{ dagen }}" as="d" hint-placeholder-count="3">
+      <sc-if value="{{ d.toon }}" hint-placeholder-val="{{ true }}"><div style="margin-top: 22px">
+        <h2 class="t2">{{ d.naam }}</h2>
+        <div style="margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 10px">
+          <sc-for list="{{ d.maaltijden }}" as="m" hint-placeholder-count="2">
+          <article onClick="{{ m.info }}" role="button" tabindex="0" style="text-align: center; cursor: pointer; min-width: 0; color: #0d0c0c">
+            <div style="position: relative">
+              <img src="{{ m.bord }}" alt="" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: contain; filter: drop-shadow(0 10px 10px rgba(13,12,12,.2))">
+              <button onClick="{{ m.wissel }}" aria-label="Swap {{ m.naam }} with another day" style="position: absolute; right: 2px; bottom: 4px; width: 40px; height: 40px; border-radius: 20px; border: 2.5px solid #0d0c0c; background: #ffffff; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: 0 4px 10px rgba(13,12,12,.2)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d0c0c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h13l-3-3M19 16H6l3 3"></path></svg></button>
+            </div>
+            <div style="margin-top: 6px; font-size: 12.5px; font-weight: 800; color: #007838">{{ m.moment }} · {{ m.tijd }}</div>
+            <h3 style="margin: 2px 0 0; font-size: 15px; font-weight: 800; line-height: 1.2">{{ m.naam }}</h3>
+          </article>
+          </sc-for>
+        </div>
+      </div></sc-if>
+    </sc-for>
+    <sc-for list="{{ komtGroepen }}" as="g" hint-placeholder-count="1">
+      <div style="margin-top: 30px; padding: 14px 16px; border-radius: 20px; background: #007838; color: #faf8f3; display: flex; gap: 12px; align-items: center">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#bbf06a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M1 6h14v11H1zM15 10h4l3 3v4h-7zM5.5 20a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6zM18.5 20a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6z"></path></svg>
+        <div><div style="font-size: 17px; font-weight: 900; line-height: 1.2">{{ g.kop }}</div><div style="margin-top: 2px; font-size: 14px; color: #e4efe6">{{ g.sub }}</div></div>
+      </div>
+      <div style="margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 10px">
+        <sc-for list="{{ g.items }}" as="m" hint-placeholder-count="2">
+          <article style="text-align: center; min-width: 0; color: #0d0c0c">
+            <img src="{{ m.img }}" alt="" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: contain; filter: drop-shadow(0 10px 10px rgba(13,12,12,.2)); opacity: .92">
+            <span class="tag s" style="margin-top: 6px">{{ m.soort }}</span>
+            <h3 style="margin: 4px 0 0; font-size: 15px; font-weight: 800; line-height: 1.2">{{ m.naam }}</h3>
+            <div style="margin-top: 2px; font-size: 12.5px; font-weight: 800; color: #007838">{{ m.wanneer }}</div>
+          </article>
+        </sc-for>
+      </div>
+    </sc-for>
+    </div></sc-if>
+    <sc-if value="{{ isRecepten }}" hint-placeholder-val="{{ false }}"><div>
+      <h1 class="t1 in" style="margin-top: 18px">Our recipes</h1>
+      <p class="body in d1" style="margin-top: 6px">Dishes {{ ritaN }} enjoyed, and recipes you add yourself.</p>
+      <button class="btn lime" onClick="{{ openRec }}" style="margin-top: 14px; display: flex; gap: 8px; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add a recipe</button>
+      <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 10px">
+        <sc-for list="{{ recepten }}" as="r" hint-placeholder-count="3">
+          <article class="card {{ r.anim }}" onClick="{{ r.info }}" role="button" tabindex="0" style="padding: 12px; display: flex; gap: 12px; align-items: flex-start; cursor: pointer">
+            <sc-if value="{{ r.heeftFoto }}" hint-placeholder-val="{{ true }}"><img src="{{ r.img }}" alt="" style="flex: none; width: 76px; height: 76px; border-radius: {{ r.rad }}; object-fit: {{ r.fit }}; filter: drop-shadow(0 6px 8px rgba(13,12,12,.18))"></sc-if>
+            <sc-if value="{{ r.geenFoto }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex: none; width: 76px; height: 76px; border-radius: 38px; background: #bbf06a; display: flex; align-items: center; justify-content: center"><svg width="48" height="48" viewBox="0 0 120 120"><circle cx="60" cy="64" r="46" fill="#ffffff" stroke="#0d0c0c" stroke-width="6"></circle><circle cx="60" cy="64" r="30" fill="#007838"></circle></svg></span></sc-if>
+            <div style="flex: 1; min-width: 0">
+              <span class="tag g">{{ r.label }}</span>
+              <h3 class="t3" style="margin-top: 4px; font-size: 16px; line-height: 1.2">{{ r.naam }}</h3>
+              <p class="small" style="margin-top: 2px; color: #3d3b38">{{ r.tekst }}</p>
+              <div style="margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{ r.tags }}" as="t" hint-placeholder-count="2"><span class="tag s">{{ t }}</span></sc-for></div>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </div></sc-if>
+    <div style="height: 22px"></div>
+  </div>
+  <sc-if value="{{ wissel }}" hint-placeholder-val="{{ false }}">
+    <div class="fade" onClick="{{ sluit }}" style="position: absolute; inset: 0; background: rgba(13,12,12,.45); z-index: 30"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Swap meal" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 31; background: #faf8f3; border-radius: 28px 28px 0 0; padding: 12px 22px 24px; max-height: 80%; overflow-y: auto">
+      <span aria-hidden="true" style="display: block; width: 44px; height: 5px; border-radius: 3px; background: #d8d2c6; margin: 0 auto 14px"></span>
+      <h2 class="t2">Swap with another day</h2>
+      <p class="small" style="margin-top: 4px; color: #3d3b38">{{ wisselVan }} moves to the day you pick. Your ingredients stay the same.</p>
+      <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px">
+        <sc-for list="{{ opties }}" as="o" hint-placeholder-count="5">
+          <button onClick="{{ o.kies }}" style="min-height: 64px; padding: 8px 12px; border-radius: 16px; border: 2px solid #efe9de; background: #ffffff; font-family: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 12px; color: #0d0c0c">
+            <img src="{{ o.img }}" alt="" style="flex: none; width: 48px; height: 48px; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(13,12,12,.18))">
+            <span style="flex: 1"><span style="display: block; font-size: 15px; font-weight: 800">{{ o.naam }}</span><span style="display: block; font-size: 12px; color: #3d3b38">{{ o.wanneer }}</span></span>
+          </button>
+        </sc-for>
+      </div>
+      <button class="btn sec" onClick="{{ sluit }}" style="margin-top: 14px">Cancel</button>
+    </div>
+  </sc-if>
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div class="pop" role="status" style="position: absolute; left: 22px; right: 22px; bottom: 98px; z-index: 32; padding: 14px 16px; border-radius: 18px; background: #0d0c0c; color: #faf8f3; font-weight: 800; font-size: 15px">Swapped. Your menu is updated.</div>
+  </sc-if>
+  <sc-if value="{{ recOpen }}" hint-placeholder-val="{{ false }}">
+    <div class="fade" onClick="{{ sluitRec }}" style="position: absolute; inset: 0; background: rgba(13,12,12,.45); z-index: 30"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Add a recipe" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 31; background: #faf8f3; border-radius: 28px 28px 0 0; padding: 12px 22px 24px; max-height: 88%; overflow-y: auto">
+      <span aria-hidden="true" style="display: block; width: 44px; height: 5px; border-radius: 3px; background: #d8d2c6; margin: 0 auto 14px"></span>
+      <h2 class="t2">Add a recipe</h2>
+      <div role="tablist" aria-label="Where from" style="margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 4px; border-radius: 16px; background: #efe9de">
+        <sc-for list="{{ modeTabs }}" as="t" hint-placeholder-count="2"><button role="tab" aria-selected="{{ t.on }}" onClick="{{ t.kies }}" style="min-height: 44px; border: 0; border-radius: 12px; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; background: {{ t.bg }}; color: #0d0c0c">{{ t.naam }}</button></sc-for>
+      </div>
+      <sc-if value="{{ isAanbod }}" hint-placeholder-val="{{ true }}"><div>
+        <p class="small" style="margin-top: 12px; color: #3d3b38">Recipes from Munch Hunch that fit your taste passport. Adding them is free.</p>
+        <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{ aanbod }}" as="a" hint-placeholder-count="4">
+            <div style="padding: 8px 10px; border-radius: 18px; background: #ffffff; border: 1.5px solid #efe9de; display: flex; gap: 10px; align-items: center">
+              <button onClick="{{ a.info }}" aria-label="More about {{ a.naam }}" style="flex: 1; min-width: 0; display: flex; gap: 10px; align-items: center; text-align: left; padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; color: #0d0c0c">
+                <img src="{{ a.img }}" alt="" style="flex: none; width: 52px; height: 52px; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(13,12,12,.18))">
+                <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; font-weight: 800; line-height: 1.2">{{ a.naam }}</span><span style="display: block; margin-top: 2px; font-size: 12px; color: #3d3b38">{{ a.meta }} · Free</span></span>
+              </button>
+              <button class="{{ a.cls }}" onClick="{{ a.voeg }}" style="flex: none; width: auto; min-height: 40px; padding: 0 14px; font-size: 14px">{{ a.knop }}</button>
+            </div>
+          </sc-for>
+        </div>
+      </div></sc-if>
+      <sc-if value="{{ isEigen }}" hint-placeholder-val="{{ false }}"><div>
+        <p class="small" style="margin-top: 12px; color: #3d3b38">A dish that tasted good. It stays in Our recipes.</p>
+        <label class="lbl" for="rnaam" style="display: block; margin-top: 14px">Name of the dish</label>
+        <input id="rnaam" class="p-input" placeholder="For example: lukewarm rice pudding with pear" value="{{ rNaam }}" onInput="{{ typNaam }}" style="margin-top: 6px; width: 100%; box-sizing: border-box; font-family: inherit">
+        <p class="lbl" style="margin-top: 14px">Photo (optional)</p>
+        <label style="margin-top: 6px; display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 18px; border: 2px dashed #0d0c0c; background: #ffffff; cursor: pointer; min-height: 64px; color: #0d0c0c">
+          <input type="file" accept="image/*" onInput="{{ kiesFoto }}" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none">
+          <sc-if value="{{ heeftRFoto }}" hint-placeholder-val="{{ false }}"><img src="{{ rFoto }}" alt="Your photo" style="flex: none; width: 72px; height: 72px; border-radius: 14px; object-fit: cover"></sc-if>
+          <sc-if value="{{ geenRFoto }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex: none; width: 48px; height: 48px; border-radius: 24px; background: #bbf06a; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0d0c0c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg></span></sc-if>
+          <span style="font-size: 15px; font-weight: 800">{{ fotoTekst }}</span>
+        </label>
+        <label class="lbl" for="ringr" style="display: block; margin-top: 14px">Ingredients (separated by commas)</label>
+        <textarea id="ringr" class="p-input" rows="2" placeholder="Rice, milk, pear, cinnamon" onInput="{{ typIngr }}" style="margin-top: 6px; width: 100%; box-sizing: border-box; font-family: inherit; resize: none; min-height: 64px; padding-top: 12px">{{ rIngr }}</textarea>
+        <p class="lbl" style="margin-top: 14px">Why did it work?</p>
+        <div style="margin-top: 6px; display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ rTags }}" as="t" hint-placeholder-count="6"><button class="{{ t.cls }}" onClick="{{ t.kies }}" aria-pressed="{{ t.on }}">{{ t.naam }}</button></sc-for></div>
+        <label class="lbl" for="rtekst" style="display: block; margin-top: 14px">Short tip</label>
+        <textarea id="rtekst" class="p-input" rows="2" placeholder="For example: serve lukewarm, then you smell it less." onInput="{{ typTekst }}" style="margin-top: 6px; width: 100%; box-sizing: border-box; font-family: inherit; resize: none; min-height: 70px; padding-top: 12px">{{ rTekst }}</textarea>
+        <button class="{{ bewaarCls }}" onClick="{{ bewaar }}" style="margin-top: 16px">Save recipe</button>
+      </div></sc-if>
+      <button class="btn sec" onClick="{{ sluitRec }}" style="margin-top: 10px">Cancel</button>
+    </div>
+  </sc-if>
+  <sc-if value="{{ recToast }}" hint-placeholder-val="{{ false }}">
+    <div class="pop" role="status" style="position: absolute; left: 22px; right: 22px; bottom: 98px; z-index: 32; padding: 14px 16px; border-radius: 18px; background: #0d0c0c; color: #faf8f3; font-weight: 800; font-size: 15px">Recipe saved in Our recipes</div>
+  </sc-if>
+  <sc-if value="{{ detOpen }}" hint-placeholder-val="{{ false }}">
+    <div class="fade" onClick="{{ sluitDet }}" style="position: absolute; inset: 0; background: rgba(13,12,12,.55); z-index: 40"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Meal details" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 41; background: #faf8f3; border-radius: 28px 28px 0 0; padding: 14px 22px 22px; max-height: 90%; overflow-y: auto">
+      <div style="display: flex; justify-content: flex-end"><button onClick="{{ sluitDet }}" aria-label="Close" style="border: 0; background: #efe9de; width: 36px; height: 36px; border-radius: 18px; font-size: 18px; font-weight: 800; cursor: pointer; font-family: inherit">×</button></div>
+      <sc-if value="{{ heeftDetFoto }}" hint-placeholder-val="{{ true }}"><div style="display: flex; justify-content: center"><img src="{{ detail.img }}" alt="" style="width: 170px; height: 170px; border-radius: {{ detail.rad }}; object-fit: {{ detail.fit }}; filter: drop-shadow(0 6px 8px rgba(13,12,12,.18))"></div></sc-if>
+      <h2 class="t1" style="margin-top: 12px">{{ detail.naam }}</h2>
+      <p class="small" style="margin-top: 4px; color: #3d3b38">{{ detail.tijd }}</p>
+      <div style="margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{ detail.tags }}" as="t" hint-placeholder-count="2"><span class="tag s">{{ t.t }}</span></sc-for></div>
+      <p class="lbl" style="margin-top: 16px">Ingredients</p>
+      <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 6px">
+        <sc-for list="{{ detail.ingr }}" as="i" hint-placeholder-count="5"><div style="display: flex; gap: 10px; align-items: center"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 4px; background: #007838"></span><span class="small" style="color: #0d0c0c">{{ i.t }}</span></div></sc-for>
+      </div>
+      <p class="body" style="margin-top: 14px">{{ detail.hoe }}</p>
+      <sc-if value="{{ detail.allergie }}" hint-placeholder-val="a"><div style="margin-top: 12px; padding: 10px 14px; border-radius: 14px; background: #efe9de"><p class="small" style="color: #0d0c0c; font-weight: 700">{{ detail.allergie }}</p></div></sc-if>
+      <button class="btn sec" onClick="{{ sluitDet }}" style="margin-top: 16px">Close</button>
+    </div>
+  </sc-if>
+  <nav class="nav" aria-label="Main menu">
+    <a href="m07-home.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></span>Home</a>
+    <a href="m09-menu.html" class="on" aria-current="page"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"></path><path d="M6 10h12"></path><path d="M9 6v1.5M9 13v3"></path></svg></span>Our fridge</a>
+    <a href="m08-scan.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M7 12h10"></path></svg></span>Scan</a>
+    <a href="m10-paspoort.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><circle cx="12" cy="10" r="3"></circle><path d="M9 16h6"></path></svg></span>Passport</a>
+    <a href="m11-community.html"><span class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7"></path><path d="M18 14a6 6 0 0 1 3.5 6"></path></svg></span>Community</a>
+  </nav>
+</div>
+
+</template>
+<script src="assets/dc.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { plan: null, kies: -1, toast: false, tab: 'fridge', recOpen: false, rNaam: '', rTekst: '', rSel: {}, recToast: false, det: '', recMode: 'eigen', rIngr: '' }; }
+  componentWillUnmount() { clearTimeout(this.t); clearTimeout(this.tr); }
+  renderVals() {
+    let _c = {}; try { _c = JSON.parse(localStorage.getItem('mh_cg') || '{}') || {}; } catch (e) { _c = {}; }
+    const TOM = ((_c.voor || '').trim()) || 'Tom';
+    const RITA = ((_c.pat || '').trim()) || 'Sofie';
+    const TOMI = TOM.charAt(0).toUpperCase();
+    const CAT = {
+      toast: { naam: 'Cottage cheese toast with roasted tomatoes', img: 'assets/393252d1e0a1cddc0dc4a7dfea3fa902.webp', bord: 'assets/393252d1e0a1cddc0dc4a7dfea3fa902.webp', tijd: '10 min', tags: ["Fresh", "Savoury"], al: ["gluten", "milk"] },
+      chicken: { naam: 'Harissa chicken with tabbouleh and hummus', img: 'assets/1ccac6aa36a249bec544f1320dfa8ceb.webp', bord: 'assets/1ccac6aa36a249bec544f1320dfa8ceb.webp', tijd: '30 min', tags: ["Savoury", "Fresh"], al: ["gluten", "sesame"] },
+      pumpkin: { naam: 'Carrot and pumpkin soup with bread', img: 'assets/fee2dda76b8b53685ce60b8611905f5c.webp', bord: 'assets/fee2dda76b8b53685ce60b8611905f5c.webp', tijd: '25 min', tags: ["Soft", "Sweet"], al: ["gluten"] },
+      cod: { naam: 'Cod with sweet potato and broccoli', img: 'assets/1b97564ccaf31941bb3bc0ee6275cf69.webp', bord: 'assets/1b97564ccaf31941bb3bc0ee6275cf69.webp', tijd: '25 min', tags: ["Mild", "Savoury"], al: ["fish"] },
+      eggs: { naam: 'Lentils with poached eggs and toast', img: 'assets/c83680aff273493230a6e0e3fce3b94c.webp', bord: 'assets/c83680aff273493230a6e0e3fce3b94c.webp', tijd: '10 min', tags: ["Soft", "Mild"], al: ["eggs", "gluten", "milk"] },
+      mushroom: { naam: 'Rigatoni with mushrooms and walnuts', img: 'assets/2c05cb3737a3fa46638f378980ef0c77.webp', bord: 'assets/2c05cb3737a3fa46638f378980ef0c77.webp', tijd: '25 min', tags: ["Savoury", "Earthy"], al: ["gluten", "nuts"] },
+      cucumber: { naam: 'Beetroot soup with yoghurt', img: 'assets/7f36e0f1531ae18f6e41be80064d9b7f.webp', bord: 'assets/7f36e0f1531ae18f6e41be80064d9b7f.webp', tijd: '15 min', tags: ["Earthy", "Sweet"], al: ["milk"] },
+      risotto: { naam: 'Spaghetti with avocado and herb pesto', img: 'assets/d122d2706ff298822868e9ecbf6faf35.webp', bord: 'assets/d122d2706ff298822868e9ecbf6faf35.webp', tijd: '20 min', tags: ["Fresh", "Savoury"], al: ["gluten", "milk", "nuts"] },
+      yoghurt: { naam: 'Peach and fig salad with soft cheese', img: 'assets/4640a7909969827fee9033a1cf802595.webp', bord: 'assets/4640a7909969827fee9033a1cf802595.webp', tijd: '5 min', tags: ["Fresh", "Sweet"], al: ["milk", "nuts"] },
+      polenta: { naam: 'Yoghurt with roasted tomatoes and mint', img: 'assets/77e0c01755a225bf57a46b3e68c33254.webp', bord: 'assets/77e0c01755a225bf57a46b3e68c33254.webp', tijd: '25 min', tags: ["Soft", "Fresh"], al: ["milk"] },
+      rice: { naam: 'Tofu curry with rice', img: 'assets/d0c1761dc25a9fdf0c6df55cd4f8d2de.webp', bord: 'assets/d0c1761dc25a9fdf0c6df55cd4f8d2de.webp', tijd: '30 min', tags: ["Savoury", "Mild"], al: ["soy"] },
+      dahl: { naam: 'Falafel bowl with rice and cucumber', img: 'assets/9dee745383318cd230645044ca356dd1.webp', bord: 'assets/9dee745383318cd230645044ca356dd1.webp', tijd: '30 min', tags: ["Savoury", "Fresh"], al: [] },
+      curry: { naam: 'Crispy tofu katsu curry with rice', img: 'assets/c876d907bffa86ac1c9693489d7ea43a.webp', bord: 'assets/c876d907bffa86ac1c9693489d7ea43a.webp', tijd: '35 min', tags: ["Mild", "Warm"], al: ["gluten", "soy", "eggs"] },
+      tomato: { naam: 'Tomato soup with grilled cheese croutons', img: 'assets/1c0669177e08af092ad7611fa4a80acd.webp', bord: 'assets/1c0669177e08af092ad7611fa4a80acd.webp', tijd: '20 min', tags: ["Soft", "Savoury"], al: ["gluten", "milk"] },
+      noodle: { naam: 'Dumplings in creamy chilli broth', img: 'assets/21cfd6e22d42b58ac16fb384c45b0344.webp', bord: 'assets/21cfd6e22d42b58ac16fb384c45b0344.webp', tijd: 'Ready in 3 min', tags: ["Savoury", "Warm"], al: ["gluten", "soy"] },
+      lasagne: { naam: 'Ravioli with butter and pecans', img: 'assets/d00da5b86782007f7229162f997d033d.webp', bord: 'assets/d00da5b86782007f7229162f997d033d.webp', tijd: 'Ready in 3 min', tags: ["Savoury", "Soft"], al: ["gluten", "milk", "eggs", "nuts"] },
+      macaroni: { naam: 'Creamy chicken pasta', img: 'assets/cb08203c610202d34f5d0d6b84458c5a.webp', bord: 'assets/cb08203c610202d34f5d0d6b84458c5a.webp', tijd: 'Ready in 3 min', tags: ["Soft", "Mild"], al: ["gluten", "milk"] },
+      porridge: { naam: 'Porridge with figs and raspberries', img: 'assets/a66101f31a5fe1b4969e32412866799d.webp', bord: 'assets/a66101f31a5fe1b4969e32412866799d.webp', tijd: 'Ready in 3 min', tags: ["Sweet", "Soft"], al: ["gluten", "milk"] },
+      wedges: { naam: 'Lentils with roasted carrots and hummus', img: 'assets/9f27f94b1d900a68546c2df4ff1a4221.webp', bord: 'assets/9f27f94b1d900a68546c2df4ff1a4221.webp', tijd: '35 min', tags: ["Earthy", "Savoury"], al: [] },
+      quinoa: { naam: 'Egg, avocado and spinach bowl', img: 'assets/6bb08bbb0ce2c92556cd01c7bb1a670d.webp', bord: 'assets/6bb08bbb0ce2c92556cd01c7bb1a670d.webp', tijd: '15 min', tags: ["Fresh", "Mild"], al: ["eggs", "milk"] },
+      bpancakes: { naam: 'Tomato and bean salad', img: 'assets/c99f1c863f872808be11ac23b340063f.webp', bord: 'assets/c99f1c863f872808be11ac23b340063f.webp', tijd: '25 min', tags: ["Fresh", "Savoury"], al: [] },
+      bakedapple: { naam: 'Tofu bowl with cucumber and edamame', img: 'assets/0583cea1588d4a244d50eb7c5ab583fd.webp', bord: 'assets/0583cea1588d4a244d50eb7c5ab583fd.webp', tijd: '15 min', tags: ["Fresh", "Light"], al: ["soy"] },
+      traybake: { naam: 'Creamy rigatoni with roasted vegetables', img: 'assets/6c443c608fbf7af889a0367536f07a7a.webp', bord: 'assets/6c443c608fbf7af889a0367536f07a7a.webp', tijd: '30 min', tags: ["Soft", "Savoury"], al: ["gluten", "milk"] },
+      chickensalad: { naam: 'Balsamic chicken with tomato and mozzarella', img: 'assets/281e8e3ac6cba2d19cf1e92fd78d3d0e.webp', bord: 'assets/281e8e3ac6cba2d19cf1e92fd78d3d0e.webp', tijd: '15 min', tags: ["Fresh", "Savoury"], al: ["milk"] },
+      courgetterice: { naam: 'Tomato salad with capers and spring onion', img: 'assets/5abaef7972ab7171fcc38d8638c603ea.webp', bord: 'assets/5abaef7972ab7171fcc38d8638c603ea.webp', tijd: '10 min', tags: ["Fresh", "Light"], al: [] },
+      chickenpot: { naam: 'Roasted chicken and vegetables with yoghurt', img: 'assets/f4b49de0390ed2bd9f62833a2e6f4e93.webp', bord: 'assets/f4b49de0390ed2bd9f62833a2e6f4e93.webp', tijd: '45 min', tags: ["Savoury", "Fresh"], al: ["milk"] },
+      chickpea: { naam: 'Roasted broccoli on hummus', img: 'assets/908b54540cb4d60258c61f1de1e0520f.webp', bord: 'assets/908b54540cb4d60258c61f1de1e0520f.webp', tijd: '30 min', tags: ["Savoury", "Earthy"], al: [] },
+      stirfry: { naam: 'Gochujang tofu bowl with broccoli and avocado', img: 'assets/752a2454a904343627f9971efd9d7158.webp', bord: 'assets/752a2454a904343627f9971efd9d7158.webp', tijd: '20 min', tags: ["Savoury", "Warm"], al: ["soy"] },
+      turkeyquinoa: { naam: 'Falafel with hummus and tabbouleh', img: 'assets/2276d254acd86b26e15869f698808082.webp', bord: 'assets/2276d254acd86b26e15869f698808082.webp', tijd: '25 min', tags: ["Fresh", "Savoury"], al: ["gluten", "sesame"] },
+      chickensoup: { naam: 'Chicken udon with shiitake and bok choy', img: 'assets/89409eb8735958d60dd34319df59be44.webp', bord: 'assets/89409eb8735958d60dd34319df59be44.webp', tijd: 'Ready in 3 min', tags: ["Savoury", "Warm"], al: ["gluten", "soy"] },
+      beefstew: { naam: 'Butter chicken with rice and naan', img: 'assets/8691c65e16defbf8100eefe787749534.webp', bord: 'assets/8691c65e16defbf8100eefe787749534.webp', tijd: 'Ready in 3 min', tags: ["Mild", "Warm"], al: ["gluten", "milk"] },
+      lentilsoup: { naam: 'Lentil tomato soup with yoghurt', img: 'assets/467b723eb832270662a5c08af9d76edb.webp', bord: 'assets/467b723eb832270662a5c08af9d76edb.webp', tijd: 'Ready in 3 min', tags: ["Soft", "Warm"], al: ["milk"] },
+      chickencurry: { naam: 'Chicken curry with rice', img: 'assets/015e5c3ba3d192ca8957688921986c2c.webp', bord: 'assets/015e5c3ba3d192ca8957688921986c2c.webp', tijd: 'Ready in 3 min', tags: ["Mild", "Warm"], al: [] },
+      ratatouille: { naam: 'Lentil bolognese with spaghetti', img: 'assets/7e78daf8f0f7dfae76f5a14087d17bef.webp', bord: 'assets/7e78daf8f0f7dfae76f5a14087d17bef.webp', tijd: 'Ready in 3 min', tags: ["Savoury", "Warm"], al: ["gluten"] },
+      leeksoup: { naam: 'Tofu and soba noodle soup with spinach', img: 'assets/277ee5b04d2d33c2254c84798b2e1ea6.webp', bord: 'assets/277ee5b04d2d33c2254c84798b2e1ea6.webp', tijd: 'Ready in 3 min', tags: ["Soft", "Warm"], al: ["gluten", "soy"] },
+      coconutrice: { naam: 'Roasted carrot, sweet potato and tofu bowl', img: 'assets/1ca089d67c19b248b87a5c60be362d94.webp', bord: 'assets/1ca089d67c19b248b87a5c60be362d94.webp', tijd: 'Ready in 3 min', tags: ["Earthy", "Sweet"], al: ["soy"] },
+      chilli: { naam: 'Chilli con carne with rice and lime', img: 'assets/fbd45d896126551f32ecc1ab3c884ffc.webp', bord: 'assets/fbd45d896126551f32ecc1ab3c884ffc.webp', tijd: 'Ready in 3 min', tags: ["Savoury", "Warm"], al: [] },
+      peasoup: { naam: 'Green pea soup', img: 'assets/7313d84b855b30ae986101f45516b91b.webp', bord: 'assets/7313d84b855b30ae986101f45516b91b.webp', tijd: 'Ready in 3 min', tags: ["Soft", "Fresh"], al: ["milk"] },
+      chickenrice: { naam: 'Halloumi bowl with rice and cucumber', img: 'assets/e57a488df1a0fddf71fc9ba896409acc.webp', bord: 'assets/e57a488df1a0fddf71fc9ba896409acc.webp', tijd: '30 min', tags: ["Fresh", "Savoury"], al: ["milk"] },
+      dumplings: { naam: 'Noodle soup with pork and mushrooms', img: 'assets/3df75f5a0c0788c89ae793e13c9fe150.webp', bord: 'assets/3df75f5a0c0788c89ae793e13c9fe150.webp', tijd: '25 min', tags: ["Mild", "Savoury"], al: ["soy"] },
+      stuffedpotato: { naam: 'Turmeric lentil soup with crispy chickpeas', img: 'assets/2898d395f7d750853102ad1be9bffcd3.webp', bord: 'assets/2898d395f7d750853102ad1be9bffcd3.webp', tijd: '40 min', tags: ["Soft", "Savoury"], al: ["gluten"] }
+    };
+    const DAGEN = ['Thursday', 'Friday', 'Saturday', 'Sunday', 'Monday'];
+    const leesPlan = () => { try { const p = JSON.parse(localStorage.getItem('mh_plan') || 'null'); if (p && p.length >= 3 && p.length <= 10 && p.every((x) => CAT[x])) return p; } catch (e) {} return ['toast', 'chicken', 'pumpkin', 'cod', 'eggs', 'mushroom']; };
+    const schrijfPlan = (p) => { try { localStorage.setItem('mh_plan', JSON.stringify(p)); } catch (e) {} };
+    let kookt = null;
+    try { kookt = JSON.parse(localStorage.getItem('mh_kookt') || 'null'); } catch (e) { kookt = null; }
+    const helpers = [RITA];
+    const st = this.state;
+    const plan = st.plan || leesPlan();
+    const momentVan = (i) => DAGEN[Math.floor(i / 2)] + ' ' + (i % 2 ? 'dinner' : 'lunch');
+    const dagen = [];
+    plan.forEach((id, i) => {
+      const di = Math.floor(i / 2);
+      if (!dagen[di]) dagen[di] = { naam: DAGEN[di] + (di === 0 ? ' · today' : ''), maaltijden: [], groot: [] };
+      const item = { bord: CAT[id].bord, img: CAT[id].img, naam: CAT[id].naam, tijd: CAT[id].tijd, tags: CAT[id].tags, moment: i % 2 ? 'Dinner' : 'Lunch',
+        wissel: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ kies: i }); }, info: () => this.setState({ det: 'c:' + id }) };
+      (di === 0 ? dagen[di].groot : dagen[di].maaltijden).push(item);
+    });
+    const leverKort = (() => {
+      let komt = []; try { komt = JSON.parse(localStorage.getItem('mh_komt') || '[]') || []; } catch (e) { komt = []; }
+      const x = komt.find((y) => CAT[y.id] && y.soort !== 'Recipe' && y.datum);
+      return x ? 'Delivery ' + x.datum.replace(/^(\w{3})\w*\s+(\d+)\s+(\w{3})\w*$/, '$1 $2 $3') : '';
+    })();
+    const ING = {"toast": ["Sourdough bread", "Cottage cheese", "Cherry tomatoes", "Olive oil", "Basil", "Pinch of salt"], "chicken": ["Chicken thighs", "Harissa paste", "Tomato", "Cucumber", "Parsley", "Hummus", "Pita bread", "Pomegranate seeds", "Olives"], "pumpkin": ["Pumpkin", "Carrots", "Onion", "Vegetable stock", "A little cream", "Bread"], "cod": ["Cod fillet", "Sweet potato", "Broccoli", "Olive oil", "Lemon", "Parsley"], "eggs": ["Green lentils", "Eggs", "Burrata", "Parsley", "Sourdough bread", "Olive oil"], "mushroom": ["Rigatoni", "Mushrooms", "Walnuts", "Onion", "Cream", "Parmesan", "Parsley"], "cucumber": ["Cooked beetroot", "Greek yoghurt", "Vegetable stock", "Dill", "Lemon juice", "Olive oil"], "risotto": ["Spaghetti", "Avocado", "Basil", "Parsley", "Pine nuts", "Olive oil", "Lemon"], "yoghurt": ["Peaches", "Figs", "Rocket", "Soft cheese", "Walnuts", "Honey"], "polenta": ["Greek yoghurt", "Cherry tomatoes", "Fresh mint", "Olive oil", "Pinch of salt"], "rice": ["Firm tofu", "Curry paste", "Coconut milk", "Basmati rice", "Spinach", "Coriander"], "dahl": ["Chickpeas", "Rice", "Cucumber", "Tahini", "Lemon", "Parsley", "Pita or flatbread"], "curry": ["Firm tofu", "Panko breadcrumbs", "Rice", "Carrot", "Onion", "Mild katsu curry sauce", "Egg"], "tomato": ["Tomatoes", "Onion", "Vegetable stock", "Bread", "Mild cheese", "Basil"], "noodle": ["Dumplings", "Creamy broth", "Mild chilli oil", "Spring onion"], "lasagne": ["Ravioli", "Butter", "Pecans", "Sage", "Parmesan"], "macaroni": ["Pasta", "Chicken", "Cream sauce", "Mild cheese"], "porridge": ["Oats", "Milk", "Figs", "Raspberries", "Honey"], "wedges": ["Green lentils", "Carrots", "Hummus", "Olive oil", "Cumin", "Parsley"], "quinoa": ["Eggs", "Avocado", "Baby spinach", "Greek yoghurt", "Sesame seeds", "Lemon"], "bpancakes": ["White beans", "Cherry tomatoes", "Cucumber", "Red onion", "Parsley", "Olive oil", "Lemon"], "bakedapple": ["Firm tofu", "Cucumber", "Edamame", "Rice vinegar", "Soy sauce", "Sesame seeds"], "traybake": ["Rigatoni", "Courgette", "Red pepper", "Cream", "Parmesan", "Olive oil"], "chickensalad": ["Chicken breast", "Tomatoes", "Mozzarella", "Balsamic vinegar", "Basil", "Olive oil"], "courgetterice": ["Tomatoes", "Capers", "Spring onion", "Olive oil", "Red wine vinegar"], "chickenpot": ["Chicken thighs", "Courgette", "Aubergine", "Olives", "Cherry tomatoes", "Greek yoghurt", "Olive oil"], "chickpea": ["Broccoli", "Hummus", "Olive oil", "Lemon", "Sesame seeds"], "stirfry": ["Tofu", "Gochujang", "Broccoli", "Avocado", "Rice", "Soy sauce"], "turkeyquinoa": ["Falafel", "Hummus", "Bulgur", "Tomato", "Cucumber", "Parsley", "Pomegranate seeds"], "chickensoup": ["Udon noodles", "Chicken", "Shiitake", "Bok choy", "Soy sauce", "Ginger"], "beefstew": ["Chicken", "Rice", "Naan", "Tomato", "Cream", "Mild curry spices"], "lentilsoup": ["Red lentils", "Tomato", "Onion", "Carrot", "Yoghurt", "Vegetable stock"], "chickencurry": ["Chicken", "Rice", "Coconut milk", "Mild curry paste", "Onion"], "ratatouille": ["Spaghetti", "Lentils", "Tomato", "Carrot", "Onion", "Olive oil"], "leeksoup": ["Soba noodles", "Tofu", "Spinach", "Vegetable stock", "Soy sauce"], "coconutrice": ["Carrot", "Sweet potato", "Tofu", "Rice", "Coconut milk", "Soy sauce"], "chilli": ["Minced beef", "Kidney beans", "Tomato", "Rice", "Lime", "Mild spices"], "peasoup": ["Green peas", "Onion", "Vegetable stock", "Milk", "Mint"], "chickenrice": ["Halloumi", "Basmati rice", "Cucumber", "Cherry tomatoes", "Olives", "Garlic yoghurt"], "dumplings": ["Rice noodles", "Pork belly", "Shimeji mushrooms", "Pickled greens", "Spring onion", "Light broth"], "stuffedpotato": ["Red lentils", "Turmeric", "Coconut milk", "Chickpeas", "Coriander", "Sourdough bread"]};
+    const REC_TAGS = ['Soft', 'Fresh', 'Mild', 'Cold', 'Creamy', 'Little smell'];
+    const OFFER = ['toast', 'chicken', 'mushroom', 'eggs', 'risotto', 'cucumber', 'yoghurt', 'wedges', 'quinoa', 'bpancakes', 'bakedapple', 'traybake', 'chickensalad', 'courgetterice'];
+    let eigenRec = []; try { eigenRec = JSON.parse(localStorage.getItem('mh_recepten') || '[]') || []; } catch (e) { eigenRec = []; }
+    eigenRec = eigenRec.filter((e) => e && (e.id ? CAT[e.id] : e.naam));
+    const basisRec = [
+      { id: 'cucumber', tekst: 'Lukewarm was perfect. Barely any smell, still tasty.' },
+      { id: 'chicken', tekst: 'Fresh and savoury, tasted good in cycle 2.' },
+      { id: 'traybake', tekst: 'Mild and soft. Went down well on a bad day.' }
+    ];
+    const recKlaar = st.rNaam.trim().length > 1;
+    const bewaarLijst = (arr) => { try { localStorage.setItem('mh_recepten', JSON.stringify(arr)); } catch (e) {} };
+    const heeftId = (id) => basisRec.some((b) => b.id === id) || eigenRec.some((e) => e.id === id);
+    const recLijst = [
+      ...eigenRec.map((e, i) => e.id
+        ? { naam: CAT[e.id].naam, img: CAT[e.id].img, tekst: 'From Munch Hunch · free. ' + CAT[e.id].tijd + '.', tags: CAT[e.id].tags, heeftFoto: true, geenFoto: false, fit: 'contain', rad: '0', label: 'From Munch Hunch', anim: i === 0 && st.recToast ? 'pop' : '', info: () => this.setState({ det: 'c:' + e.id }) }
+        : { naam: e.naam, tekst: e.tekst, tags: e.tags, img: e.foto || '', heeftFoto: !!e.foto, geenFoto: !e.foto, fit: 'cover', rad: '16px', label: 'Added by you', anim: i === 0 && st.recToast ? 'pop' : '', info: () => this.setState({ det: 'o:' + i }) }),
+      ...basisRec.map((b) => ({ naam: CAT[b.id].naam, img: CAT[b.id].img, tekst: b.tekst, tags: CAT[b.id].tags, heeftFoto: true, geenFoto: false, fit: 'contain', rad: '0', label: 'Tasted good', anim: '', info: () => this.setState({ det: 'c:' + b.id }) }))
+    ];
+    const aanbod = OFFER.map((id) => { const al = heeftId(id); return { naam: CAT[id].naam, img: CAT[id].img, meta: CAT[id].tijd + ' · ' + CAT[id].tags.join(', ').toLowerCase(), knop: al ? 'Added' : 'Add', cls: al ? 'btn sec' : 'btn lime',
+      voeg: () => { if (al) return; bewaarLijst([{ id: id }, ...eigenRec]); this.setState({ recOpen: false, tab: 'recepten', recToast: true }); clearTimeout(this.tr); this.tr = setTimeout(() => this.setState({ recToast: false }), 2600); },
+      info: () => this.setState({ det: 'c:' + id }) }; });
+    const detKey = st.det;
+    let detail = { tags: [], ingr: [], fit: 'contain', rad: '0' };
+    if (detKey) {
+      if (detKey.indexOf('c:') === 0) {
+        const id = detKey.slice(2), d = CAT[id];
+        const klaar = d.tijd.indexOf('Ready') === 0;
+        detail = { fit: 'contain', rad: '0', naam: d.naam, img: d.img, tijd: d.tijd, tags: d.tags.map((t) => ({ t })), ingr: (ING[id] || []).map((t) => ({ t })),
+          hoe: klaar ? 'Fully prepared. Heat it up and eat, ready in about 3 minutes.' : 'About ' + d.tijd + ' in the kitchen. Everything matches your taste passport and allergies.',
+          allergie: d.al.length ? 'Contains ' + d.al.join(', ') : 'No common allergens' };
+      } else {
+        const e = eigenRec[Number(detKey.slice(2))] || { naam: '', tags: [] };
+        detail = { fit: 'cover', rad: '16px', naam: e.naam, img: e.foto || '', tijd: 'Your own recipe', tags: (e.tags || []).map((t) => ({ t })), ingr: (e.ingr || []).map((t) => ({ t })), hoe: e.tekst || '', allergie: '' };
+      }
+    }
+    return {
+      topTabs: [['fridge', 'Our fridge'], ['recepten', 'Our recipes']].map((x) => ({ naam: x[1], on: st.tab === x[0], bg: st.tab === x[0] ? '#ffffff' : 'transparent', kies: () => this.setState({ tab: x[0] }) })),
+      isFridge: st.tab === 'fridge', isRecepten: st.tab === 'recepten',
+      recepten: recLijst, recOpen: st.recOpen, recToast: st.recToast,
+      openRec: () => this.setState({ recOpen: true, recToast: false }), sluitRec: () => this.setState({ recOpen: false }),
+      modeTabs: [['aanbod', 'From Munch Hunch'], ['eigen', 'Your own']].map((x) => ({ naam: x[1], on: st.recMode === x[0], bg: st.recMode === x[0] ? '#ffffff' : 'transparent', kies: () => this.setState({ recMode: x[0] }) })),
+      isAanbod: st.recMode === 'aanbod', isEigen: st.recMode === 'eigen', aanbod: aanbod,
+      rNaam: st.rNaam, rTekst: st.rTekst, rIngr: st.rIngr,
+      heeftRFoto: !!st.rFoto, geenRFoto: !st.rFoto, rFoto: st.rFoto, fotoTekst: st.rFoto ? 'Change photo' : 'Add a photo of your dish',
+      kiesFoto: (e) => {
+        const f = e && e.target && e.target.files && e.target.files[0]; if (!f) return;
+        const rd = new FileReader();
+        rd.onload = () => { const im = new Image(); im.onload = () => { try { const m = 520, k = Math.min(1, m / Math.max(im.width, im.height)); const c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); this.setState({ rFoto: c.toDataURL('image/jpeg', 0.72) }); } catch (x) { this.setState({ rFoto: rd.result }); } }; im.onerror = () => this.setState({ rFoto: rd.result }); im.src = rd.result; };
+        rd.readAsDataURL(f);
+      },
+      typNaam: (e) => this.setState({ rNaam: e.target.value }), typTekst: (e) => this.setState({ rTekst: e.target.value }), typIngr: (e) => this.setState({ rIngr: e.target.value }),
+      rTags: REC_TAGS.map((t) => ({ naam: t, on: !!st.rSel[t], cls: 'chip' + (st.rSel[t] ? ' on' : ''), kies: () => this.setState({ rSel: { ...st.rSel, [t]: !st.rSel[t] } }) })),
+      bewaarCls: recKlaar ? 'btn' : 'btn off',
+      bewaar: () => {
+        if (!recKlaar) return;
+        const tags = REC_TAGS.filter((t) => st.rSel[t]);
+        const nieuw = { naam: st.rNaam.trim(), tekst: st.rTekst.trim() || 'Tasted good.', tags: tags.length ? tags : ['New'], ingr: st.rIngr.split(/[,\n]/).map((x) => x.trim()).filter((x) => x), foto: st.rFoto || '' };
+        bewaarLijst([nieuw, ...eigenRec]);
+        this.setState({ recOpen: false, rNaam: '', rTekst: '', rIngr: '', rFoto: '', rSel: {}, recToast: true });
+        clearTimeout(this.tr); this.tr = setTimeout(() => this.setState({ recToast: false }), 2600);
+      },
+      detOpen: st.det !== '', sluitDet: () => this.setState({ det: '' }),
+      heeftDetFoto: !!detail.img, geenDetFoto: !detail.img, detail: detail,
+      heeftLever: true, leverTag: leverKort || 'No next delivery yet',
+      ritaN: RITA, heeftHelper: helpers.length > 0,
+      helperTekst: RITA + ' sees this menu too. A swap shows up for both of you.',
+      dagen: dagen.filter(Boolean).map((d) => ({ ...d, toon: d.maaltijden.length > 0 })),
+      vandaag: dagen[0] ? dagen[0].groot : [],
+      aantalNu: plan.length + ' meals · already at your place',
+      komtGroepen: (() => {
+        let komt = []; try { komt = JSON.parse(localStorage.getItem('mh_komt') || '[]') || []; } catch (e) { komt = []; }
+        komt = komt.filter((x) => CAT[x.id] && (x.soort === 'Meal box' || x.soort === 'Ready meal') && x.datum);
+        const grp = [];
+        komt.filter((x) => x.soort !== 'Recipe').forEach((x) => { let g = grp.find((y) => y.datum === x.datum); if (!g) { g = { datum: x.datum, items: [] }; grp.push(g); } g.items.push(x); });
+        const out = grp.map((g) => ({ kop: 'On their way', sub: 'Expected delivery: ' + g.datum + ' · ' + g.items.length + (g.items.length === 1 ? ' meal' : ' meals'),
+          items: g.items.map((x) => ({ img: CAT[x.id].img, naam: CAT[x.id].naam, soort: x.soort, wanneer: 'Arrives ' + x.datum + '. You pick the day then.' })) }));
+        return out;
+      })(),
+      wissel: st.kies >= 0,
+      wisselVan: st.kies >= 0 ? CAT[plan[st.kies]].naam : '',
+      sluit: () => this.setState({ kies: -1 }),
+      opties: plan.map((id, j) => ({ j, id })).filter((o) => o.j !== st.kies).map((o) => ({ img: CAT[o.id].img, naam: CAT[o.id].naam, wanneer: momentVan(o.j),
+        kies: () => { const nw = plan.slice(); const a = nw[st.kies]; nw[st.kies] = nw[o.j]; nw[o.j] = a; schrijfPlan(nw); this.setState({ plan: nw, kies: -1, toast: true }); clearTimeout(this.t); this.t = setTimeout(() => this.setState({ toast: false }), 2200); } })),
+      toast: st.toast
+    };
+  }
+}
+
+;DC.mount(Component);
+</script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Taste kit</title>
+<meta name="theme-color" content="#faf8f3">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Munch Hunch">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/mh.css">
+<link rel="stylesheet" href="assets/app.css">
+<style>body{margin:0} @keyframes puls{0%,100%{box-shadow:0 0 0 0 rgba(0,120,56,.55)}50%{box-shadow:0 0 0 6px rgba(0,120,56,0)}} .puls{animation:puls 1.4s ease-in-out infinite} @media (prefers-reduced-motion: reduce){.puls{animation:none}}</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div class="scr" style="position: relative; overflow: hidden">
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 22px 0">
+    <button class="back" onClick="{{ terug }}" style="background: none; border: 0; font-family: inherit; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Back</button>
+    <div style="display: flex; align-items: center; gap: 16px">
+      <a href="08-start.html" style="font-size: 15px; font-weight: 700; color: #3d3b38; min-height: 44px; display: flex; align-items: center">Pause</a>
+      <a href="09b-voorkeuren.html" style="font-size: 15px; font-weight: 700; color: #828282; min-height: 44px; display: flex; align-items: center">Skip</a>
+    </div>
+  </div>
+  <div style="padding: 0 22px">
+    <div style="display: flex; justify-content: space-between"><span class="lbl">{{ zoneNaam }}</span><span class="small" style="font-weight: 700; color: #0d0c0c">{{ teller }}</span></div>
+    <div class="track" style="margin-top: 8px" aria-hidden="true"><div class="fill" style="width: {{ pct }}%; transition: width .3s"></div></div>
+  </div>
+
+  <div style="padding: 12px 22px 0">
+    <div role="img" aria-label="Floor plan of your taste kit with three zones" style="padding: 8px; border-radius: 22px; background: #0d0c0c; display: grid; grid-template-columns: 1.5fr 1fr; gap: 6px">
+      <sc-for list="{{ zones }}" as="z" hint-placeholder-count="3">
+        <div style="grid-column: {{ z.col }}; min-width: 0; border-radius: 14px; padding: 8px; background: {{ z.bg }}; opacity: {{ z.op }}; transition: opacity .3s">
+          <div>
+            <span style="font-size: 11px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; color: {{ z.kl }}">{{ z.kop }}</span>
+          </div>
+          <sc-if value="{{ z.dicht }}" hint-placeholder-val="{{ false }}">
+            <div aria-hidden="true" style="margin-top: 6px; height: {{ z.hoogte }}px"></div>
+          </sc-if>
+          <div style="margin-top: 6px; display: {{ z.toon }}; grid-template-columns: repeat({{ z.kol }}, 26px); gap: 4px; justify-content: start">
+            <sc-for list="{{ z.vakjes }}" as="v" hint-placeholder-count="5">
+              <span class="{{ v.cls }}" style="width: 26px; height: 26px; border-radius: {{ z.r }}; background: {{ v.bg }}; border: 2px {{ v.rand }} #0d0c0c; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; color: {{ v.kl }}">{{ v.nr }}</span>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <sc-if value="{{ isIntro }}" hint-placeholder-val="{{ true }}">
+    <div style="flex: 1; display: flex; flex-direction: column; position: relative">
+      <div class="in" style="padding: 18px 22px 0; position: relative; z-index: 2">
+        <span class="tag g">Zone {{ zoneNr }}</span>
+        <h1 class="t1" style="margin-top: 10px">Start with zone {{ zoneNr }}</h1>
+        <p class="body" style="margin-top: 8px; max-width: 300px">{{ zoneUitleg }}</p>
+      </div>
+      <div style="flex: 1; position: relative; min-height: 120px">
+        <img src="assets/00ce69808727b7ab5e23600f5b170465.png" alt="" class="peek" style="position: absolute; right: -20px; bottom: -70px; height: 320px; width: auto">
+      </div>
+      <div style="padding: 0 22px 26px; position: relative; z-index: 2; display: flex; flex-direction: column; gap: 4px">
+        <button class="btn" onClick="{{ volgende }}">I have zone {{ zoneNr }} opened</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isPauze }}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 1; display: flex; flex-direction: column; position: relative; text-align: center">
+      <div class="in" style="padding: 18px 26px 0; position: relative; z-index: 2">
+        <span class="tag g">Break</span>
+        <h1 class="t1" style="margin-top: 10px">Time for a break</h1>
+        <p class="body" style="margin-top: 8px">Zone {{ vorigeZone }} is done. Take a few sips of water to clean your palate before the next zone.</p>
+      </div>
+      <div style="flex: 1; display: flex; align-items: center; justify-content: center; min-height: 160px">
+        <img src="assets/0c47e8f403042bac78485a831f8bb412.png" alt="" class="pop" style="height: 300px; width: auto; max-height: 100%">
+      </div>
+      <div style="padding: 0 22px 26px; position: relative; z-index: 2">
+        <button class="btn" onClick="{{ volgende }}">I'm ready for zone {{ zoneNr }}</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isItem }}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 1; display: flex; flex-direction: column">
+      <div class="{{ anim }}" style="padding: 14px 22px 0; display: flex; gap: 10px; align-items: flex-end">
+        <div style="flex: 1">
+          <span class="tag g">{{ zintuig }}</span>
+          <h1 class="t1" style="margin-top: 8px">{{ itemTitel }}</h1>
+          <p class="body" style="margin-top: 6px">{{ itemUitleg }}</p>
+        </div>
+        <img src="assets/00ce69808727b7ab5e23600f5b170465.png" alt="" style="flex: none; height: 100px; width: auto; margin-right: -12px">
+      </div>
+      <sc-if value="{{ heeftAllergeen }}" hint-placeholder-val="{{ false }}">
+        <div role="note" class="pop" style="margin: 12px 22px 0; padding: 10px 14px; border-radius: 16px; background: #efe9de; border: 2px solid #0d0c0c; display: flex; gap: 10px; align-items: flex-start">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0d0c0c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18v.5"></path></svg>
+          <p style="font-size: 14px; line-height: 1.4; font-weight: 700; color: #0d0c0c">{{ allergeenTekst }}</p>
+        </div>
+      </sc-if>
+      <div style="padding: 14px 22px 0">
+        <h2 class="t3">{{ vraag }}</h2>
+        <div style="margin-top: 10px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+          <sc-for list="{{ schaal }}" as="s" hint-placeholder-count="5">
+            <button onClick="{{ s.kies }}" aria-pressed="{{ s.on }}" style="display: flex; flex-direction: column; align-items: center; gap: 6px; background: none; border: 0; padding: 0; font-family: inherit; cursor: pointer; color: #0d0c0c">
+              <span style="width: 100%; height: 50px; border-radius: 16px; background: {{ s.bg }}; border: 2px solid {{ s.rand }}; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 900; transform: scale({{ s.sc }}); transition: transform .15s">{{ s.n }}</span>
+              <span style="font-size: 12px; font-weight: 700; text-align: center; line-height: 1.2">{{ s.label }}</span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="flex: 1"></div>
+      <div style="padding: 10px 22px 24px; display: flex; flex-direction: column; gap: 2px">
+        <sc-if value="{{ magVerder }}" hint-placeholder-val="{{ false }}">
+          <sc-if value="{{ nietLaatste }}" hint-placeholder-val="{{ true }}"><button class="btn" onClick="{{ volgende }}">Next</button></sc-if>
+          <sc-if value="{{ laatste }}" hint-placeholder-val="{{ false }}"><a href="09b-voorkeuren.html" class="btn">Finish taste kit</a></sc-if>
+        </sc-if>
+        <sc-if value="{{ nogNiet }}" hint-placeholder-val="{{ true }}"><span class="btn off">Choose a score</span></sc-if>
+        <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 0 22px">
+          <sc-if value="{{ nietLaatste }}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{ nee }}" style="background: none; border: 0; min-height: 44px; font-family: inherit; font-size: 15px; font-weight: 700; color: #3d3b38; cursor: pointer">I'd rather not try this one</button>
+          </sc-if>
+          <sc-if value="{{ laatste }}" hint-placeholder-val="{{ false }}">
+            <a href="09b-voorkeuren.html" onClick="{{ neeLaatste }}" style="min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; color: #3d3b38">I'd rather not try this one</a>
+          </sc-if>
+          <sc-if value="{{ nietLaatsteZone }}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{ skipZone }}" style="background: none; border: 0; min-height: 44px; font-family: inherit; font-size: 15px; font-weight: 700; color: #828282; cursor: pointer">Skip this zone</button>
+          </sc-if>
+          <sc-if value="{{ laatsteZone }}" hint-placeholder-val="{{ false }}">
+            <a href="09b-voorkeuren.html" style="min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; color: #828282">Skip and finish</a>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+
+</template>
+<script src="assets/dc.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { stap: 0, score: {}, over: {} }; }
+  slaOp(score, over, stappen, ALLERGEEN) {
+    try {
+      const fix = (x) => (x === 'egg' ? 'eggs' : x);
+      const lees = (txt) => (txt || '').split(/,| and /).map((x) => fix(x.trim())).filter(Boolean);
+      const NAAM = { nuts: 'Nuts', milk: 'Milk', soy: 'Soy', gluten: 'Gluten', eggs: 'Eggs' };
+      const oversl = {}, geproefd = {};
+      stappen.forEach((s, i) => {
+        if (s.type !== 'item') return;
+        const al = lees(ALLERGEEN[s.zi][s.n]);
+        if (score[i]) al.forEach((x) => { geproefd[x] = true; });
+        else if (over[i]) al.forEach((x) => { oversl[x] = true; });
+      });
+      const a = Object.keys(oversl).filter((x) => !geproefd[x] && NAAM[x]).map((x) => NAAM[x]);
+      localStorage.setItem('mh_kit', JSON.stringify({ a: a }));
+    } catch (e) {}
+  }
+  renderVals() {
+    const ALLERGEEN = [
+      { 2: 'nuts', 5: 'milk', 7: 'milk and soy', 8: 'gluten', 11: 'soy and gluten', 13: 'gluten, milk and egg' },
+      { 6: 'milk' },
+      { 1: 'gluten', 2: 'gluten', 4: 'gluten, egg and milk' }
+    ];
+    const zones = [
+      { naam: 'Taste', vorm: 'packet', mv: 'packets', uitleg: 'Open zone 1 of your taste kit. Tap below when it is open and we will guide you through what is inside.', vraag: 'How do you like this taste?', labels: ['Really bad', 'Bad', 'Okay', 'Good', 'Really good'], aantal: 15, kol: 10, h: 26, r: '6px 6px 10px 10px', col: '1 / -1', bg: '#007838', kl: '#faf8f3',
+        doe: 'Open packet {n} and taste a little. Let it rest on your tongue for a moment.' },
+      { naam: 'Smell', vorm: 'jar', mv: 'jars', uitleg: 'Open zone 2 of your taste kit. Tap below when it is open and we will guide you through what is inside.', vraag: 'How do you like this smell?', labels: ['Really bad', 'Bad', 'Okay', 'Good', 'Really good'], aantal: 10, kol: 5, h: 26, r: '13px', col: '1', bg: '#bbf06a', kl: '#0d0c0c',
+        doe: 'Open jar {n} and smell it calmly. Do not hold it too close to your nose.' },
+      { naam: 'Texture', vorm: 'packet', mv: 'packets', uitleg: 'Open zone 3 of your taste kit. Tap below when it is open and we will guide you through what is inside.', vraag: 'How does this feel?', labels: ['Awful', 'Unpleasant', 'Okay', 'Nice', 'Great'], aantal: 4, kol: 2, h: 26, r: '6px 6px 10px 10px', col: '2', bg: '#efe9de', kl: '#0d0c0c',
+        doe: 'Take a bite from packet {n}. Chew slowly and notice how it feels.' }
+    ];
+    const stappen = [];
+    zones.forEach((z, zi) => {
+      if (zi > 0) stappen.push({ type: 'pauze', zi });
+      stappen.push({ type: 'intro', zi });
+      for (let n = 1; n <= z.aantal; n++) stappen.push({ type: 'item', zi, n });
+    });
+    const st = this.state;
+    const cur = stappen[st.stap];
+    const z = zones[cur.zi];
+    const idxVan = (s) => stappen.indexOf(s);
+    const sc = st.score[st.stap];
+    const last = st.stap === stappen.length - 1;
+    const Vorm = z.vorm.charAt(0).toUpperCase() + z.vorm.slice(1);
+    const lastZone = cur.zi === zones.length - 1;
+    const volgendeZoneStap = stappen.findIndex((s) => s.type !== 'item' && s.zi === cur.zi + 1);
+    const totaalItems = stappen.filter((s) => s.type === 'item').length;
+    const klaarItems = stappen.filter((s) => s.type === 'item' && idxVan(s) < st.stap).length;
+    const al = cur.type === 'item' ? ALLERGEEN[cur.zi][cur.n] : undefined;
+    return {
+      terug: () => this.setState({ stap: Math.max(0, st.stap - 1) }),
+      zoneNaam: cur.type === 'item' ? 'Zone ' + (cur.zi + 1) + ' · ' + z.naam : cur.type === 'pauze' ? 'Break' : 'Zone ' + (cur.zi + 1),
+      teller: cur.type === 'item' ? Vorm + ' ' + cur.n + ' of ' + z.aantal : cur.type === 'pauze' ? 'Zone ' + (cur.zi) + ' done' : 'New zone',
+      pct: Math.round((klaarItems / totaalItems) * 100),
+      zones: zones.map((zz, zi) => {
+        const actief = zi === cur.zi;
+        const open = zi < cur.zi || (zi === cur.zi && cur.type === 'item');
+        const rijen = Math.ceil(zz.aantal / zz.kol);
+        return {
+          kop: open ? 'Zone ' + (zi + 1) + ' · ' + zz.naam : 'Zone ' + (zi + 1), dicht: !open, toon: open ? 'grid' : 'none', hoogte: rijen * zz.h + (rijen - 1) * 4,
+          nr: zi + 1, naam: zz.naam, col: zz.col, kol: zz.kol, h: zz.h, r: zz.r, aantalTekst: zz.aantal + ' ' + zz.mv,
+          bg: zz.bg, op: actief ? 1 : 0.85, kl: zz.kl,
+          vakjes: Array.from({ length: zz.aantal }, (_, k) => {
+            const si = stappen.findIndex((s) => s.type === 'item' && s.zi === zi && s.n === k + 1);
+            const on = actief && cur.type === 'item' && cur.n === k + 1;
+            const gedaan = si < st.stap && !!st.score[si];
+            const over = si < st.stap && !st.score[si];
+            const donker = zz.bg === '#007838';
+            return { nr: k + 1, rand: over ? 'dashed' : 'solid',
+              bg: on ? (donker ? '#bbf06a' : '#007838') : gedaan ? '#0d0c0c' : over ? 'transparent' : '#faf8f3',
+              kl: on ? (donker ? '#0d0c0c' : '#faf8f3') : gedaan ? '#faf8f3' : '#0d0c0c', cls: on ? 'puls' : '' };
+          })
+        };
+      }),
+      isIntro: cur.type === 'intro', isItem: cur.type === 'item', isPauze: cur.type === 'pauze',
+      zoneNr: cur.zi + 1, vorigeZone: cur.zi, zintuig: z.naam, zoneUitleg: z.uitleg,
+      itemTitel: cur.type === 'item' ? Vorm + ' ' + cur.n : '',
+      itemUitleg: cur.type === 'item' ? z.doe.replace('{n}', cur.n) : '',
+      heeftAllergeen: !!al,
+      allergeenTekst: al ? (cur.zi === 1 ? 'Contains ' + al + '. You only smell it, but skip it if you are sensitive.' : 'May contain ' + al + '. Check the label, and skip this one if it is not safe for you.') : '',
+      vraag: z.vraag,
+      anim: st.stap % 2 ? 'in' : 'pop',
+      schaal: z.labels.map((l, n) => {
+        const on = sc === n + 1;
+        return { n: n + 1, label: l, on, bg: on ? '#bbf06a' : '#ffffff', rand: on ? '#0d0c0c' : '#efe9de', sc: on ? 1.06 : 1,
+          kies: () => { const sc2 = { ...st.score, [st.stap]: n + 1 }; this.slaOp(sc2, st.over, stappen, ALLERGEEN); this.setState({ score: sc2 }); } };
+      }),
+      magVerder: !!sc, nogNiet: !sc,
+      laatste: last, nietLaatste: !last,
+      laatsteZone: lastZone, nietLaatsteZone: !lastZone,
+      volgende: () => this.setState({ stap: Math.min(stappen.length - 1, st.stap + 1) }),
+      nee: () => { const o = { ...st.over, [st.stap]: true }; this.slaOp(st.score, o, stappen, ALLERGEEN); this.setState({ over: o, stap: Math.min(stappen.length - 1, st.stap + 1) }); },
+      neeLaatste: () => { const o = { ...st.over, [st.stap]: true }; this.slaOp(st.score, o, stappen, ALLERGEEN); },
+      skipZone: () => this.setState({ stap: volgendeZoneStap < 0 ? st.stap : volgendeZoneStap })
+    };
+  }
+}
+
+;DC.mount(Component);
+</script>
+</body>
+</html>

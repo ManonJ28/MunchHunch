@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Who are you setting up Munch Hunch for?</title>
+<meta name="theme-color" content="#faf8f3">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Munch Hunch">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/mh.css">
+<link rel="stylesheet" href="assets/app.css">
+<style>body{margin:0}</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div class="scr">
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 22px 0">
+    <a href="index.html" class="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Back</a>
+    <div style="display: flex; align-items: center; gap: 14px"><a href="06-code.html" style="min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 700; color: #828282">Skip</a><img src="assets/40c14fdebec427109f229973747fdb62.png" alt="Munch Hunch" style="height: 30px; width: auto"></div>
+  </div>
+  <div class="scroll" style="padding: 20px 22px 0">
+    <h1 class="t1 in">Who are you setting up Munch Hunch for?</h1>
+    <p class="body in d1" style="margin-top: 8px">Everyone uses Munch Hunch differently. Choose what fits you.</p>
+    <div style="margin-top: 18px; display: flex; flex-direction: column; gap: 14px">
+      <sc-for list="{{ opties }}" as="o" hint-placeholder-count="2">
+        <button role="radio" aria-checked="{{ o.on }}" onClick="{{ o.kies }}" class="{{ o.anim }}" style="position: relative; overflow: hidden; text-align: left; border-radius: 24px; border: 3px solid {{ o.rand }}; background: {{ o.bg }}; padding: 18px 18px 18px 120px; min-height: 150px; font-family: inherit; cursor: pointer; color: #0d0c0c; transition: border-color .2s, background .2s">
+          <img src="{{ o.img }}" alt="" style="position: absolute; left: 14px; bottom: -36px; height: 170px; width: auto">
+          <span style="display: block; font-size: 19px; font-weight: 900; line-height: 1.2">{{ o.titel }}</span>
+          <span style="display: block; margin-top: 6px; font-size: 14px; line-height: 1.45; color: #3d3b38">{{ o.tekst }}</span>
+          <span style="position: absolute; right: 14px; top: 14px; width: 26px; height: 26px; border-radius: 13px; border: 3px solid #0d0c0c; background: {{ o.bol }}"></span>
+        </button>
+      </sc-for>
+    </div>
+    <div style="height: 16px"></div>
+  </div>
+  <div style="padding: 14px 22px 26px">
+    <sc-if value="{{ zelf }}" hint-placeholder-val="{{ true }}"><a href="06-code.html" class="btn">Continue</a></sc-if>
+    <sc-if value="{{ ander }}" hint-placeholder-val="{{ false }}"><a href="m01-code.html" class="btn">Continue</a></sc-if>
+  </div>
+</div>
+
+</template>
+<script src="assets/dc.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { keuze: 'zelf' }; }
+  renderVals() {
+    const k = this.state.keuze;
+    const lijst = [
+      { id: 'zelf', titel: 'For myself', tekst: 'I use the app myself. I can invite the person who cooks for me later.', img: 'assets/00ce69808727b7ab5e23600f5b170465.png' },
+      { id: 'ander', titel: 'For someone I help', tekst: 'I manage everything in the app. My loved one tastes and fills in the review sheets on paper.', img: 'assets/bc8d29b0118322ff537ff86420bcff9c.png' }
+    ];
+    return {
+      opties: lijst.map((o, n) => ({ ...o, on: o.id === k, anim: 'in d' + (n + 2),
+        rand: o.id === k ? '#007838' : '#efe9de', bg: o.id === k ? '#ffffff' : '#faf8f3', bol: o.id === k ? '#bbf06a' : '#ffffff',
+        kies: () => this.setState({ keuze: o.id }) })),
+      zelf: k === 'zelf', ander: k === 'ander'
+    };
+  }
+}
+
+;DC.mount(Component);
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Your details</title>
+<meta name="theme-color" content="#faf8f3">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Munch Hunch">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/mh.css">
+<link rel="stylesheet" href="assets/app.css">
+<style>body{margin:0} .fld{width:100%;box-sizing:border-box;min-height:52px;border-radius:14px;border:2px solid #0d0c0c;background:#ffffff;padding:0 14px;font-family:inherit;font-size:17px;font-weight:700;color:#0d0c0c} .fld::placeholder{color:#b7b2a8;font-weight:600;opacity:1} .fld:focus{outline:3px solid #bbf06a;outline-offset:1px}</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div class="scr">
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 22px 0">
+    <a href="06-code.html" class="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Back</a>
+    <div style="display: flex; align-items: center; gap: 14px"><a href="06c-toestemming.html" style="min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 700; color: #828282">Skip</a><img src="assets/40c14fdebec427109f229973747fdb62.png" alt="Munch Hunch" style="height: 30px; width: auto"></div>
+  </div>
+  <div style="padding: 10px 22px 0"><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px" aria-hidden="true"><span style="height: 6px; border-radius: 3px; background: #007838"></span><span style="height: 6px; border-radius: 3px; background: #007838"></span><span style="height: 6px; border-radius: 3px; background: #d8d2c6"></span></div></div>
+  <div class="scroll" style="padding: 16px 22px 0">
+    <span class="tag g in">Step 2 of 3</span>
+    <h1 class="t1 in d1" style="margin-top: 10px">Who are you?</h1>
+    <p class="body in d2" style="margin-top: 6px">So the hospital can recognise you and we know where to deliver your box.</p>
+    <div class="in d3" style="margin-top: 18px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <div style="display: flex; flex-direction: column; gap: 6px"><label for="voor" class="lbl">First name</label><input id="voor" class="fld" type="text" autocomplete="given-name" value="{{ voor }}" onInput="{{ typVoor }}"></div>
+        <div style="display: flex; flex-direction: column; gap: 6px"><label for="achter" class="lbl">Last name</label><input id="achter" class="fld" type="text" autocomplete="family-name" value="{{ achter }}" onInput="{{ typAchter }}"></div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <label for="geb" class="lbl">Date of birth</label>
+        <input id="geb" class="fld" type="text" inputmode="numeric" autocomplete="bday" placeholder="dd/mm/yyyy" value="{{ geb }}" onInput="{{ typGeb }}">
+        <sc-if value="{{ gebFout }}" hint-placeholder-val="{{ false }}"><p class="small pop" role="alert" style="color: #0d0c0c; font-weight: 800; padding: 10px 12px; border-radius: 12px; background: #efe9de">{{ gebFoutTekst }}</p></sc-if>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><label for="mail" class="lbl">Email address</label><input id="mail" class="fld" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" value="{{ mail }}" onInput="{{ typMail }}"></div>
+      <div style="display: flex; flex-direction: column; gap: 6px"><label for="straat" class="lbl">Street and number</label><input id="straat" class="fld" type="text" autocomplete="street-address" value="{{ straat }}" onInput="{{ typStraat }}"></div>
+      <div style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 10px">
+        <div style="display: flex; flex-direction: column; gap: 6px"><label for="pc" class="lbl">Postcode</label><input id="pc" class="fld" type="text" inputmode="numeric" autocomplete="postal-code" value="{{ pc }}" onInput="{{ typPc }}"></div>
+        <div style="display: flex; flex-direction: column; gap: 6px"><label for="gem" class="lbl">City</label><input id="gem" class="fld" type="text" autocomplete="address-level2" value="{{ gem }}" onInput="{{ typGem }}"></div>
+      </div>
+    </div>
+    <button onClick="{{ toggle }}" aria-expanded="{{ open }}" style="margin-top: 14px; background: none; border: 0; padding: 0; min-height: 44px; font-family: inherit; font-size: 15px; font-weight: 700; color: #007838; text-decoration: underline; cursor: pointer">Why do we use this?</button>
+    <sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+      <div class="body pop" style="padding: 14px 16px; border-radius: 16px; background: #efe9de; display: flex; flex-direction: column; gap: 8px">
+        <p class="small" style="color: #0d0c0c"><b>Name and date of birth</b> to check your identity when you sign.</p>
+        <p class="small" style="color: #0d0c0c"><b>Email</b> for your confirmation and a copy of your form.</p>
+        <p class="small" style="color: #0d0c0c"><b>Address</b> to deliver your box.</p>
+        <p class="small" style="color: #0d0c0c; font-weight: 800">We link your taste data to your code, not to your name.</p>
+      </div>
+    </sc-if>
+    <div style="height: 16px"></div>
+  </div>
+  <div style="padding: 14px 22px 26px">
+    <sc-if value="{{ ok }}" hint-placeholder-val="{{ true }}"><a href="06c-toestemming.html" class="btn pop">Next</a></sc-if>
+    <sc-if value="{{ nietOk }}" hint-placeholder-val="{{ false }}"><span class="btn off" aria-disabled="true">Next</span><p class="small" style="margin-top: 8px; text-align: center">Fill in all fields to continue.</p></sc-if>
+  </div>
+</div>
+
+</template>
+<script src="assets/dc.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { voor: '', achter: '', geb: '', mail: '', straat: '', pc: '', gem: '', open: false }; }
+  renderVals() {
+    const st = this.state;
+    const nu = new Date();
+    let gebFout = false, gebFoutTekst = '', gebOk = false;
+    const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(st.geb);
+    if (m) {
+      const d = +m[1], mo = +m[2], j = +m[3];
+      const dt = new Date(j, mo - 1, d);
+      const geldig = dt.getFullYear() === j && dt.getMonth() === mo - 1 && dt.getDate() === d && dt <= nu && j >= 1900;
+      if (!geldig) { gebFout = true; gebFoutTekst = 'Check your date of birth.'; }
+      else {
+        let leeftijd = nu.getFullYear() - j;
+        if (nu.getMonth() < mo - 1 || (nu.getMonth() === mo - 1 && nu.getDate() < d)) leeftijd--;
+        if (leeftijd < 18) { gebFout = true; gebFoutTekst = 'Under 18, a parent or guardian signs along. Ask your nurse.'; }
+        else gebOk = true;
+      }
+    }
+    const ok = st.voor.trim().length >= 2 && st.achter.trim().length >= 2 && gebOk && /^\S+@\S+\.\S{2,}$/.test(st.mail.trim()) && st.straat.trim().length >= 3 && /^\d{4}$/.test(st.pc.trim()) && st.gem.trim().length >= 2;
+    const bewaar = (n) => { try { localStorage.setItem('mh_gegevens', JSON.stringify({ voor: n.voor, achter: n.achter, mail: n.mail, straat: n.straat, pc: n.pc, gem: n.gem })); } catch (err) {} };
+    const t = (k, f) => (e) => { const v = f ? f(e.target.value) : e.target.value; this.setState({ [k]: v }); bewaar({ ...st, [k]: v }); };
+    const datum = (v) => { const c = v.replace(/\D/g, '').slice(0, 8); return c.length > 4 ? c.slice(0, 2) + '/' + c.slice(2, 4) + '/' + c.slice(4) : c.length > 2 ? c.slice(0, 2) + '/' + c.slice(2) : c; };
+    return {
+      voor: st.voor, achter: st.achter, geb: st.geb, mail: st.mail, straat: st.straat, pc: st.pc, gem: st.gem,
+      typVoor: t('voor'), typAchter: t('achter'), typGeb: t('geb', datum), typMail: t('mail'), typStraat: t('straat'),
+      typPc: t('pc', (v) => v.replace(/\D/g, '').slice(0, 4)), typGem: t('gem'),
+      open: st.open, toggle: () => this.setState({ open: !st.open }),
+      gebFout: gebFout, gebFoutTekst: gebFoutTekst, ok: ok, nietOk: !ok
+    };
+  }
+}
+
+;DC.mount(Component);
+</script>
+</body>
+</html>

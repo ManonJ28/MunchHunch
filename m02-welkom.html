@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Welcome to Munch Hunch</title>
+<meta name="theme-color" content="#faf8f3">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Munch Hunch">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/mh.css">
+<link rel="stylesheet" href="assets/app.css">
+<style>body{margin:0}</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div class="scr" style="background: #007838; color: #faf8f3">
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 22px 0">
+    <a href="m01-code.html" class="back" style="color: #faf8f3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Back</a>
+    <a href="m03-start.html" style="font-size: 15px; font-weight: 700; color: rgba(250,248,243,.65); min-height: 44px; display: flex; align-items: center">Skip</a>
+  </div>
+  <div class="pop" style="display: flex; justify-content: center; padding-top: 14px">
+    <img src="assets/19ea3e050de426cbde1a420fac781013.png" alt="Munch Hunch" style="height: 110px; width: auto">
+  </div>
+  <p class="in d1" style="text-align: center; margin-top: 10px; font-size: 16px; font-weight: 700; color: #bbf06a">Discover together what still tastes good</p>
+  <div style="padding: 26px 26px 0; min-height: 190px">
+    <sc-for list="{{ slides }}" as="s" hint-placeholder-count="1">
+      <sc-if value="{{ s.toon }}" hint-placeholder-val="{{ true }}">
+        <div class="in">
+          <div style="font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #bbf06a">{{ s.stap }}</div>
+          <h1 style="margin-top: 8px; font-size: 28px; font-weight: 900; line-height: 1.12">{{ s.titel }}</h1>
+          <p style="margin-top: 10px; font-size: 16px; line-height: 1.5; color: #e4efe6">{{ s.tekst }}</p>
+        </div>
+      </sc-if>
+    </sc-for>
+  </div>
+  <div style="display: flex; justify-content: center; gap: 8px; padding: 12px 0 16px" aria-hidden="true">
+    <sc-for list="{{ slides }}" as="s" hint-placeholder-count="3">
+      <span style="height: 8px; width: {{ s.dotW }}; border-radius: 4px; background: {{ s.dotC }}; transition: width .3s"></span>
+    </sc-for>
+  </div>
+  <div style="padding: 0 22px; position: relative; z-index: 2">
+    <sc-if value="{{ laatste }}" hint-placeholder-val="{{ false }}">
+      <a href="m03-start.html" class="btn lime">Get started</a>
+    </sc-if>
+    <sc-if value="{{ nietLaatste }}" hint-placeholder-val="{{ true }}">
+      <button class="btn lime" onClick="{{ volgende }}">Next</button>
+    </sc-if>
+  </div>
+  <div style="flex: 1; position: relative; min-height: 150px">
+    <div style="position: absolute; left: 0; right: 0; bottom: 0px; display: flex; justify-content: center; width: 390px; height: 179px; box-sizing: border-box; max-width: none; max-height: none; flex-grow: 0; flex-shrink: 0; flex-basis: auto"><img class="peek" src="assets/7109d7cdc609acb90bfa4d1e2de4a4b7.png" alt="" style="width: 300px; max-width: 86%; height: auto; display: block; position: absolute; left: 128px; top: 0px"></div>
+  </div>
+</div>
+
+</template>
+<script src="assets/dc.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(p) { super(p); try { localStorage.removeItem('mh_komt'); localStorage.removeItem('mh_popgezien'); localStorage.removeItem('mh_popgezien_z'); localStorage.removeItem('mh_gevoel'); localStorage.removeItem('mh_zorg_gevoel'); localStorage.removeItem('mh_plan'); } catch (e) {} this.state = { i: 0 }; }
+  renderVals() {
+    const data = [
+      { stap: '1 · Tasting together', titel: 'Together you build a taste passport', tekst: 'Your loved one tries the samples from the taste kit. You fill in what tastes good and what doesn\'t, for now.' },
+      { stap: '2 · On paper', titel: 'No smartphone needed', tekst: 'Every meal comes with a review sheet. Your loved one ticks it, you scan the sheet and the passport adapts.' },
+      { stap: '3 · For you', titel: 'You are not alone', tekst: 'Cooking tips, recipes that work and other caregivers in the community.' }
+    ];
+    const i = this.state.i;
+    return {
+      slides: data.map((s, n) => ({ ...s, toon: n === i, dotW: n === i ? '26px' : '8px', dotC: n === i ? '#bbf06a' : 'rgba(250,248,243,.45)' })),
+      laatste: i === data.length - 1,
+      nietLaatste: i !== data.length - 1,
+      volgende: () => this.setState({ i: Math.min(data.length - 1, i + 1) })
+    };
+  }
+}
+
+;DC.mount(Component);
+</script>
+</body>
+</html>

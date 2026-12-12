@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Chat with Zita</title>
+<meta name="theme-color" content="#faf8f3">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Munch Hunch">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/mh.css">
+<link rel="stylesheet" href="assets/app.css">
+<style>body{margin:0} @keyframes sheet{from{transform:translateY(100%)}to{transform:none}} @keyframes fade{from{opacity:0}to{opacity:1}} .sheet{animation:sheet .35s cubic-bezier(.2,.7,.2,1) both} .fade{animation:fade .3s ease both}</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div class="scr" style="position: relative; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #efe9de; background: #faf8f3">
+    <a href="18-naasten.html" class="icobtn" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <img src="assets/40a62a24980473284f96a75eed2f1659.png" alt="" style="flex: none; width: 44px; height: 44px; border-radius: 22px; background: #bbf06a; object-fit: cover; border: 2px solid #0d0c0c">
+    <div style="flex: 1">
+      <p class="t3">Zita</p>
+      <p class="small">Taste passport is 87% like yours</p>
+    </div>
+  </div>
+  <div class="scroll" style="padding: 14px 16px 0; display: flex; flex-direction: column; gap: 10px">
+    <div class="in" style="flex: none; padding: 12px 14px 12px 104px; border-radius: 16px; background: #007838; color: #faf8f3; position: relative; overflow: hidden; min-height: 96px">
+      <img src="assets/b971fea94d41b534156fe7a54b99c4d2.png" alt="" class="peek" style="position: absolute; left: 14px; bottom: -70px; height: 170px; width: auto">
+      <p class="small" style="color: #bbf06a; font-weight: 800">You have in common</p>
+      <div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px"><span class="tag" style="background: #bbf06a; color: #0d0c0c">Soft</span><span class="tag" style="background: #bbf06a; color: #0d0c0c">Fresh and sour</span><span class="tag" style="background: #bbf06a; color: #0d0c0c">Mild smell</span><span class="tag" style="background: #faf8f3; color: #0d0c0c">No bitter</span></div>
+    </div>
+    <sc-for list="{{ berichten }}" as="b" hint-placeholder-count="4">
+      <div class="{{ b.anim }}" style="display: flex; justify-content: {{ b.kant }}">
+        <sc-if value="{{ b.tekst }}" hint-placeholder-val="{{ true }}">
+          <p style="max-width: 78%; padding: 11px 14px; border-radius: {{ b.r }}; background: {{ b.bg }}; color: {{ b.kl }}; font-size: 15px; line-height: 1.45">{{ b.inhoud }}</p>
+        </sc-if>
+        <sc-if value="{{ b.maaltijd }}" hint-placeholder-val="{{ false }}">
+          <div style="width: 82%; border-radius: 20px; background: #ffffff; border: 2px solid #efe9de; overflow: hidden">
+            <div style="height: 150px; background: {{ b.kleur }}; position: relative; display: flex; align-items: center; justify-content: center">
+              <img src="{{ b.img }}" alt="{{ b.inhoud }}" style="height: 132px; width: 132px; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(13,12,12,.22))">
+              <span class="tag g" style="position: absolute; left: 10px; top: 10px">{{ b.van }} shared a meal</span>
+            </div>
+            <div style="padding: 12px 14px">
+              <p class="t3">{{ b.inhoud }}</p>
+              <p class="small" style="margin-top: 2px">{{ b.noot }}</p>
+              <sc-if value="{{ b.vanZita }}" hint-placeholder-val="{{ true }}">
+                <button class="{{ b.knopCls }}" onClick="{{ b.zet }}" style="margin-top: 10px; min-height: 44px; font-size: 14px">{{ b.knop }}</button>
+              </sc-if>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-for>
+    <p class="small" style="text-align: center; padding: 6px 10px 14px">Do not share medical data. Something not okay? You can report any message.</p>
+  </div>
+  <div style="padding: 10px 12px 18px; border-top: 1px solid #efe9de; background: #faf8f3">
+    <div style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px">
+      <button class="chip" onClick="{{ openDeel }}" style="flex: none; min-height: 40px">Share a meal</button>
+      <button class="chip" onClick="{{ snel1 }}" style="flex: none; min-height: 40px">What worked for you this week?</button>
+    </div>
+    <div style="display: flex; gap: 8px; align-items: center">
+      <input aria-label="Message" placeholder="Write a message" value="{{ tekst }}" onInput="{{ typ }}" style="flex: 1; min-height: 48px; border-radius: 24px; border: 2px solid #efe9de; background: #ffffff; padding: 0 16px; font-family: inherit; font-size: 15px; color: #0d0c0c">
+      <button onClick="{{ stuur }}" aria-label="Send" style="flex: none; width: 48px; height: 48px; border-radius: 24px; border: 0; background: #007838; color: #faf8f3; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"></path></svg></button>
+    </div>
+  </div>
+
+  <sc-if value="{{ deel }}" hint-placeholder-val="{{ false }}">
+    <div class="fade" onClick="{{ sluitDeel }}" style="position: absolute; inset: 0; background: rgba(13,12,12,.45); z-index: 6"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Share meal" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; background: #faf8f3; border-radius: 28px 28px 0 0; padding: 12px 22px 28px">
+      <span aria-hidden="true" style="display: block; width: 44px; height: 5px; border-radius: 3px; background: #d8d2c6; margin: 0 auto 14px"></span>
+      <h2 class="t2">Which meal worked well?</h2>
+      <p class="small" style="margin-top: 4px">Dishes you rated as good.</p>
+      <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px">
+        <sc-for list="{{ mijnMaaltijden }}" as="m" hint-placeholder-count="3">
+          <button onClick="{{ m.deel }}" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 16px; border: 2px solid #efe9de; background: #ffffff; font-family: inherit; cursor: pointer; text-align: left; color: #0d0c0c; min-height: 60px">
+            <img src="{{ m.img }}" alt="" style="flex: none; width: 48px; height: 48px; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(13,12,12,.18))">
+            <span style="flex: 1"><span style="display: block; font-size: 15px; font-weight: 800">{{ m.naam }}</span><span style="display: block; font-size: 13px; color: #666">{{ m.noot }}</span></span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+</div>
+
+</template>
+<script src="assets/dc.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    let _g = {}; try { _g = JSON.parse(localStorage.getItem('mh_gegevens') || '{}') || {}; } catch (e) { _g = {}; }
+    const NAAM = ((_g.voor || '').trim()) || 'Rita';
+    const VOLLE = (NAAM + ' ' + ((_g.achter || '').trim() || (_g.voor ? '' : 'Peeters'))).trim();
+    const INIT = NAAM.charAt(0).toUpperCase();
+    this.state = {
+      tekst: '', deel: false, inBox: false,
+      lijst: [
+        { wie: 'zita', soort: 'tekst', inhoud: 'Hi ' + NAAM + '! I saw strong smells are hard for you too. So familiar.' },
+        { wie: 'zita', soort: 'tekst', inhoud: 'This soup saved me in the week after my treatment. Eaten cold, almost no smell.' },
+        { wie: 'zita', soort: 'maaltijd', img: 'assets/7f36e0f1531ae18f6e41be80064d9b7f.webp', inhoud: 'Beetroot soup with yoghurt', noot: 'Worked well in cycle 3 · 15 min', kleur: '#e4f5d0', saus: '#bbf06a' },
+        { wie: 'rita', soort: 'tekst', inhoud: 'Thank you! I will try it. Pumpkin soup works well for me.' }
+      ]
+    };
+  }
+  renderVals() {
+    const st = this.state;
+    const voeg = (m) => this.setState({ lijst: st.lijst.concat([m]), tekst: '', deel: false });
+    const mijn = [
+      { img: 'assets/fee2dda76b8b53685ce60b8611905f5c.webp', naam: 'Carrot and pumpkin soup with bread', noot: 'Delicious · cycle 3', kleur: '#fde6c8', saus: '#f2a33a' },
+      { img: 'assets/1ccac6aa36a249bec544f1320dfa8ceb.webp', naam: 'Harissa chicken with tabbouleh and hummus', noot: 'Good · cycle 3', kleur: '#f6efd9', saus: '#efe0b8' },
+      { img: 'assets/a66101f31a5fe1b4969e32412866799d.webp', naam: 'Porridge with figs and raspberries', noot: 'Good · cycle 2', kleur: '#f6f1e4', saus: '#f3e7cf' }
+    ];
+    return {
+      berichten: st.lijst.map((m, n) => {
+        const ik = m.wie === 'rita';
+        return {
+          ...m, tekst: m.soort === 'tekst', maaltijd: m.soort === 'maaltijd',
+          kant: ik ? 'flex-end' : 'flex-start',
+          bg: ik ? '#007838' : '#ffffff', kl: ik ? '#faf8f3' : '#0d0c0c',
+          r: ik ? '18px 18px 4px 18px' : '18px 18px 18px 4px',
+          anim: n >= 4 ? 'pop' : 'in',
+          van: ik ? 'You' : 'Zita', vanZita: !ik,
+          noot: m.noot || '', img: m.img || '', kleur: m.kleur || '#efe9de', saus: m.saus || '#f2a33a',
+          knop: st.inBox ? 'In your next box' : 'Add to my box',
+          knopCls: st.inBox ? 'btn lime' : 'btn sec',
+          zet: () => this.setState({ inBox: true })
+        };
+      }),
+      tekst: st.tekst,
+      typ: (e) => this.setState({ tekst: e.target.value }),
+      stuur: () => { if (st.tekst.trim()) voeg({ wie: 'rita', soort: 'tekst', inhoud: st.tekst.trim() }); },
+      snel1: () => voeg({ wie: 'rita', soort: 'tekst', inhoud: 'What worked for you this week?' }),
+      deel: st.deel,
+      openDeel: () => this.setState({ deel: true }),
+      sluitDeel: () => this.setState({ deel: false }),
+      mijnMaaltijden: mijn.map((m) => ({ ...m, deel: () => voeg({ wie: 'rita', soort: 'maaltijd', img: m.img, inhoud: m.naam, noot: m.noot, kleur: m.kleur, saus: m.saus }) }))
+    };
+  }
+}
+
+;DC.mount(Component);
+</script>
+</body>
+</html>

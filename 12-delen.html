@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Who cooks with you?</title>
+<meta name="theme-color" content="#faf8f3">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Munch Hunch">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/mh.css">
+<link rel="stylesheet" href="assets/app.css">
+<style>body{margin:0} @keyframes sheet{from{transform:translateY(100%)}to{transform:none}} @keyframes fade{from{opacity:0}to{opacity:1}} .sheet{animation:sheet .35s cubic-bezier(.2,.7,.2,1) both} .fade{animation:fade .3s ease both}</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div class="scr" style="position: relative; overflow: hidden">
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 22px 0">
+    <a href="11-resultaat.html" class="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Back</a>
+    <div style="display: flex; align-items: center; gap: 14px"><a href="13-home.html" style="min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 700; color: #828282">Skip</a><img src="assets/40c14fdebec427109f229973747fdb62.png" alt="Munch Hunch" style="height: 30px; width: auto"></div>
+  </div>
+  <div style="padding: 10px 22px 0">
+    <div class="track" style="height: 6px"><div class="fill grow" style="width: 100%"></div></div>
+    <div class="small" style="margin-top: 6px; font-weight: 700; color: #0d0c0c">Last step</div>
+  </div>
+  <div class="scroll" style="padding: 16px 22px 0">
+    <h1 class="t1 in">Who cooks with you?</h1>
+    <p class="body in d1" style="margin-top: 8px">Your taste passport is ready. Share it with the people who cook for you, so you all see the same passport and menu.</p>
+
+    <button role="checkbox" aria-checked="{{ alleen }}" onClick="{{ zetAlleen }}" class="in d2" style="margin-top: 16px; width: 100%; text-align: left; min-height: 60px; padding: 12px 14px; border-radius: 18px; border: 2px solid {{ alleenRand }}; background: {{ alleenBg }}; font-family: inherit; cursor: pointer; display: flex; gap: 12px; align-items: center; color: #0d0c0c; transition: border-color .2s, background .2s">
+      <span aria-hidden="true" style="flex: none; width: 28px; height: 28px; border-radius: 8px; border: 2.5px solid #0d0c0c; background: {{ alleenVak }}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#faf8f3" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="opacity: {{ alleenTik }}"><path d="M5 12l5 5 9-10"></path></svg></span>
+      <span style="flex: 1"><span style="display: block; font-size: 16px; font-weight: 800">Nobody cooks with me</span><span style="display: block; margin-top: 2px; font-size: 13px; color: #3d3b38">That is fine. You can invite someone later in Community.</span></span>
+    </button>
+
+    <sc-if value="{{ metAnderen }}" hint-placeholder-val="{{ true }}">
+      <div class="in d3" style="margin-top: 14px; position: relative; border-radius: 24px; background: #bbf06a; padding: 18px 18px 18px 132px; min-height: 170px; overflow: hidden">
+        <img class="peek" src="assets/1107fd0a9c8b7ce74c36a9054f491ae8.png" alt="" style="position: absolute; left: 14px; bottom: -40px; height: 200px; width: auto">
+        <div class="t3">{{ uitnodigKop }}</div>
+        <label for="naam" class="small" style="display: block; margin-top: 8px; color: #2b2a28; font-weight: 700">Name</label>
+        <input id="naam" type="text" value="{{ naam }}" onInput="{{ typ }}" placeholder="Name" style="margin-top: 4px; width: 100%; min-height: 44px; border-radius: 12px; border: 0; padding: 0 12px; font-family: inherit; font-size: 15px; font-weight: 700; background: #faf8f3; color: #0d0c0c; box-sizing: border-box">
+        <sc-if value="{{ kanVersturen }}" hint-placeholder-val="{{ true }}"><button class="btn dark" onClick="{{ openDeel }}" style="margin-top: 10px; min-height: 44px; font-size: 15px">Send invitation</button></sc-if>
+        <sc-if value="{{ kanNietVersturen }}" hint-placeholder-val="{{ false }}"><span class="btn off" style="margin-top: 10px; min-height: 44px; font-size: 15px">Send invitation</span></sc-if>
+      </div>
+      <sc-if value="{{ heeftMensen }}" hint-placeholder-val="{{ true }}">
+        <h2 class="t2" style="margin-top: 20px">Invited</h2>
+        <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{ mensen }}" as="m" hint-placeholder-count="2">
+            <div class="card pop" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px">
+              <span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 20px; background: #bbf06a; display: flex; align-items: center; justify-content: center; font-weight: 900">{{ m.init }}</span>
+              <div style="flex: 1; min-width: 0"><div class="lbl">{{ m.naam }}</div><div class="small" style="margin-top: 1px; color: #3d3b38">Invitation sent via {{ m.kanaal }}</div></div>
+              <button onClick="{{ m.weg }}" aria-label="Remove {{ m.naam }}" style="flex: none; min-width: 44px; min-height: 44px; border: 0; background: none; font-family: inherit; font-size: 14px; font-weight: 800; color: #007838; cursor: pointer">Remove</button>
+            </div>
+          </sc-for>
+        </div>
+        <p class="small" style="margin-top: 10px; color: #3d3b38">You can add more people, for example a partner, a child or a friend.</p>
+      </sc-if>
+    </sc-if>
+
+    <h2 class="t2" style="margin-top: 24px">Who can see what?</h2>
+    <p class="small" style="margin-top: 4px; color: #3d3b38">You decide. You can always change this.</p>
+    <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 10px">
+      <sc-for list="{{ rechten }}" as="r" hint-placeholder-count="3">
+        <div class="card" style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+          <div style="flex: 1">
+            <div class="lbl">{{ r.wie }}</div>
+            <div class="small" style="margin-top: 2px; color: #3d3b38">{{ r.wat }}</div>
+          </div>
+          <button role="switch" aria-checked="{{ r.on }}" aria-label="{{ r.wie }}" onClick="{{ r.flip }}" disabled="{{ r.vast }}" style="flex: none; width: 52px; height: 32px; border-radius: 16px; border: 0; padding: 3px; background: {{ r.bg }}; cursor: pointer; display: flex; justify-content: {{ r.pos }}; transition: background .2s">
+            <span style="width: 26px; height: 26px; border-radius: 13px; background: #ffffff; display: block"></span>
+          </button>
+        </div>
+      </sc-for>
+    </div>
+    <div style="height: 16px"></div>
+  </div>
+  <div style="padding: 14px 22px 26px">
+    <a href="13-home.html" class="btn">Go to my home</a>
+  </div>
+  <sc-if value="{{ deel }}" hint-placeholder-val="{{ false }}">
+    <div class="fade" onClick="{{ sluitDeel }}" style="position: absolute; inset: 0; background: rgba(13,12,12,.45); z-index: 6"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Share invitation" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; background: #faf8f3; border-radius: 28px 28px 0 0; padding: 12px 22px 28px">
+      <span aria-hidden="true" style="display: block; width: 44px; height: 5px; border-radius: 3px; background: #d8d2c6; margin: 0 auto 14px"></span>
+      <h2 class="t2">Invitation for {{ naamOfNaaste }}</h2>
+      <p class="small" style="margin-top: 4px; color: #3d3b38">How do you want to send the invitation?</p>
+      <div style="margin-top: 18px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{ kanalen }}" as="k" hint-placeholder-count="4">
+          <button onClick="{{ k.kies }}" style="display: flex; flex-direction: column; align-items: center; gap: 8px; background: none; border: 0; padding: 4px 0; font-family: inherit; cursor: pointer; color: #0d0c0c">
+            <span style="width: 58px; height: 58px; border-radius: 18px; background: {{ k.bg }}; color: {{ k.kl }}; display: flex; align-items: center; justify-content: center">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ k.ico }}"></path></svg>
+            </span>
+            <span style="font-size: 12px; font-weight: 700">{{ k.naam }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <button class="btn sec" onClick="{{ sluitDeel }}" style="margin-top: 18px">Cancel</button>
+    </div>
+  </sc-if>
+</div>
+
+</template>
+<script src="assets/dc.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { deel: false, naam: 'Tom', mensen: [], alleen: false, r: { dietist: false }, rm: {} };
+  }
+  bewaar(n) {
+    try { localStorage.setItem('mh_kookt', JSON.stringify({ mensen: n.mensen.map((m) => m.naam), alleen: n.alleen })); } catch (e) {}
+  }
+  renderVals() {
+    const s = this.state;
+    const kanalen = [
+      ['WhatsApp', '#25a244', '#ffffff', 'M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z'],
+      ['Message', '#bbf06a', '#0d0c0c', 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'],
+      ['Email', '#efe9de', '#0d0c0c', 'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6'],
+      ['Link', '#0d0c0c', '#faf8f3', 'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7']
+    ];
+    const lijst = [];
+    if (!s.alleen) s.mensen.forEach((m, i) => lijst.push({ id: 'm' + i, mens: true, wie: m.naam, wat: 'Taste passport, menu and how you feel' }));
+    lijst.push({ id: 'dietist', wie: 'Dietitian at the hospital', wat: 'Taste passport and what you eat' });
+    lijst.push({ id: 'onderzoek', wie: 'Research team', wat: 'Only anonymous ratings, always without your name', vast: true });
+    const naamKaal = s.naam.trim();
+    return {
+      deel: s.deel,
+      alleen: s.alleen, metAnderen: !s.alleen,
+      alleenRand: s.alleen ? '#007838' : '#efe9de', alleenBg: s.alleen ? '#ffffff' : '#faf8f3', alleenVak: s.alleen ? '#007838' : '#ffffff', alleenTik: s.alleen ? 1 : 0,
+      zetAlleen: () => { const n = { ...s, alleen: !s.alleen }; this.bewaar(n); this.setState({ alleen: !s.alleen }); },
+      uitnodigKop: s.mensen.length ? 'Invite someone else' : 'Invite someone',
+      naam: s.naam, typ: (e) => this.setState({ naam: e.target.value }),
+      kanVersturen: !!naamKaal, kanNietVersturen: !naamKaal,
+      naamOfNaaste: naamKaal || 'someone',
+      heeftMensen: s.mensen.length > 0,
+      mensen: s.mensen.map((m, i) => ({ naam: m.naam, kanaal: m.kanaal, init: m.naam.charAt(0).toUpperCase(),
+        weg: () => { const mensen = s.mensen.filter((_, j) => j !== i); this.bewaar({ mensen, alleen: s.alleen }); this.setState({ mensen }); } })),
+      openDeel: () => this.setState({ deel: true }),
+      sluitDeel: () => this.setState({ deel: false }),
+      kanalen: kanalen.map((k) => ({ naam: k[0], bg: k[1], kl: k[2], ico: k[3],
+        kies: () => { const mensen = s.mensen.concat([{ naam: naamKaal, kanaal: k[0] }]); this.bewaar({ mensen, alleen: false }); this.setState({ deel: false, mensen, naam: '' }); } })),
+      rechten: lijst.map((r) => {
+        const on = r.vast ? true : r.mens ? s.rm[r.id] !== false : !!s.r[r.id];
+        return { ...r, vast: !!r.vast, on, bg: on ? '#007838' : '#828282', pos: on ? 'flex-end' : 'flex-start',
+          flip: () => { if (r.vast) return; if (r.mens) this.setState({ rm: { ...s.rm, [r.id]: !on } }); else this.setState({ r: { ...s.r, [r.id]: !on } }); } };
+      })
+    };
+  }
+}
+
+;DC.mount(Component);
+</script>
+</body>
+</html>

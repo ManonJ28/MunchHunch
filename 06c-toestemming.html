@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Consent</title>
+<meta name="theme-color" content="#faf8f3">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Munch Hunch">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/mh.css">
+<link rel="stylesheet" href="assets/app.css">
+<style>body{margin:0} </style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div class="scr">
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 22px 0">
+    <a href="06b-gegevens.html" class="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Back</a>
+    <div style="display: flex; align-items: center; gap: 14px"><a href="06d-tekenen.html" style="min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 700; color: #828282">Skip</a><img src="assets/40c14fdebec427109f229973747fdb62.png" alt="Munch Hunch" style="height: 30px; width: auto"></div>
+  </div>
+  <div style="padding: 10px 22px 0"><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px" aria-hidden="true"><span style="height: 6px; border-radius: 3px; background: #007838"></span><span style="height: 6px; border-radius: 3px; background: #007838"></span><span style="height: 6px; border-radius: 3px; background: #007838"></span></div></div>
+  <div class="scroll" style="padding: 16px 22px 0">
+    <span class="tag g in">Step 3 of 3</span>
+    <h1 class="t1 in d1" style="margin-top: 10px">Read the info first</h1>
+    <p class="body in d2" style="margin-top: 6px">Taking part in the research is your choice. These are the key points.</p>
+    <div class="in d3" style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px">
+      <sc-for list="{{ info }}" as="i" hint-placeholder-count="5">
+        <div style="border-radius: 18px; background: #ffffff; border: 1.5px solid #efe9de; overflow: hidden">
+          <button onClick="{{ i.toggle }}" aria-expanded="{{ i.open }}" style="width: 100%; min-height: 56px; padding: 8px 16px; display: flex; align-items: center; gap: 12px; border: 0; background: none; font-family: inherit; text-align: left; cursor: pointer; color: #0d0c0c">
+            <span style="flex: 1; font-size: 16px; font-weight: 800">{{ i.kop }}</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; transform: rotate({{ i.draai }}deg); transition: transform .25s"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <sc-if value="{{ i.open }}" hint-placeholder-val="{{ false }}"><p class="body pop" style="padding: 0 16px 16px">{{ i.tekst }}</p></sc-if>
+        </div>
+      </sc-for>
+    </div>
+
+    <h2 class="t2" style="margin-top: 28px">What do you agree to?</h2>
+    <p class="small" style="margin-top: 4px">Tick each box separately. Nothing is ticked in advance. You can always change or withdraw your consent later.</p>
+    <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 10px">
+      <sc-for list="{{ keuzes }}" as="k" hint-placeholder-count="5">
+        <button role="checkbox" aria-checked="{{ k.on }}" onClick="{{ k.kies }}" style="text-align: left; min-height: 64px; padding: 12px 14px; border-radius: 18px; border: 2px solid {{ k.rand }}; background: {{ k.bg }}; font-family: inherit; cursor: pointer; display: flex; gap: 12px; align-items: flex-start; color: #0d0c0c; transition: border-color .2s, background .2s">
+          <span aria-hidden="true" style="flex: none; margin-top: 1px; width: 28px; height: 28px; border-radius: 8px; border: 2.5px solid #0d0c0c; background: {{ k.vak }}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#faf8f3" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+          <span style="flex: 1">
+            <span style="display: block; font-size: 15px; font-weight: 800; line-height: 1.3">{{ k.titel }}</span>
+            <span style="display: block; margin-top: 3px; font-size: 13px; line-height: 1.4; color: #3d3b38">{{ k.tekst }}</span>
+            <span class="tag {{ k.tagCls }}" style="margin-top: 8px">{{ k.tag }}</span>
+          </span>
+        </button>
+      </sc-for>
+    </div>
+    <div style="height: 16px"></div>
+  </div>
+  <div style="padding: 14px 22px 26px">
+    <sc-if value="{{ ok }}" hint-placeholder-val="{{ true }}"><a href="06d-tekenen.html" class="btn pop">Continue to signing</a></sc-if>
+    <sc-if value="{{ nietOk }}" hint-placeholder-val="{{ false }}"><span class="btn off" aria-disabled="true">Continue to signing</span><p class="small" style="margin-top: 8px; text-align: center">Tick the two boxes marked "Required" to continue.</p></sc-if>
+  </div>
+</div>
+
+</template>
+<script src="assets/dc.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { open: -1, c: {} }; }
+  renderVals() {
+    const st = this.state;
+    const info = [
+      { kop: 'Why this research?', tekst: 'We want to understand how taste and appetite change during cancer treatment. That way we can make food fit what you can handle right now.' },
+      { kop: 'What do we ask of you?', tekst: 'You try the taste kit, give a score after a meal and now and then say how you feel. This can be done in the app or on paper. It takes a few minutes a day.' },
+      { kop: 'What happens to your data?', tekst: 'We store your taste data under your code, without your name. Only the research team and your dietitian can see it. You can view it, have it corrected or have it deleted.' },
+      { kop: 'You decide', tekst: 'Taking part is voluntary. You can stop at any time, without giving a reason and without any effect on your treatment.' },
+      { kop: 'Questions?', tekst: 'Your nurse or dietitian is happy to answer them, even after you have signed.' }
+    ].map((x, i) => ({ ...x, open: st.open === i, draai: st.open === i ? 180 : 0, toggle: () => this.setState({ open: st.open === i ? -1 : i }) }));
+    const defs = [
+      { id: 'a', titel: 'I have read the information and I am taking part voluntarily.', tekst: 'I know I can stop at any time.', nodig: true },
+      { id: 'b', titel: 'The research team may use my taste and eating data.', tekst: 'Under my code, without my name.', nodig: true },
+      { id: 'c', titel: 'My dietitian may see my results.', tekst: 'She only gets a signal if something really seems wrong.', nodig: false },
+      { id: 'e', titel: 'My loved one or caregiver may follow along.', tekst: 'You choose who later, and you can always change it.', nodig: false }
+    ];
+    const keuzes = defs.map((k) => { const on = !!st.c[k.id]; return { ...k, on: on, rand: on ? '#007838' : '#efe9de', bg: on ? '#ffffff' : '#faf8f3', vak: on ? '#007838' : '#ffffff',
+      tag: k.nodig ? 'Required' : 'Optional', tagCls: k.nodig ? '' : 's', kies: () => this.setState({ c: { ...st.c, [k.id]: !on } }) }; });
+    const ok = !!(st.c.a && st.c.b);
+    return { info: info, keuzes: keuzes, ok: ok, nietOk: !ok };
+  }
+}
+
+;DC.mount(Component);
+</script>
+</body>
+</html>

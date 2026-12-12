@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Your loved one's code</title>
+<meta name="theme-color" content="#faf8f3">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Munch Hunch">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/mh.css">
+<link rel="stylesheet" href="assets/app.css">
+<style>body{margin:0} #code::placeholder{color:#d8d2c6;opacity:1}</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div class="scr">
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 22px 0">
+    <a href="05b-wie.html" class="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Back</a>
+    <div style="display: flex; align-items: center; gap: 14px"><a href="m02-welkom.html" style="min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 700; color: #828282">Skip</a><img src="assets/40c14fdebec427109f229973747fdb62.png" alt="Munch Hunch" style="height: 30px; width: auto"></div>
+  </div>
+  <div class="scroll" style="padding: 20px 22px 0">
+    <div style="position: relative; height: 190px; border-radius: 24px; background: #007838; overflow: hidden">
+      <img class="peek" src="assets/1336302043f860d593af2326f3bb8ff6.png" alt="" style="position: absolute; right: 28px; bottom: -70px; height: 230px; width: auto">
+      <div class="in d1" style="position: absolute; left: 20px; top: 22px; width: 190px; color: #faf8f3">
+        <div style="font-size: 13px; font-weight: 700; color: #bbf06a">Step 1 of 3</div>
+        <div style="font-size: 22px; font-weight: 900; line-height: 1.15; margin-top: 6px">Your loved one's code</div>
+      </div>
+    </div>
+    <h1 class="t1 in d2" style="margin-top: 24px">Enter your loved one's code</h1>
+    <p class="body in d3" style="margin-top: 8px">Your loved one received this code at the start of treatment. It links this account to the taste kit.</p>
+    <div class="in d4" style="margin-top: 18px; display: flex; flex-direction: column; gap: 8px">
+      <label for="code" class="lbl">Your loved one's code</label>
+      <input id="code" type="text" placeholder="MH-48213" autocomplete="off" value="{{ code }}" onInput="{{ typ }}" style="min-height: 56px; border-radius: 16px; border: 2px solid #0d0c0c; background: #ffffff; padding: 0 16px; font-family: inherit; font-size: 20px; font-weight: 800; letter-spacing: 0.08em; color: #0d0c0c">
+    </div>
+    <div class="in d4" style="margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <label for="cg1" class="lbl">Your first name</label>
+        <input id="cg1" type="text" placeholder="Tom" autocomplete="off" value="{{ voor }}" onInput="{{ typVoor }}" style="min-height: 52px; border-radius: 16px; border: 2px solid #0d0c0c; background: #ffffff; padding: 0 14px; font-family: inherit; font-size: 17px; font-weight: 700; color: #0d0c0c; width: 100%; box-sizing: border-box">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <label for="cg2" class="lbl">Their first name</label>
+        <input id="cg2" type="text" placeholder="Sofie" autocomplete="off" value="{{ pat }}" onInput="{{ typPat }}" style="min-height: 52px; border-radius: 16px; border: 2px solid #0d0c0c; background: #ffffff; padding: 0 14px; font-family: inherit; font-size: 17px; font-weight: 700; color: #0d0c0c; width: 100%; box-sizing: border-box">
+      </div>
+    </div>
+    <button onClick="{{ toggle }}" aria-expanded="{{ open }}" style="margin-top: 12px; background: none; border: 0; padding: 0; min-height: 44px; font-family: inherit; font-size: 15px; font-weight: 700; color: #007838; text-decoration: underline; cursor: pointer">Where do I find the code?</button>
+    <sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+      <p class="body pop" style="padding: 14px 16px; border-radius: 16px; background: #efe9de">The code is printed on the card in the brochure, and also on the inside of the flaps of the box. Lost it? Ask the nurse or dietitian.</p>
+    </sc-if>
+    <div class="card" style="margin-top: 14px; display: flex; gap: 12px; align-items: flex-start">
+      <span style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #bbf06a; display: flex; align-items: center; justify-content: center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0d0c0c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+      </span>
+      <div>
+        <div class="t3">Your data stays private</div>
+        <p class="small" style="margin-top: 4px">The code links this account anonymously to the hospital study. The meal box app sees no medical data.</p>
+      </div>
+    </div>
+    <div style="height: 16px"></div>
+  </div>
+  <div style="padding: 14px 22px 26px">
+    <sc-if value="{{ ok }}" hint-placeholder-val="{{ true }}"><a href="m02-welkom.html" class="btn pop" onClick="{{ bewaar }}">Confirm code</a></sc-if>
+    <sc-if value="{{ nietOk }}" hint-placeholder-val="{{ false }}"><span class="btn off" aria-disabled="true">Confirm code</span></sc-if>
+  </div>
+</div>
+
+</template>
+<script src="assets/dc.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(p) { super(p); let c = {}; try { c = JSON.parse(localStorage.getItem('mh_cg') || '{}') || {}; } catch (e) { c = {}; }
+    this.state = { open: false, code: '', voor: c.voor || '', pat: c.pat || '' }; }
+  renderVals() {
+    const ok = this.state.code.trim().length >= 4;
+    return {
+      open: this.state.open, toggle: () => this.setState({ open: !this.state.open }),
+      code: this.state.code,
+      typ: (e) => this.setState({ code: e.target.value.toUpperCase() }),
+      voor: this.state.voor, pat: this.state.pat,
+      typVoor: (e) => this.setState({ voor: e.target.value }),
+      typPat: (e) => this.setState({ pat: e.target.value }),
+      bewaar: () => { try { localStorage.setItem('mh_cg', JSON.stringify({ voor: this.state.voor.trim(), pat: this.state.pat.trim() })); } catch (e) {} },
+      ok: ok, nietOk: !ok
+    };
+  }
+}
+
+;DC.mount(Component);
+</script>
+</body>
+</html>

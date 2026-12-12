@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Making the taste passport</title>
+<meta name="theme-color" content="#faf8f3">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Munch Hunch">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/mh.css">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+body{margin:0}
+@keyframes knieen{
+  0%,100%{transform:translateY(0) scale(1,1)}
+  18%{transform:translateY(0) scale(1.07,.86)}
+  40%{transform:translateY(-34px) scale(.96,1.05)}
+  62%{transform:translateY(0) scale(1.05,.9)}
+  78%{transform:translateY(0) scale(.99,1.02)}
+}
+@keyframes schaduw{0%,100%,62%{transform:scaleX(1);opacity:.35}18%{transform:scaleX(1.1);opacity:.4}40%{transform:scaleX(.7);opacity:.18}}
+@keyframes stip{0%,100%{opacity:.3}50%{opacity:1}}
+.bounce{animation:knieen 1.1s ease-in-out infinite;transform-origin:50% 100%}
+.schaduw{animation:schaduw 1.1s ease-in-out infinite}
+.stip{animation:stip 1.2s ease-in-out infinite}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div class="scr" style="background: #007838; color: #faf8f3">
+  <div style="padding: 18px 22px 0; display: flex; justify-content: center">
+    <img src="assets/19ea3e050de426cbde1a420fac781013.png" alt="Munch Hunch" style="height: 44px; width: auto">
+  </div>
+  <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 28px; text-align: center">
+    <div style="position: relative; height: 200px; width: 200px; display: flex; align-items: flex-end; justify-content: center">
+            <img src="assets/dfab59404a81d1d437c6a913795bc9ae.png" alt="Cat waiting" style="height: 190px; width: auto; position: relative">
+    </div>
+    <h1 class="in" style="margin-top: 34px; font-size: 26px; font-weight: 900; line-height: 1.15">Making {{ rita }}'s taste passport</h1>
+    <p class="in d1" style="margin-top: 10px; font-size: 16px; line-height: 1.5; color: #e4efe6">Your taste kit answers are being processed. One moment.</p>
+    <div style="margin-top: 22px; display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 260px">
+      <sc-for list="{{ stappen }}" as="s" hint-placeholder-count="3">
+        <div style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; background: rgba(250,248,243,{{ s.a }}); transition: background .3s">
+          <span style="flex: none; width: 24px; height: 24px; border-radius: 12px; background: {{ s.bol }}; color: #0d0c0c; display: flex; align-items: center; justify-content: center">
+            <sc-if value="{{ s.klaar }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></sc-if>
+            <sc-if value="{{ s.bezig }}" hint-placeholder-val="{{ false }}"><span class="stip" style="width: 8px; height: 8px; border-radius: 4px; background: #0d0c0c"></span></sc-if>
+          </span>
+          <span style="font-size: 15px; font-weight: 700; color: {{ s.kl }}">{{ s.naam }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  <div style="padding: 14px 22px 28px; min-height: 60px">
+    <sc-if value="{{ klaar }}" hint-placeholder-val="{{ false }}">
+      <a href="m06-resultaat.html" class="btn lime pop">View {{ rita }}'s taste passport</a>
+    </sc-if>
+  </div>
+</div>
+
+</template>
+<script src="assets/dc.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { fase: 0 };
+    this.t0 = Date.now();
+    this.tick = setInterval(() => {
+      const f = Math.min(3, Math.floor((Date.now() - this.t0) / 1000));
+      if (f !== this.state.fase) this.setState({ fase: f });
+      if (f >= 3) { clearInterval(this.tick); }
+    }, 150);
+  }
+  renderVals() {
+    let _c = {}; try { _c = JSON.parse(localStorage.getItem('mh_cg') || '{}') || {}; } catch (e) { _c = {}; }
+    const TOM = ((_c.voor || '').trim()) || 'Tom';
+    const RITA = ((_c.pat || '').trim()) || 'Sofie';
+    const TOMI = TOM.charAt(0).toUpperCase();
+    const f = this.state.fase;
+    return {
+      rita: RITA, tom: TOM,
+      stappen: ['Taste', 'Smell', 'Texture'].map((n, i) => ({
+        naam: n, klaar: i < f, bezig: i === f,
+        bol: i < f ? '#bbf06a' : i === f ? '#faf8f3' : 'rgba(250,248,243,.35)',
+        a: i <= f ? '.16' : '.06',
+        kl: i <= f ? '#faf8f3' : 'rgba(250,248,243,.6)'
+      })),
+      klaar: f >= 3
+    };
+  }
+}
+
+;DC.mount(Component);
+</script>
+</body>
+</html>

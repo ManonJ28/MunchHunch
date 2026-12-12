@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>How the taste test works</title>
+<meta name="theme-color" content="#faf8f3">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Munch Hunch">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/mh.css">
+<link rel="stylesheet" href="assets/app.css">
+<style>body{margin:0}</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div class="scr" style="background: #007838; color: #faf8f3">
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 22px 0">
+    <a href="06e-onderweg.html" class="back" style="color: #faf8f3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Back</a>
+    <a href="09-tastekit.html" style="font-size: 15px; font-weight: 700; color: rgba(250,248,243,.65); min-height: 44px; display: flex; align-items: center">Skip</a>
+  </div>
+  <div class="in" style="padding: 4px 26px 0; text-align: center">
+    <h1 style="margin: 0; font-size: 28px; font-weight: 900; line-height: 1.1">How your taste test works</h1>
+    <p style="margin: 6px 0 0; font-size: 15px; line-height: 1.4; font-weight: 700; color: #bbf06a">Take your time. There are no wrong answers.</p>
+  </div>
+  <div class="pop" style="display: flex; justify-content: center; margin-top: 14px; position: relative; z-index: 1">
+    <img src="assets/44098c2670fa9ed433e37cfaab8f366e.png" alt="" style="width: 320px; height: auto; display: block; max-width: none">
+  </div>
+  <div class="in d2" style="flex: 1; position: relative; z-index: 2; margin-top: -34px; background: #faf8f3; color: #0d0c0c; border-radius: 28px 28px 0 0; padding: 22px 24px 0; display: flex; flex-direction: column">
+    <div style="display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; gap: 12px; align-items: flex-start">
+          <span style="flex: none; width: 30px; height: 30px; border-radius: 15px; background: #007838; color: #faf8f3; font-size: 15px; font-weight: 900; display: flex; align-items: center; justify-content: center">1</span>
+          <div><div style="font-size: 17px; font-weight: 800; line-height: 1.2">Open one zone at a time</div><p style="margin: 2px 0 0; font-size: 14px; line-height: 1.4; color: #3d3b38">Your kit has three zones: taste, smell and texture. We guide you in order.</p></div>
+        </div>
+        <div style="display: flex; gap: 12px; align-items: flex-start">
+          <span style="flex: none; width: 30px; height: 30px; border-radius: 15px; background: #007838; color: #faf8f3; font-size: 15px; font-weight: 900; display: flex; align-items: center; justify-content: center">2</span>
+          <div><div style="font-size: 17px; font-weight: 800; line-height: 1.2">Try each item calmly</div><p style="margin: 2px 0 0; font-size: 14px; line-height: 1.4; color: #3d3b38">Taste a little, smell it or feel it. Then tap how much you like it.</p></div>
+        </div>
+        <div style="display: flex; gap: 12px; align-items: flex-start">
+          <span style="flex: none; width: 30px; height: 30px; border-radius: 15px; background: #007838; color: #faf8f3; font-size: 15px; font-weight: 900; display: flex; align-items: center; justify-content: center">3</span>
+          <div><div style="font-size: 17px; font-weight: 800; line-height: 1.2">Not for you? Skip it</div><p style="margin: 2px 0 0; font-size: 14px; line-height: 1.4; color: #3d3b38">You can skip any item or a whole zone. Nothing is wrong.</p></div>
+        </div>
+        <div style="display: flex; gap: 12px; align-items: flex-start">
+          <span style="flex: none; width: 30px; height: 30px; border-radius: 15px; background: #007838; color: #faf8f3; font-size: 15px; font-weight: 900; display: flex; align-items: center; justify-content: center">4</span>
+          <div><div style="font-size: 17px; font-weight: 800; line-height: 1.2">Take a break</div><p style="margin: 2px 0 0; font-size: 14px; line-height: 1.4; color: #3d3b38">Between zones you sip some water to clean your palate.</p></div>
+        </div>
+    </div>
+    <div style="flex: 1"></div>
+    <div style="padding: 12px 0 24px">
+      <a href="09-tastekit.html" class="btn">Start with zone 1</a>
+    </div>
+  </div>
+</div>
+
+</template>
+<script src="assets/dc.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(p) { super(p); }
+  renderVals() { return {}; }
+}
+
+;DC.mount(Component);
+</script>
+</body>
+</html>
