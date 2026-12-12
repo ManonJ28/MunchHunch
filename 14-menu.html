@@ -15,7 +15,9 @@
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/mh.css">
 <link rel="stylesheet" href="assets/app.css">
-<style>body{margin:0}</style>
+<style>body{margin:0}
+@keyframes puls{0%,100%{box-shadow:0 0 0 0 rgba(0,120,56,.85)}50%{box-shadow:0 0 0 11px rgba(0,120,56,0)}}
+.puls{animation:puls 1.3s ease-in-out infinite}</style>
 
 </head>
 <body>
@@ -40,14 +42,14 @@
           <article onClick="{{ m.info }}" role="button" tabindex="0" style="text-align: center; cursor: pointer; min-width: 0; color: #0d0c0c">
             <div style="position: relative">
               <img src="{{ m.bord }}" alt="" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: contain; filter: drop-shadow(0 10px 10px rgba(13,12,12,.2))">
-              <button onClick="{{ m.wissel }}" aria-label="Swap {{ m.naam }} with another day" style="position: absolute; right: 2px; bottom: 4px; width: 40px; height: 40px; border-radius: 20px; border: 2.5px solid #0d0c0c; background: #ffffff; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: 0 4px 10px rgba(13,12,12,.2)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d0c0c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h13l-3-3M19 16H6l3 3"></path></svg></button>
+              <button class="{{ m.puls }}" onClick="{{ m.wissel }}" aria-label="Swap {{ m.naam }} with another day" style="position: absolute; right: 2px; bottom: 4px; width: 40px; height: 40px; border-radius: 20px; border: 2.5px solid #0d0c0c; background: #ffffff; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; box-shadow: 0 4px 10px rgba(13,12,12,.2)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d0c0c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h13l-3-3M19 16H6l3 3"></path></svg></button>
             </div>
             <div style="margin-top: 6px; font-size: 12.5px; font-weight: 800; color: #007838">{{ m.moment }} · {{ m.tijd }}</div>
             <h3 style="margin: 2px 0 0; font-size: 15px; font-weight: 800; line-height: 1.2">{{ m.naam }}</h3>
           </article>
       </sc-for>
     </div>
-    <sc-if value="{{ heeftHelper }}" hint-placeholder-val="{{ true }}">
+    <sc-if value="{{ toonVraag }}" hint-placeholder-val="{{ true }}">
       <div class="in d2" style="margin-top: 22px; display: flex; gap: 10px; align-items: flex-end">
         <span aria-hidden="true" style="flex: none; width: 38px; height: 38px; border-radius: 19px; background: #bbf06a; border: 2px solid #0d0c0c; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 900">{{ helperLetter }}</span>
         <div style="flex: 1; min-width: 0; padding: 12px 14px 14px; border-radius: 20px 20px 20px 6px; background: #efe9de; color: #0d0c0c">
@@ -227,12 +229,305 @@
 </div>
 
 </template>
-<script src="assets/dc.js"></script>
+<script>
+/* Munch Hunch – mini runtime: template + state -> DOM (small virtual DOM, in-place patching) */
+(function () {
+  'use strict';
+  var SVG = 'http://www.w3.org/2000/svg';
+
+  /* ---------- component base ---------- */
+  function DCLogic(props) { this.props = props || {}; this.state = {}; }
+  DCLogic.prototype.setState = function (o, cb) {
+    var n = typeof o === 'function' ? o(this.state, this.props) : o;
+    if (n) { for (var k in n) this.state[k] = n[k]; }
+    if (cb) (this._cbs = this._cbs || []).push(cb);
+    schedule(this);
+  };
+  DCLogic.prototype.forceUpdate = function () { schedule(this); };
+  window.DCLogic = DCLogic;
+
+  function schedule(c) {
+    if (!c._mounted || c._queued) return;
+    c._queued = true;
+    Promise.resolve().then(function () { c._queued = false; c._render(); });
+  }
+
+  /* ---------- value lookup ---------- */
+  var HOLE = /\{\{([\s\S]*?)\}\}/g;
+  function look(path, scope) {
+    path = path.trim();
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    if (path === 'null' || path === 'undefined') return undefined;
+    if (/^-?\d+(\.\d+)?$/.test(path)) return parseFloat(path);
+    var neg = false;
+    if (path.charAt(0) === '!') { neg = true; path = path.slice(1).trim(); }
+    var v = scope, parts = path.split('.');
+    for (var i = 0; i < parts.length; i++) {
+      if (v == null) { v = undefined; break; }
+      v = v[parts[i]];
+    }
+    return neg ? !v : v;
+  }
+  function isWhole(str) { var m = /^\s*\{\{([\s\S]*?)\}\}\s*$/.exec(str); return m ? m[1] : null; }
+  function interp(parts, scope) {
+    var s = '';
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if (typeof p === 'string') s += p;
+      else { var v = look(p.p, scope); s += (v == null ? '' : v); }
+    }
+    return s;
+  }
+  function split(str) {
+    var out = [], last = 0, m;
+    HOLE.lastIndex = 0;
+    while ((m = HOLE.exec(str))) {
+      if (m.index > last) out.push(str.slice(last, m.index));
+      out.push({ p: m[1] });
+      last = m.index + m[0].length;
+    }
+    if (last < str.length) out.push(str.slice(last));
+    return out;
+  }
+
+  /* ---------- template compiler: DOM node -> function(scope) -> vnode[] ---------- */
+  function compileList(nodes) {
+    var fns = [];
+    for (var i = 0; i < nodes.length; i++) {
+      var f = compileNode(nodes[i]);
+      if (f) fns.push(f);
+    }
+    return function (scope) {
+      var out = [];
+      for (var i = 0; i < fns.length; i++) out.push(fns[i](scope));
+      return out;
+    };
+  }
+  function kidsOf(node) {
+    var src = node.tagName && node.tagName.toLowerCase() === 'template' ? node.content : node;
+    return Array.prototype.slice.call(src.childNodes);
+  }
+
+  function compileNode(node) {
+    if (node.nodeType === 3) {
+      var txt = node.nodeValue;
+      if (txt.indexOf('{{') < 0) return function () { return { k: 't', s: txt }; };
+      var parts = split(txt);
+      return function (scope) { return { k: 't', s: interp(parts, scope) }; };
+    }
+    if (node.nodeType !== 1) return null;
+    var tag = node.tagName.toLowerCase();
+
+    if (tag === 'sc-if') {
+      var cond = isWhole(node.getAttribute('value') || '');
+      var inner = compileList(kidsOf(node));
+      return function (scope) {
+        var on = cond != null ? look(cond, scope) : false;
+        return { k: 'f', kids: on ? inner(scope) : [] };
+      };
+    }
+    if (tag === 'sc-for') {
+      var lp = isWhole(node.getAttribute('list') || '');
+      var as = node.getAttribute('as') || 'item';
+      var idxName = node.getAttribute('index');
+      var body = compileList(kidsOf(node));
+      return function (scope) {
+        var list = (lp != null ? look(lp, scope) : null) || [];
+        var kids = [];
+        for (var i = 0; i < list.length; i++) {
+          var sc = Object.create(scope);
+          sc[as] = list[i];
+          if (idxName) sc[idxName] = i;
+          kids.push({ k: 'f', kids: body(sc) });
+        }
+        return { k: 'f', kids: kids };
+      };
+    }
+
+    var ns = node.namespaceURI === SVG ? SVG : null;
+    var stat = {}, dyn = [], evs = [];
+    for (var i = 0; i < node.attributes.length; i++) {
+      var a = node.attributes[i], name = a.name, val = a.value;
+      if (/^on[A-Za-z]/.test(name) && isWhole(val) != null) {
+        evs.push({ n: name.slice(2).toLowerCase(), p: isWhole(val) });
+      } else if (val.indexOf('{{') >= 0) {
+        dyn.push({ n: name, w: isWhole(val), parts: split(val) });
+      } else stat[name] = val;
+    }
+    var kidsFn = compileList(kidsOf(node));
+    var isTpl = tag === 'template';
+    return function (scope) {
+      var attrs = {}, k;
+      for (k in stat) attrs[k] = stat[k];
+      for (var i = 0; i < dyn.length; i++) {
+        var d = dyn[i], v;
+        if (d.w != null) {
+          v = look(d.w, scope);
+          if (v == null) continue;           // undefined / null: attribute absent
+          if (d.n === 'disabled' || d.n === 'hidden' || d.n === 'checked' || d.n === 'selected' || d.n === 'readonly') {
+            if (v === false || v === 'false') continue;
+            v = '';
+          } else v = String(v);
+        } else v = interp(d.parts, scope);
+        attrs[d.n] = v;
+      }
+      var ev = {};
+      for (var j = 0; j < evs.length; j++) {
+        var f = look(evs[j].p, scope);
+        if (typeof f === 'function') ev[evs[j].n] = f;
+      }
+      return { k: 'e', tag: tag, ns: ns, attrs: attrs, ev: ev, kids: isTpl ? [] : kidsFn(scope) };
+    };
+  }
+
+  /* ---------- DOM creation / patching ---------- */
+  function setAttr(el, name, val) {
+    var tag = el.tagName;
+    if (name === 'value' && (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT')) {
+      if (el.value !== val) el.value = val;
+      el.setAttribute('value', val);
+      return;
+    }
+    try { el.setAttribute(name, val); } catch (e) { }
+  }
+  function delAttr(el, name) {
+    var tag = el.tagName;
+    if (name === 'value' && (tag === 'INPUT' || tag === 'TEXTAREA')) { el.value = ''; }
+    el.removeAttribute(name);
+  }
+  function bindEvents(el, ev) {
+    var h = el.__h || (el.__h = {});
+    for (var n in ev) {
+      if (!h[n]) {
+        (function (n) { el.addEventListener(n, function (e) { var f = el.__h[n]; if (f) f(e); }); })(n);
+      }
+    }
+    // replace the whole handler table so removed handlers stop firing
+    var next = {};
+    for (var m in ev) next[m] = ev[m];
+    for (var o in h) if (!next[o]) next[o] = null;
+    el.__h = next;
+  }
+
+
+  /* phones only autoplay a video when it is really muted (property, not just the attribute) */
+  function startVideo(el) {
+    el.muted = true; el.defaultMuted = true;
+    el.setAttribute('muted', '');
+    el.playsInline = true;
+    el.setAttribute('playsinline', ''); el.setAttribute('webkit-playsinline', '');
+    var tries = 0;
+    function go() {
+      var pr; try { pr = el.play(); } catch (e) { }
+      if (pr && pr.catch) pr.catch(function () { });
+    }
+    go();
+    el.addEventListener('loadeddata', go);
+    el.addEventListener('canplay', go);
+    // some phones (low-power mode) refuse until the first touch: start then
+    var kick = function () {
+      if (el.paused) go();
+      document.removeEventListener('touchstart', kick, true);
+      document.removeEventListener('pointerdown', kick, true);
+      document.removeEventListener('click', kick, true);
+    };
+    document.addEventListener('touchstart', kick, true);
+    document.addEventListener('pointerdown', kick, true);
+    document.addEventListener('click', kick, true);
+    var iv = setInterval(function () { if (!el.paused || ++tries > 20 || !el.isConnected) clearInterval(iv); else go(); }, 300);
+  }
+
+  function create(v, parent, before) {
+    if (v.k === 't') {
+      v.dom = document.createTextNode(v.s);
+      parent.insertBefore(v.dom, before);
+    } else if (v.k === 'e') {
+      var el = v.ns ? document.createElementNS(v.ns, v.tag) : document.createElement(v.tag);
+      v.dom = el;
+      for (var n in v.attrs) setAttr(el, n, v.attrs[n]);
+      bindEvents(el, v.ev);
+      for (var i = 0; i < v.kids.length; i++) create(v.kids[i], el, null);
+      parent.insertBefore(el, before);
+      if (v.tag === 'video') startVideo(el);
+    } else {
+      v.s = document.createComment('');
+      v.e = document.createComment('');
+      parent.insertBefore(v.s, before);
+      for (var j = 0; j < v.kids.length; j++) create(v.kids[j], parent, before);
+      parent.insertBefore(v.e, before);
+    }
+  }
+  function first(v) { return v.k === 'f' ? v.s : v.dom; }
+  function last(v) { return v.k === 'f' ? v.e : v.dom; }
+  function remove(v, parent) {
+    if (v.k !== 'f') { parent.removeChild(v.dom); return; }
+    var n = v.s, stop = v.e.nextSibling, nx;
+    while (n && n !== stop) { nx = n.nextSibling; parent.removeChild(n); n = nx; }
+  }
+  function patchList(parent, oldK, newK, endRef) {
+    var m = Math.min(oldK.length, newK.length), i;
+    for (i = 0; i < m; i++) patch(oldK[i], newK[i], parent);
+    for (i = m; i < newK.length; i++) create(newK[i], parent, endRef);
+    for (i = m; i < oldK.length; i++) remove(oldK[i], parent);
+  }
+  function patch(o, n, parent) {
+    if (o.k !== n.k || (o.k === 'e' && (o.tag !== n.tag))) {
+      create(n, parent, first(o));
+      remove(o, parent);
+      return;
+    }
+    if (n.k === 't') {
+      n.dom = o.dom;
+      if (o.s !== n.s) n.dom.nodeValue = n.s;
+    } else if (n.k === 'e') {
+      var el = n.dom = o.dom, a;
+      for (a in n.attrs) if (o.attrs[a] !== n.attrs[a]) setAttr(el, a, n.attrs[a]);
+      for (a in o.attrs) if (!(a in n.attrs)) delAttr(el, a);
+      bindEvents(el, n.ev);
+      patchList(el, o.kids, n.kids, null);
+    } else {
+      n.s = o.s; n.e = o.e;
+      patchList(parent, o.kids, n.kids, n.e);
+    }
+  }
+
+  /* ---------- mount ---------- */
+  window.DC = {
+    mount: function (Component) {
+      var tpl = document.getElementById('tpl');
+      var root = document.getElementById('app');
+      var build = compileList(Array.prototype.slice.call(tpl.content.childNodes));
+      var comp = new Component({});
+      var tree = null;
+      comp._render = function () {
+        var vals = comp.renderVals() || {};
+        var next = { k: 'f', kids: build(vals) };
+        if (!tree) { create(next, root, null); }
+        else { patch(tree, next, root); }
+        tree = next;
+        var cbs = comp._cbs; comp._cbs = null;
+        if (cbs) cbs.forEach(function (f) { try { f(); } catch (e) { console.error(e); } });
+        if (comp._didMount) { if (comp.componentDidUpdate) { try { comp.componentDidUpdate(); } catch (e) { console.error(e); } } }
+      };
+      comp._mounted = true;
+      comp._render();
+      comp._didMount = true;
+      if (comp.componentDidMount) { try { comp.componentDidMount(); } catch (e) { console.error(e); } }
+      // coming back through the browser's back button: start the screen fresh
+      window.addEventListener('pageshow', function (ev) { if (ev.persisted) location.reload(); });
+      window.__screen = comp;
+    }
+  };
+})();
+
+</script>
 <script>
 
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { plan: null, kies: -1, toast: false, tab: 'fridge', recOpen: false, rNaam: '', rTekst: '', rSel: {}, recToast: false, det: '', recMode: 'eigen', rIngr: '', vraag: '' }; }
-  componentWillUnmount() { clearTimeout(this.t); clearTimeout(this.tr); }
+  constructor(p) { super(p); this.state = { plan: null, kies: -1, toast: false, tab: 'fridge', recOpen: false, rNaam: '', rTekst: '', rSel: {}, recToast: false, det: '', recMode: 'eigen', rIngr: '', vraag: '', vraagTonen: false, vraagWeg: false, pulsUit: false }; }
+  componentDidMount() { this.tq = setTimeout(() => this.setState({ vraagTonen: true }), 5000); }
+  componentWillUnmount() { clearTimeout(this.t); clearTimeout(this.tr); clearTimeout(this.tq); clearTimeout(this.tw); clearTimeout(this.tp); }
   renderVals() {
     const CAT = {
       toast: { naam: 'Cottage cheese toast with roasted tomatoes', img: 'assets/393252d1e0a1cddc0dc4a7dfea3fa902.webp', bord: 'assets/393252d1e0a1cddc0dc4a7dfea3fa902.webp', tijd: '10 min', tags: ["Fresh", "Savoury"], al: ["gluten", "milk"] },
@@ -291,7 +586,7 @@ class Component extends DCLogic {
       const di = Math.floor(i / 2);
       if (!dagen[di]) dagen[di] = { naam: DAGEN[di] + (di === 0 ? ' · today' : ''), maaltijden: [], groot: [] };
       const item = { bord: CAT[id].bord, img: CAT[id].img, naam: CAT[id].naam, tijd: CAT[id].tijd, tags: CAT[id].tags, moment: i % 2 ? 'Dinner' : 'Lunch',
-        wissel: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ kies: i }); }, info: () => this.setState({ det: 'c:' + id }) };
+        puls: (this.state.vraag === 'nee' && !this.state.pulsUit) ? 'puls' : '', wissel: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ kies: i }); }, info: () => this.setState({ det: 'c:' + id }) };
       (di === 0 ? dagen[di].groot : dagen[di].maaltijden).push(item);
     });
     const leverKort = (() => {
@@ -368,8 +663,9 @@ class Component extends DCLogic {
       heeftHelper: helpers.length > 0,
       helperNaam: helpers[0] || '', helperLetter: (helpers[0] || '').charAt(0).toUpperCase(),
       vraagOpen: !st.vraag, vraagKlaar: !!st.vraag,
-      vraagKeuzes: [['ja', 'Yes, looks good', '#bbf06a'], ['nee', 'Not really', '#faf8f3']].map((k) => ({ naam: k[1], bg: k[2], kies: () => this.setState({ vraag: k[0] }) })),
-      vraagBevestig: st.vraag === 'ja' ? 'Sent: ' + (helpers[0] || '') + ' knows these meals are fine.' : 'Sent: ' + (helpers[0] || '') + ' will look for something else with you.',
+      toonVraag: helpers.length > 0 && st.vraagTonen && !st.vraagWeg,
+      vraagKeuzes: [['ja', 'Yes, looks good', '#bbf06a'], ['nee', "No, I'll change it myself", '#faf8f3']].map((k) => ({ naam: k[1], bg: k[2], kies: () => { clearTimeout(this.tw); clearTimeout(this.tp); this.setState({ vraag: k[0] }); this.tw = setTimeout(() => this.setState({ vraagWeg: true }), 4000); this.tp = setTimeout(() => this.setState({ pulsUit: true }), 9000); } })),
+      vraagBevestig: st.vraag === 'ja' ? 'Sent: ' + (helpers[0] || '') + ' knows these meals are fine.' : 'Okay, ' + (helpers[0] || '') + ' knows. Tap the swap button on a meal to change it yourself.',
       helperTekst: (helpers.length === 1 ? helpers[0] + ' sees' : helpers.slice(0, -1).join(', ') + ' and ' + helpers[helpers.length - 1] + ' see') + ' this menu too.',
       dagen: dagen.filter(Boolean).map((d) => ({ ...d, toon: d.maaltijden.length > 0 })),
       vandaag: dagen[0] ? dagen[0].groot : [],
