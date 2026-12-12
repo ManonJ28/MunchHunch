@@ -1,0 +1,72 @@
+/* Munch Hunch app – gedeelde stijl */
+*{box-sizing:border-box}
+body{margin:0}
+.scr{width:390px;height:844px;position:relative;overflow:hidden;display:flex;flex-direction:column;font-family:'Figtree',system-ui,sans-serif;color:#0d0c0c;background:#faf8f3}
+.scr.p{font-family:'Nunito Sans',system-ui,sans-serif;background:#ffffff;color:#1d1d1b}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+h1,h2,h3,p{margin:0}
+.t1{font-size:28px;font-weight:900;line-height:1.12;letter-spacing:-.01em}
+.t2{font-size:20px;font-weight:900;line-height:1.2}
+.t3{font-size:16px;font-weight:700;line-height:1.3}
+.body{font-size:15px;line-height:1.5;color:#3d3b38}
+.small{font-size:13px;line-height:1.45;color:#666}
+.lbl{font-size:14px;font-weight:700}
+a{color:inherit;text-decoration:none}
+
+/* knoppen Munch Hunch */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:16px;background:#007838;color:#faf8f3;font-weight:800;font-size:16px;border:0;width:100%;cursor:pointer;transition:transform .15s ease,background .2s}
+.btn:active{transform:scale(.98)}
+.btn.lime{background:#bbf06a;color:#0d0c0c}
+.btn.sec{background:#efe9de;color:#0d0c0c}
+.btn.dark{background:#0d0c0c;color:#faf8f3}
+.btn.off{background:#efe9de;color:#8a857c;pointer-events:none}
+.chip{display:flex;align-items:center;min-height:52px;padding:12px 16px;border-radius:16px;background:#efe9de;font-weight:700;font-size:14px;border:2px solid transparent;cursor:pointer;text-align:left;font-family:inherit;color:#0d0c0c;transition:background .2s,border-color .2s,transform .15s}
+.chip:active{transform:scale(.97)}
+.chip.on{background:#bbf06a}
+.card{background:#ffffff;border-radius:20px;padding:18px;border:1px solid #efe9de}
+.icobtn{width:44px;height:44px;border-radius:14px;background:#efe9de;display:flex;align-items:center;justify-content:center;border:0;cursor:pointer;color:#0d0c0c}
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;min-height:44px}
+.track{height:8px;border-radius:8px;background:#828282;overflow:hidden}
+.fill{height:100%;border-radius:8px;background:#007838}
+.fill.lime{background:#bbf06a}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#bbf06a;font-size:12px;font-weight:700;color:#0d0c0c}
+.tag.g{background:#007838;color:#faf8f3}
+.tag.s{background:#efe9de}
+
+/* navigatie onderaan */
+.nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:8px 6px 18px;background:#ffffff;border-top:1px solid #efe9de}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#666;min-height:48px;justify-content:center}
+.nav a .pill{width:52px;height:30px;border-radius:15px;display:flex;align-items:center;justify-content:center}
+.nav a.on{color:#0d0c0c}
+.nav a.on .pill{background:#bbf06a}
+
+/* partner-app (maaltijdbox) */
+.p-btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:8px;background:#1f7a3a;color:#fff;font-weight:800;font-size:16px;width:100%}
+.p-btn.ghost{background:#fff;color:#1f7a3a;border:2px solid #1f7a3a}
+.p-btn.off{background:#e3e6e1;color:#8c9389;pointer-events:none}
+.p-chip{display:flex;align-items:center;gap:10px;min-height:56px;padding:12px 14px;border-radius:10px;border:2px solid #e3e6e1;background:#fff;font-weight:700;font-size:15px;font-family:inherit;color:#1d1d1b;cursor:pointer;text-align:left;transition:border-color .2s,background .2s}
+.p-chip.on{border-color:#1f7a3a;background:#eef7e8}
+.p-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.p-steps span{height:4px;border-radius:2px;background:#e3e6e1}
+.p-steps span.on{background:#1f7a3a}
+.p-input{width:100%;min-height:54px;border:2px solid #d5d9d2;border-radius:8px;padding:0 14px;font-size:16px;font-family:inherit;color:#1d1d1b;background:#fff}
+.p-input:focus{outline:none;border-color:#1f7a3a}
+
+/* animaties */
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.85)}70%{transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes peek{from{transform:translateY(60px)}to{transform:none}}
+@keyframes grow{from{width:0}}
+@keyframes scan{0%{top:8%}50%{top:86%}100%{top:8%}}
+.in{animation:up .55s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}.d5{animation-delay:.4s}
+.pop{animation:pop .5s cubic-bezier(.2,.7,.2,1) both}
+.sway{animation:sway 4s ease-in-out infinite;transform-origin:50% 100%}
+.peek{animation:peek .8s cubic-bezier(.2,.7,.2,1) both}
+.grow{animation:grow 1.1s cubic-bezier(.2,.7,.2,1) both}
+/* verschijnt tijdens het scrollen */
+@supports (animation-timeline: view()){
+.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+}
