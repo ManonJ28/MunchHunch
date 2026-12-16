@@ -402,6 +402,7 @@ class Component extends DCLogic {
     else if (st[st.length - 1] !== cur) st.push(cur);
     try { sessionStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
     var kan = st.length > 1, bezig = 0;
+    window.mhTerug = function () { return terug(); };
     function terug() {
       if (!kan) return false;
       var nu = Date.now(); if (nu - bezig < 700) return true; bezig = nu;
@@ -413,6 +414,10 @@ class Component extends DCLogic {
     function isTerug(el) { return el && el.closest ? el.closest('a.back, .mhfab') : null; }
     function onTik(e) {
       var el = isTerug(e.target); if (!el) return;
+      if (el.classList && el.classList.contains('mhfab')) {
+        e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+        var t = Date.now(); if (t - bezig < 700) return; bezig = t; location.href = 'index.html'; return;
+      }
       if (!kan) return; // geen geschiedenis: gewone link met zijn eigen adres
       e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation();
       terug();
@@ -421,9 +426,9 @@ class Component extends DCLogic {
     // Alleen de homepagina's krijgen het zwarte pijltje
     var home = (cur === '13-home.html' || cur === 'm07-home.html');
     function maak() {
-      var scr = document.querySelector('.scr'); if (!scr || !home || !kan) return;
+      var scr = document.querySelector('.scr'); if (!scr || !home) return;
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'mhfab'; b.setAttribute('aria-label', 'Back');
+      b.type = 'button'; b.className = 'mhfab'; b.setAttribute('aria-label', 'Back to welcome');
       b.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
       b.style.cssText = 'position:fixed;z-index:25;width:46px;height:46px;border-radius:23px;border:2px solid #faf8f3;background:#0d0c0c;color:#faf8f3;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 6px 18px rgba(13,12,12,.35);-webkit-tap-highlight-color:transparent;touch-action:manipulation';
       document.body.appendChild(b);
@@ -450,7 +455,7 @@ class Component extends DCLogic {
     var weg = false; try { weg = localStorage.getItem('mh_install_nee') === '1'; } catch (e) {}
     if (standalone || !mobiel || weg) return;
     var ios = /iPhone|iPad|iPod/i.test(ua);
-    var safari = ios && !/CriOS|FxiOS|EdgiOS|OPiOS|Instagram|FBAN|FBAV|Claude/i.test(ua);
+    var safari = ios && !/CriOS|FxiOS|EdgiOS|OPiOS|Instagram|FBAN|FBAV/i.test(ua);
     var prompt = null;
     window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); prompt = e; if (el) knop(); });
     var el = null, btn = null, txt = null;
