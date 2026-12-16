@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Start (caregiver)</title>
+<title>How the taste test works (caregiver)</title>
 <meta name="theme-color" content="#faf8f3">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -27,104 +27,49 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;touch
 }
 
 </style>
-<style>body{margin:0} @keyframes sheet{from{transform:translateY(100%)}to{transform:none}} @keyframes fade{from{opacity:0}to{opacity:1}} .sheet{animation:sheet .35s cubic-bezier(.2,.7,.2,1) both} .fade{animation:fade .3s ease both}</style>
+<style>body{margin:0}</style>
 
 </head>
 <body>
 <div id="app"></div>
 <template id="tpl">
 
-<div class="scr" style="position: relative; overflow: hidden">
-  <div style="display: flex; align-items: center; padding: 14px 22px 0; flex: none; position: relative; z-index: 26"><a href="m07-home.html" class="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Back</a></div>
-  <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 22px 8px">
-    <img src="assets/40c14fdebec427109f229973747fdb62.png" alt="Munch Hunch" style="height: 34px; width: auto">
-    <span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 22px; background: #bbf06a; display: flex; align-items: center; justify-content: center; font-weight: 900">{{ tomI }}</span>
+<div class="scr" style="background: #007838; color: #faf8f3">
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 22px 0">
+    <a href="m02-welkom.html" class="back" style="color: #faf8f3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Back</a>
+    <a href="m04-tastekit.html" style="font-size: 15px; font-weight: 700; color: rgba(250,248,243,.65); min-height: 44px; display: flex; align-items: center">Skip</a>
   </div>
-  <div class="scroll" style="padding: 8px 22px 0">
-    <h1 class="t1 in">Welcome, {{ tom }}</h1>
-    <p class="body in d1" style="margin-top: 6px">You are setting up Munch Hunch for {{ rita }}. After the taste kit we fill in the rest together.</p>
-
-    <div class="card in d2" style="margin-top: 18px">
-      <h2 class="t2">Your account</h2>
-      <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 10px">
-        <div style="display: flex; justify-content: space-between"><span class="small">You</span><span class="small" style="font-weight: 800; color: #0d0c0c">{{ tom }}</span></div>
-        <div style="display: flex; justify-content: space-between"><span class="small">You care for</span><span class="small" style="font-weight: 800; color: #0d0c0c">{{ rita }}</span></div>
-        <div style="display: flex; justify-content: space-between"><span class="small">Reviews</span><span class="small" style="font-weight: 800; color: #0d0c0c">On paper, you scan</span></div>
-        <div style="display: flex; justify-content: space-between"><span class="small">Hospital code</span><span class="tag g">Linked</span></div>
-        <div style="display: flex; justify-content: space-between"><span class="small">Box</span><span class="small" style="font-weight: 800; color: #0d0c0c">2 people · Munch Hunch</span></div>
-      </div>
-      <div style="margin-top: 16px; padding: 14px; border-radius: 16px; background: #faf8f3; display: flex; gap: 12px; align-items: center">
-        <img src="assets/1107fd0a9c8b7ce74c36a9054f491ae8.png" alt="" style="flex: none; height: 60px; width: auto">
-        <div style="flex: 1">
-          <p class="t3">{{ mzTitel }}</p>
-          <p class="small">{{ mzTekst }}</p>
+  <div class="in" style="padding: 4px 26px 0; text-align: center">
+    <h1 style="margin: 0; font-size: 28px; font-weight: 900; line-height: 1.1">How the taste test works</h1>
+    <p style="margin: 6px 0 0; font-size: 15px; line-height: 1.4; font-weight: 700; color: #bbf06a">Do it together. There are no wrong answers.</p>
+  </div>
+  <div class="pop" style="display: flex; justify-content: center; margin-top: 14px; position: relative; z-index: 1">
+    <img src="assets/44098c2670fa9ed433e37cfaab8f366e.png" alt="" style="width: 320px; height: auto; display: block; max-width: none">
+  </div>
+  <div class="in d2" style="flex: 1; position: relative; z-index: 2; margin-top: -34px; background: #faf8f3; color: #0d0c0c; border-radius: 28px 28px 0 0; padding: 22px 24px 0; display: flex; flex-direction: column">
+    <div style="display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; gap: 12px; align-items: flex-start">
+          <span style="flex: none; width: 30px; height: 30px; border-radius: 15px; background: #007838; color: #faf8f3; font-size: 15px; font-weight: 900; display: flex; align-items: center; justify-content: center">1</span>
+          <div><div style="font-size: 17px; font-weight: 800; line-height: 1.2">Open one zone at a time</div><p style="margin: 2px 0 0; font-size: 14px; line-height: 1.4; color: #3d3b38">The kit has three zones: taste, smell and texture. We guide you in order.</p></div>
         </div>
-      </div>
-      <sc-if value="{{ nietUitgenodigd }}" hint-placeholder-val="{{ true }}">
-        <button class="btn sec" onClick="{{ openDeel }}" style="margin-top: 12px">Add someone</button>
-      </sc-if>
+        <div style="display: flex; gap: 12px; align-items: flex-start">
+          <span style="flex: none; width: 30px; height: 30px; border-radius: 15px; background: #007838; color: #faf8f3; font-size: 15px; font-weight: 900; display: flex; align-items: center; justify-content: center">2</span>
+          <div><div style="font-size: 17px; font-weight: 800; line-height: 1.2">Try each item calmly</div><p style="margin: 2px 0 0; font-size: 14px; line-height: 1.4; color: #3d3b38">Let Sofie taste a little, smell it or feel it. Then tap how much she likes it.</p></div>
+        </div>
+        <div style="display: flex; gap: 12px; align-items: flex-start">
+          <span style="flex: none; width: 30px; height: 30px; border-radius: 15px; background: #007838; color: #faf8f3; font-size: 15px; font-weight: 900; display: flex; align-items: center; justify-content: center">3</span>
+          <div><div style="font-size: 17px; font-weight: 800; line-height: 1.2">Not for Sofie? Skip it</div><p style="margin: 2px 0 0; font-size: 14px; line-height: 1.4; color: #3d3b38">You can skip any item or a whole zone. Nothing is wrong.</p></div>
+        </div>
+        <div style="display: flex; gap: 12px; align-items: flex-start">
+          <span style="flex: none; width: 30px; height: 30px; border-radius: 15px; background: #007838; color: #faf8f3; font-size: 15px; font-weight: 900; display: flex; align-items: center; justify-content: center">4</span>
+          <div><div style="font-size: 17px; font-weight: 800; line-height: 1.2">Take a break</div><p style="margin: 2px 0 0; font-size: 14px; line-height: 1.4; color: #3d3b38">Between zones Sofie sips some water to clean her palate.</p></div>
+        </div>
     </div>
-
-    <div class="card" style="margin-top: 14px; position: relative; overflow: hidden">
-      <div style="display: flex; justify-content: space-between; align-items: center">
-        <h2 class="t2">Your taste passport</h2>
-        <span class="tag s">Not ready yet</span>
-      </div>
-      <div aria-hidden="true" style="margin-top: 14px; display: flex; flex-direction: column; gap: 12px; filter: blur(3px); opacity: .55">
-        <div class="track"><div class="fill" style="width: 60%"></div></div>
-        <div class="track"><div class="fill lime" style="width: 40%"></div></div>
-        <div class="track"><div class="fill" style="width: 75%"></div></div>
-      </div>
-      <p class="small" style="margin-top: 14px; display: flex; gap: 8px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Appears after your taste kit</p>
+    <div style="flex: 1"></div>
+    <div style="padding: 12px 0 24px">
+      <a href="m04-tastekit.html" class="btn">Start with zone 1</a>
     </div>
-
-    <div class="card" style="margin-top: 14px">
-      <div style="display: flex; justify-content: space-between; align-items: center">
-        <h2 class="t2">Recipes for you</h2>
-        <span class="tag s">Not ready yet</span>
-      </div>
-      <div aria-hidden="true" style="margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; filter: blur(3px); opacity: .5">
-        <span style="aspect-ratio: 1; border-radius: 50%; background: #f2a64b"></span>
-        <span style="aspect-ratio: 1; border-radius: 50%; background: #efe0b8"></span>
-        <span style="aspect-ratio: 1; border-radius: 50%; background: #c9dfa4"></span>
-      </div>
-      <p class="small" style="margin-top: 14px">We pick dishes as soon as we know what {{ rita }} enjoys right now.</p>
-    </div>
-
-    <a href="m04-tastekit.html" style="display: block; box-sizing: border-box; margin-top: 14px; width: 100%; text-align: left; border: 0; cursor: pointer; font-family: inherit; color: #faf8f3; padding: 18px; border-radius: 20px; background: #007838; position: relative; overflow: hidden; min-height: 120px">
-      <span style="display: block; font-size: 13px; font-weight: 800; color: #bbf06a">First step</span>
-      <span style="display: block; margin-top: 6px; font-size: 20px; font-weight: 900; max-width: 200px; line-height: 1.15">Start the taste kit together</span>
-      <img src="assets/1336302043f860d593af2326f3bb8ff6.png" alt="" style="position: absolute; right: 6px; bottom: -40px; height: 140px; width: auto">
-    </a>
-    <div style="height: 26px"></div>
   </div>
-
-  <sc-if value="{{ deel }}" hint-placeholder-val="{{ false }}">
-    <div class="fade" onClick="{{ sluitDeel }}" style="position: absolute; inset: 0; background: rgba(13,12,12,.45); z-index: 6"></div>
-    <div class="sheet" role="dialog" aria-modal="true" aria-label="Invite someone" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; background: #faf8f3; border-radius: 28px 28px 0 0; padding: 12px 22px 28px">
-      <span aria-hidden="true" style="display: block; width: 44px; height: 5px; border-radius: 3px; background: #d8d2c6; margin: 0 auto 14px"></span>
-      <h2 class="t2">Invite someone to help</h2>
-      <p class="small" style="margin-top: 4px">They get a link to install the app and connect with you.</p>
-      <div style="margin-top: 18px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
-        <sc-for list="{{ kanalen }}" as="k" hint-placeholder-count="4">
-          <button onClick="{{ k.kies }}" style="display: flex; flex-direction: column; align-items: center; gap: 8px; background: none; border: 0; padding: 4px 0; font-family: inherit; cursor: pointer; color: #0d0c0c">
-            <span style="width: 58px; height: 58px; border-radius: 18px; background: {{ k.bg }}; color: {{ k.kl }}; display: flex; align-items: center; justify-content: center">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ k.ico }}"></path></svg>
-            </span>
-            <span style="font-size: 12px; font-weight: 700">{{ k.naam }}</span>
-          </button>
-        </sc-for>
-      </div>
-      <button class="btn sec" onClick="{{ sluitDeel }}" style="margin-top: 18px">Cancel</button>
-    </div>
-  </sc-if>
-
-  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
-    <div class="pop" role="status" style="position: absolute; left: 22px; right: 22px; bottom: 28px; z-index: 8; padding: 14px 16px; border-radius: 18px; background: #0d0c0c; color: #faf8f3; display: flex; gap: 10px; align-items: center">
-      <span style="flex: none; width: 28px; height: 28px; border-radius: 14px; background: #bbf06a; color: #0d0c0c; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span>
-      <span style="font-size: 14px; font-weight: 700">Invitation sent via {{ kanaal }}</span>
-    </div>
-  </sc-if>
 </div>
 
 </template>
@@ -424,34 +369,8 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;touch
 <script>
 
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { deel: false, kanaal: '', toast: false }; }
-  componentWillUnmount() { clearTimeout(this.t2); }
-  renderVals() {
-    const s = this.state;
-    let _c = {}; try { _c = JSON.parse(localStorage.getItem('mh_cg') || '{}') || {}; } catch (e) { _c = {}; }
-    const TOM = ((_c.voor || '').trim()) || 'Tom';
-    const RITA = ((_c.pat || '').trim()) || 'Sofie';
-    const TOMI = TOM.charAt(0).toUpperCase();
-    const kanalen = [
-      ['WhatsApp', '#25a244', '#ffffff', 'M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z'],
-      ['Message', '#bbf06a', '#0d0c0c', 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'],
-      ['Email', '#efe9de', '#0d0c0c', 'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6'],
-      ['Link', '#0d0c0c', '#faf8f3', 'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7']
-    ];
-    const uitgenodigd = s.kanaal !== '';
-    return {
-      tom: TOM, rita: RITA, tomI: TOMI,
-      deel: s.deel,
-      openDeel: () => this.setState({ deel: true }),
-      sluitDeel: () => this.setState({ deel: false }),
-      kanalen: kanalen.map((k) => ({ naam: k[0], bg: k[1], kl: k[2], ico: k[3],
-        kies: () => { this.setState({ deel: false, kanaal: k[0], toast: true }); clearTimeout(this.t2); this.t2 = setTimeout(() => this.setState({ toast: false }), 2600); } })),
-      toast: s.toast, kanaal: s.kanaal,
-      nietUitgenodigd: !uitgenodigd,
-      mzTitel: uitgenodigd ? 'Invitation sent' : 'Is anyone else helping?',
-      mzTekst: uitgenodigd ? 'As soon as they open the app, you are connected.' : 'Children or neighbours who sometimes cook can follow ' + RITA + '\'s passport.'
-    };
-  }
+  constructor(p) { super(p); }
+  renderVals() { return {}; }
 }
 
 ;DC.mount(Component);
