@@ -412,25 +412,31 @@ class Component extends DCLogic {
     if (type === 'back_forward') { var i = st.lastIndexOf(cur); if (i >= 0) st = st.slice(0, i + 1); else st.push(cur); }
     else if (st[st.length - 1] !== cur) st.push(cur);
     try { sessionStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
-    var kan = st.length > 1;
+    var kan = st.length > 1, bezig = 0;
     function terug() {
-      if (!kan) return;
+      if (!kan) return false;
+      var nu = Date.now(); if (nu - bezig < 700) return true; bezig = nu;
       var prev = st[st.length - 2];
       history.back();
-      setTimeout(function () { if ((location.pathname.replace(/^.*\//, '') || 'index.html') === cur) location.href = prev; }, 600);
+      setTimeout(function () { if ((location.pathname.replace(/^.*\//, '') || 'index.html') === cur) location.href = prev; }, 700);
+      return true;
     }
-    document.addEventListener('click', function (e) {
-      var a = e.target && e.target.closest ? e.target.closest('a.back') : null;
-      if (a && kan) { e.preventDefault(); terug(); }
-    }, true);
+    function isTerug(el) { return el && el.closest ? el.closest('a.back, .mhfab') : null; }
+    function onTik(e) {
+      var el = isTerug(e.target); if (!el) return;
+      if (!kan) return; // geen geschiedenis: gewone link met zijn eigen adres
+      e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      terug();
+    }
+    ['click', 'touchend', 'pointerup'].forEach(function (n) { document.addEventListener(n, onTik, true); });
+    // Alleen de homepagina's krijgen het zwarte pijltje
+    var home = (cur === '13-home.html' || cur === 'm07-home.html');
     function maak() {
-      var scr = document.querySelector('.scr'); if (!scr || cur === 'index.html' || !kan) return;
-      if (document.querySelector('.back')) return;
+      var scr = document.querySelector('.scr'); if (!scr || !home || !kan) return;
       var b = document.createElement('button');
-      b.type = 'button'; b.setAttribute('aria-label', 'Back');
+      b.type = 'button'; b.className = 'mhfab'; b.setAttribute('aria-label', 'Back');
       b.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
-      b.style.cssText = 'position:fixed;z-index:25;width:46px;height:46px;border-radius:23px;border:2px solid #faf8f3;background:#0d0c0c;color:#faf8f3;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 6px 18px rgba(13,12,12,.35);-webkit-tap-highlight-color:transparent';
-      b.addEventListener('click', terug);
+      b.style.cssText = 'position:fixed;z-index:25;width:46px;height:46px;border-radius:23px;border:2px solid #faf8f3;background:#0d0c0c;color:#faf8f3;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 6px 18px rgba(13,12,12,.35);-webkit-tap-highlight-color:transparent;touch-action:manipulation';
       document.body.appendChild(b);
       function plaats() {
         var r = scr.getBoundingClientRect(), n = scr.querySelector('.nav'), nh = n ? n.offsetHeight : 0;
