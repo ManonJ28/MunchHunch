@@ -40,14 +40,13 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;touch
 @keyframes tik{0%,100%{box-shadow:0 0 0 0 rgba(0,120,56,.45)}50%{box-shadow:0 0 0 9px rgba(0,120,56,0)}} .tik{animation:tik 1.8s infinite}
 @media (prefers-reduced-motion: reduce){.kam,.truck .wip,.truck .wiel,.hop,.tik{animation:none} .kam{left:150px}}</style>
 
-<style>body.mhb{display:flex;flex-direction:column}#mhbar{flex:none;height:44px;display:flex;align-items:center;padding:0 22px;box-sizing:border-box;position:relative;z-index:26}body.mhb #app{flex:1;min-height:0;height:auto}body.mhb .scr{height:calc(100vh - 44px);height:calc(100dvh - 44px)}@media (min-width:600px){#mhbar{width:390px;margin:0 auto;background:transparent!important;color:#0d0c0c!important}body.mhb .scr{height:min(800px,calc(100dvh - 44px))}}</style></head>
-<body class="mhb">
-<div id="mhbar" style="background:#faf8f3;color:#0d0c0c"><a class="back" href="13-home.html" style="color:inherit;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Back</a></div>
+</head>
+<body>
 <div id="app"></div>
 <template id="tpl">
 
 <div class="scr">
-  <div style="display: flex; align-items: center; justify-content: flex-end; padding: 14px 22px 0"><div style="display: flex; align-items: center; gap: 14px"><a href="07-welkom-mh.html" style="min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 700; color: #828282">Skip</a><img src="assets/40c14fdebec427109f229973747fdb62.png" alt="Munch Hunch" style="height: 30px; width: auto"></div></div>
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 22px 0"><a href="13-home.html" class="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Back</a><div style="display: flex; align-items: center; gap: 14px"><a href="07-welkom-mh.html" style="min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 700; color: #828282">Skip</a><img src="assets/40c14fdebec427109f229973747fdb62.png" alt="Munch Hunch" style="height: 30px; width: auto"></div></div>
   <div class="scroll" style="padding: 16px 22px 0">
     <div class="pop" style="position: relative; height: 150px; border-radius: 24px; background: #bbf06a; overflow: hidden">
       <div aria-hidden="true" style="position: absolute; left: 14px; right: 14px; top: 121px; height: 4px; border-radius: 2px; background: #0d0c0c"></div>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Your first taste passport</title>
-<meta name="theme-color" content="#007838">
+<meta name="theme-color" content="#faf8f3">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Munch Hunch">
@@ -29,16 +29,16 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;touch
 </style>
 <style>body{margin:0} @keyframes zweef{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}} .zweef{animation:zweef 4.2s ease-in-out infinite} @media (prefers-reduced-motion: reduce){.zweef{animation:none}}</style>
 <script src="assets/vormen.js"></script>
-<style>body.mhb{display:flex;flex-direction:column}#mhbar{flex:none;height:44px;display:flex;align-items:center;padding:0 22px;box-sizing:border-box;position:relative;z-index:26}body.mhb #app{flex:1;min-height:0;height:auto}body.mhb .scr{height:calc(100vh - 44px);height:calc(100dvh - 44px)}@media (min-width:600px){#mhbar{width:390px;margin:0 auto;background:transparent!important;color:#0d0c0c!important}body.mhb .scr{height:min(800px,calc(100dvh - 44px))}}</style></head>
-<body class="mhb">
-<div id="mhbar" style="background:#007838;color:#faf8f3"><a class="back" href="m07-home.html" style="color:inherit;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Back</a></div>
+</head>
+<body>
 <div id="app"></div>
 <template id="tpl">
 
 <div class="scr">
   <div class="scroll">
     <div style="position: relative; height: 290px; background: #007838; overflow: hidden; border-radius: 0 0 32px 32px">
-      <img src="assets/19ea3e050de426cbde1a420fac781013.png" alt="Munch Hunch" class="in" style="position: absolute; left: 22px; top: 22px; height: 46px; width: auto">
+      <div style="position: absolute; left: 22px; top: 8px; z-index: 26"><a href="m07-home.html" class="back" style="color: #faf8f3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Back</a></div>
+      <img src="assets/19ea3e050de426cbde1a420fac781013.png" alt="Munch Hunch" class="in" style="position: absolute; left: 22px; top: 60px; height: 46px; width: auto">
       <img src="assets/1336302043f860d593af2326f3bb8ff6.png" alt="" class="peek" style="position: absolute; right: 26px; bottom: -60px; height: 250px; width: auto">
       <div class="in d2" style="position: absolute; left: 22px; bottom: 28px; width: 200px; color: #faf8f3">
         <div style="font-size: 14px; font-weight: 700; color: #bbf06a">Taste kit completed</div>

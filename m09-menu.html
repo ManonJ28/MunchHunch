@@ -29,14 +29,14 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;touch
 </style>
 <style>body{margin:0}</style>
 
-<style>body.mhb{display:flex;flex-direction:column}#mhbar{flex:none;height:44px;display:flex;align-items:center;padding:0 22px;box-sizing:border-box;position:relative;z-index:26}body.mhb #app{flex:1;min-height:0;height:auto}body.mhb .scr{height:calc(100vh - 44px);height:calc(100dvh - 44px)}@media (min-width:600px){#mhbar{width:390px;margin:0 auto;background:transparent!important;color:#0d0c0c!important}body.mhb .scr{height:min(800px,calc(100dvh - 44px))}}</style></head>
-<body class="mhb">
-<div id="mhbar" style="background:#faf8f3;color:#0d0c0c"><a class="back" href="m07-home.html" style="color:inherit;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Back</a></div>
+</head>
+<body>
 <div id="app"></div>
 <template id="tpl">
 
 <div class="scr" style="position: relative; overflow: hidden">
-  <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 22px 8px">
+  <div style="display: flex; align-items: center; padding: 14px 22px 0; flex: none; position: relative; z-index: 26"><a href="m07-home.html" class="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Back</a></div>
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 22px 8px">
     <img src="assets/40c14fdebec427109f229973747fdb62.png" alt="Munch Hunch" style="height: 34px; width: auto">
     <sc-if value="{{ heeftLever }}" hint-placeholder-val="{{ false }}"><span class="tag s">{{ leverTag }}</span></sc-if>
   </div>
