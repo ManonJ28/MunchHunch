@@ -38,7 +38,7 @@ body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;touch
   <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 22px 0">
     <button class="back" onClick="{{ terug }}" style="background: none; border: 0; font-family: inherit; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Back</button>
     <div style="display: flex; align-items: center; gap: 16px">
-      <a href="m03-start.html" style="font-size: 15px; font-weight: 700; color: #3d3b38; min-height: 44px; display: flex; align-items: center">Pause</a>
+      <a href="m03a-uitleg.html" style="font-size: 15px; font-weight: 700; color: #3d3b38; min-height: 44px; display: flex; align-items: center">Pause</a>
       <a href="m04b-voorkeuren.html" style="font-size: 15px; font-weight: 700; color: #828282; min-height: 44px; display: flex; align-items: center">Skip</a>
     </div>
   </div>
@@ -499,7 +499,7 @@ class Component extends DCLogic {
     const klaarItems = stappen.filter((s) => s.type === 'item' && idxVan(s) < st.stap).length;
     const al = cur.type === 'item' ? ALLERGEEN[cur.zi][cur.n] : undefined;
     return {
-      terug: () => { if (st.stap > 0) this.setState({ stap: st.stap - 1 }); else if (!(window.mhTerug && window.mhTerug())) location.href = 'm03-start.html'; },
+      terug: () => { if (st.stap > 0) this.setState({ stap: st.stap - 1 }); else if (!(window.mhTerug && window.mhTerug())) location.href = 'm03a-uitleg.html'; },
       zoneNaam: cur.type === 'item' ? 'Zone ' + (cur.zi + 1) + ' · ' + z.naam : cur.type === 'pauze' ? 'Break' : 'Zone ' + (cur.zi + 1),
       teller: cur.type === 'item' ? Vorm + ' ' + cur.n + ' of ' + z.aantal : cur.type === 'pauze' ? 'Zone ' + (cur.zi) + ' done' : 'New zone',
       pct: Math.round((klaarItems / totaalItems) * 100),
